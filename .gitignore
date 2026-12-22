@@ -1,0 +1,8 @@
+# Backups e dados pessoais nunca devem entrar neste repositório público
+backups/
+crm-jornada-backup-*.json
+*.backup.json
+
+# Arquivos locais de configuração e segredos
+.env
+.env.*

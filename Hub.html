@@ -1,0 +1,781 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jornada CRM — Offline</title><style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--line:#28364f;--muted:#9eabc1;--text:#f4f7fc;--blue:#5aa9ff;--pink:#ff78b9;--green:#40d69a;--yellow:#f5c451;--red:#ff6878}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172643 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1120px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.eyebrow{color:#91a5c5;text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:750}.title{font-size:clamp(25px,5vw,36px);margin:2px 0}.sub,.muted,.tiny{color:var(--muted)}.tiny{font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:10px 13px;background:linear-gradient(135deg,#55a9ff,#786cff);color:#08111f;font-weight:800;cursor:pointer}.btn.alt{background:#27364f;color:#e8eff9}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{min-width:0;overflow:hidden;background:linear-gradient(145deg,#182236f5,#111929f5);border:1px solid var(--line);border-radius:15px;padding:17px}.s12{grid-column:span 12}.s8{grid-column:span 8}.s4{grid-column:span 4}.card h2{font-size:16px;margin:0 0 13px}.big{font-size:clamp(27px,6vw,42px);font-weight:850;letter-spacing:-.04em}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.track{height:14px;border-radius:20px;background:#29364e;position:relative;overflow:visible;margin:10px 0 6px}.fill{height:100%;border-radius:20px;transition:width .5s}.marker{position:absolute;height:20px;width:3px;top:-3px;background:white;box-shadow:0 0 8px white;transform:translateX(-50%)}.green{background:linear-gradient(90deg,#28bd87,#53e3aa)}.yellow{background:linear-gradient(90deg,#eab542,#ffdb69)}.red{background:linear-gradient(90deg,#e74f69,#ff8791)}.goal{margin:15px 0}.goalhead{display:flex;justify-content:space-between;gap:8px;font-size:13px}.goal input{background:#0d1525;color:var(--text);border:1px solid #33425d;border-radius:6px;padding:4px;font:inherit;font-size:11px}.goal input[type=number]{width:68px}.goal input[type=date]{width:125px}.gfoot{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}.person.w{color:var(--blue)}.person.e{color:var(--pink)}.score{display:flex;gap:10px}.scorebox{flex:1;padding:12px;background:#10192a;border:1px solid #ffffff12;border-radius:11px}.scorebox b{display:block;font-size:29px}.funnel{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(4,1fr);gap:6px;padding:8px 0;border-bottom:1px solid #ffffff12;font-size:12px}.funnel span:not(:first-child){text-align:center;background:#202c43;border-radius:7px;padding:5px 1px;font-weight:bold}.funnel .head{font-size:10px;color:var(--muted);text-transform:uppercase}.leadlist{display:grid;gap:8px}.lead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#10192a;border:1px solid #ffffff12;border-radius:10px}.lead select{max-width:140px;background:#202b40;color:white;border:1px solid #35445f;border-radius:7px;padding:7px}.tag{font-size:10px;border-radius:20px;background:#273752;padding:3px 7px}.none{color:var(--muted);font-size:13px;padding:8px 0}.modal{position:fixed;inset:0;background:#050913cc;display:none;place-items:center;padding:15px;z-index:4}.modal.open{display:grid}.form{width:min(560px,100%);max-height:94vh;overflow:auto;background:#151e31;border:1px solid #30405b;border-radius:15px;padding:18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:4px}.field.wide{grid-column:1/-1}.field label{font-size:12px;color:#afbdd2}.field input,.field select,.field textarea{width:100%;background:#0d1525;color:white;border:1px solid #35445d;border-radius:8px;padding:9px;font:inherit}.field textarea{min-height:60px}.formfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#253752;padding:11px 16px;border-radius:9px;z-index:8}.notice{font-size:12px;background:#111a2b;color:#aebbd0;border:1px solid #263550;padding:10px 12px;border-radius:10px;margin:-3px 0 14px}@media(max-width:720px){main{padding:15px 11px 35px}.s8,.s4{grid-column:span 12}.card{padding:14px}.top{align-items:flex-start}.top .btn{padding:9px}.lead{align-items:flex-start;flex-wrap:wrap}.lead select{max-width:none;flex:1}.funnel{grid-template-columns:minmax(85px,1.2fr) repeat(4,.7fr);font-size:10px}.funnel span:not(:first-child){padding:5px 0}.fields{grid-template-columns:1fr 1fr}}
+
+/* Refinamento visual inspirado na referência: navegação cápsula, verde-limão e área de trabalho clara */
+:root{color-scheme:dark;--bg:#0b0e15;--panel:#1b202b;--line:#2a303c;--muted:#9ba3b2;--text:#f4f5f7;--green:#b7ff00;--blue:#61b6ff;--pink:#ff82bd}
+body{background:radial-gradient(ellipse at 50% -20%,#263044 0,transparent 48%),#0b0e15;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1440px;padding:14px 26px 50px}
+.navbar{height:54px;display:flex;align-items:center;gap:24px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:750;white-space:nowrap}.brandmark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#111;font-size:18px;font-weight:900}
+.navpill{display:flex;align-items:center;gap:3px;padding:4px;background:#f2f3f5;border-radius:30px;color:#636975;font-size:12px;overflow:auto}
+.navpill span,.navpill a{padding:9px 16px;white-space:nowrap;text-decoration:none;color:inherit}.navpill .active{background:var(--green);color:#10120a;border-radius:22px;font-weight:800}
+.navright{margin-left:auto;color:#c3c8d1;font-size:12px;white-space:nowrap}.top{margin-bottom:16px}.eyebrow{color:#a1a9b8;letter-spacing:.08em}.title{font-weight:500;letter-spacing:-.04em;font-size:clamp(30px,4vw,46px)}
+.btn{background:var(--green);color:#15190d;border-radius:24px;box-shadow:0 4px 15px #b7ff0025}.btn.alt{background:#252b36;border:1px solid #353c48;color:#edf0f5;box-shadow:none}.notice{background:#151a24;border-color:#252d3b;border-radius:8px;padding:8px 12px}
+.grid{gap:12px}.card{min-width:0;overflow:hidden;background:linear-gradient(145deg,#1d232e,#181d27);border:1px solid #2b313c;border-radius:23px;padding:21px;box-shadow:0 15px 36px #0002}.card h2{font-size:15px;letter-spacing:-.01em}.s8{grid-column:span 7}.s4{grid-column:span 5}.big{font-size:clamp(30px,5vw,48px);font-weight:550}.track{height:11px;background:#373d48;border-radius:12px}.fill.green{background:var(--green)}.marker{background:#f7f8fb;box-shadow:0 0 8px #fff}
+.goal{margin:13px 0 18px}.goalhead{font-size:13px}.goal input{background:#171c25;border-color:#3a414c}.scorebox{background:#121720;border-color:#303743;border-radius:15px}.scorebox b{font-weight:500}.tag{background:#eaffb4;color:#263400}.leadlist{gap:0}.lead{border:0;border-bottom:1px solid #e9ebef;border-radius:0;padding:12px 5px;background:transparent}.lead select{border-radius:20px;padding:7px 12px;background:#272d38}.none{padding:14px 0}
+/* Lista clara e grande, para o CRM parecer uma ferramenta de vendas, não uma planilha */
+#panel>.grid>.card:nth-child(5),#panel>.grid>.card:nth-child(6){background:#f8f9fb;color:#20232a;border-color:#fff;box-shadow:0 14px 35px #0002}
+#panel>.grid>.card:nth-child(5) h2,#panel>.grid>.card:nth-child(6) h2{color:#20232a}
+#panel>.grid>.card:nth-child(5) .tiny,#panel>.grid>.card:nth-child(6) .tiny{color:#707783}
+#panel>.grid>.card:nth-child(5) .lead,#panel>.grid>.card:nth-child(6) .lead{color:#20232a}
+#panel>.grid>.card:nth-child(5) .lead select,#panel>.grid>.card:nth-child(6) .lead select{background:#eceef2;color:#242832;border-color:#e0e3e8}
+#panel>.grid>.card:nth-child(5) .none,#panel>.grid>.card:nth-child(6) .none{color:#7c838d}
+
+.workspace{display:grid;grid-template-columns:minmax(270px,36%) minmax(0,1fr);gap:18px;align-items:start}.master-list{display:grid;gap:3px;max-height:650px;overflow:auto;padding-right:5px}.master-item{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 9px;border-radius:13px;cursor:pointer;color:#252932;transition:background .18s}.master-item:hover{background:#eef0f3}.master-item.selected{background:#202530;color:#fff}.master-item.selected .mini{color:#c3c9d2}.master-item.selected .person{font-weight:700}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#e9edf1;display:grid;place-items:center;color:#303947;font-weight:800;font-size:13px;overflow:hidden;flex:none}.avatar.w{background:#d9efff;color:#17639d}.avatar.e{background:#ffe1ef;color:#a33369}.avatar.large{width:58px;height:58px;font-size:18px}.mini{font-size:11px;color:#737a85;margin-top:2px}.master-name{font-size:13px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.master-right{text-align:right}.master-amount{font-size:12px;font-weight:800;white-space:nowrap}.master-date{font-size:10px;color:#777f8a;margin-top:3px;white-space:nowrap}.stage{font-size:10px;display:inline-block;padding:3px 8px;border-radius:14px;background:#edf0f3;color:#59616d;margin-top:4px}.master-item.selected .stage{background:#343b48;color:#e9edf2}.detail-pane{background:#1b202b;color:#f4f5f7;border-radius:20px;padding:21px;min-height:410px}.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid #ffffff12;padding-bottom:16px}.detail-identity{display:flex;align-items:center;gap:12px;min-width:0}.detail-identity h3{font-size:20px;margin:0;overflow-wrap:anywhere}.detail-sub{color:#9ba3b2;font-size:12px}.detail-pane select{background:#272d38;color:white;border:1px solid #414957;border-radius:20px;padding:8px 12px;max-width:155px}.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.detail-stat{background:#252b36;border:1px solid #303744;border-radius:13px;padding:12px}.detail-stat label{display:block;color:#aab1bc;font-size:10px;margin-bottom:4px}.detail-stat b{font-size:16px}.detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.meta-box{background:#222833;border-radius:11px;padding:10px 12px;min-width:0}.meta-box label{display:block;color:#aab1bc;font-size:10px;margin-bottom:3px}.meta-box div{font-size:13px;overflow-wrap:anywhere}.detail-note{white-space:pre-wrap;color:#d5dae2;font-size:13px;margin-top:6px}.timeline{display:grid;gap:0;margin-top:10px}.timeitem{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:11px;color:#d8dde5;padding-bottom:9px}.time-dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;box-shadow:0 0 0 3px #b7ff0020}.photo-btn{font-size:11px;background:#2a303a;color:#e6eaf0;border:1px solid #414956;border-radius:18px;padding:6px 9px;cursor:pointer}.detail-links a{color:#bdff58}.master-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#252932}.master-heading .tiny{color:#767d88}
+@media(max-width:720px){.workspace{grid-template-columns:1fr}.master-list{max-height:310px}.master-item{grid-template-columns:38px minmax(0,1fr) auto;padding:9px 6px}.master-item .avatar{width:38px;height:38px}.detail-pane{padding:15px}.detail-stats{grid-template-columns:repeat(3,1fr);gap:6px}.detail-stat{padding:9px}.detail-stat b{font-size:13px}.detail-meta{gap:7px}.detail-top{gap:8px}.detail-identity h3{font-size:17px}.detail-pane select{max-width:132px}.navbar{gap:10px;margin-bottom:15px}.brand{font-size:13px}.navpill{max-width:54vw}.navpill span,.navpill a{padding:8px 11px}.navright{display:none}.s8,.s4{grid-column:span 12}.card{padding:16px;border-radius:18px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{font-size:11px;padding:9px 11px}.goal .gfoot{font-size:10px}.goal input[type=date]{width:112px}}
+
+.navpill button{border:0;background:transparent;color:#636975;padding:9px 14px;white-space:nowrap;font:inherit;cursor:pointer;border-radius:24px}.navpill button.active{background:var(--green);color:#10120a;font-weight:800}.navpill{max-width:calc(100vw - 260px)}
+#panel{min-height:48vh}.view-pane{animation:paneIn .32s cubic-bezier(.2,.7,.25,1) both;transform-origin:center top}@keyframes paneIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.rings-row{display:flex;align-items:center;justify-content:space-around;gap:15px;margin:20px 4px 14px}.ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ring) var(--pct),#343b47 0);position:relative;flex:none}.ring:before{content:"";position:absolute;inset:8px;background:#1b202b;border-radius:50%}.ring>div{position:relative;text-align:center}.ring b{display:block;font-size:21px}.ring small{font-size:10px;color:#aeb5c0}.daily-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;border-top:1px solid #ffffff12;padding-top:12px;font-size:12px}.daily-line i{font-style:normal;color:#697382}.goal-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{font-size:11px;background:#272d38;color:#8f98a7;padding:8px 11px;border:1px solid #343b46;border-radius:20px}.badge.unlocked{color:#d9ff88;background:#27321a;border-color:#455b20}.task-person{grid-column:span 6}.task-person .ring{width:70px;height:70px}.task-person .ring:before{inset:6px}.task-person .ring b{font-size:15px}.task-person .ring small{font-size:9px}.task-list{display:grid;gap:7px;margin:14px 0}.task-row{display:flex;align-items:center;gap:10px;padding:10px 9px;border-radius:12px;background:#222833;border:1px solid #303743;min-width:0}.task-row.task-done{border-color:#789b2a;background:#252d20}.task-check{width:32px;height:32px;border-radius:50%;border:0;background:#333b48;color:#e9edf2;font-weight:900;font-size:15px;cursor:pointer;flex:none}.task-done .task-check{background:var(--green);color:#15190d}.task-copy{min-width:0;flex:1}.task-copy b{font-size:12px;display:block}.task-copy .tiny{overflow-wrap:anywhere}.task-count{font-size:12px;font-weight:800;color:#d4ff80;white-space:nowrap}.mini-action{border:1px solid #647544;border-radius:16px;padding:5px 8px;background:#303a25;color:#d9ff88;font-size:10px;cursor:pointer;white-space:nowrap}.streak-line{border-top:1px solid #ffffff12;padding-top:10px;color:#afb7c4;font-size:11px}.xpbox{margin-top:17px;padding:12px 14px;border-radius:13px;background:#252b36}.xpbox>div:first-child{margin-bottom:8px}.xpbox b{color:#d7ff85}.xpbar{height:8px;background:#414753;border-radius:10px;overflow:hidden;margin-bottom:7px}.xpbar span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#97d900,#ceff53);transition:width .4s}.calendar-scroll{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow-x:scroll;overflow-y:hidden;padding:0 0 14px;scrollbar-width:auto;scrollbar-color:#b7c0ce #313a4b}.calendar-scroll::-webkit-scrollbar{display:block;height:14px}.calendar-scroll::-webkit-scrollbar-track{background:#313a4b;border-radius:8px}.calendar-scroll::-webkit-scrollbar-thumb{background:#b7c0ce;border:2px solid #313a4b;border-radius:8px}.calendar{display:flex;flex-wrap:nowrap;gap:7px;width:max-content;min-width:max-content;padding:4px 2px 8px}.cal-day{flex:0 0 58px;width:58px;min-width:58px;scroll-snap-align:start}.cal-day{aspect-ratio:1/1;min-height:48px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eef1f6}.cal-day{border:1px solid transparent;cursor:pointer;transition:transform .15s,border-color .15s}.cal-day:hover{transform:translateY(-2px);border-color:#d9ff88}.cal-day.selected{outline:2px solid #d7ff85;outline-offset:2px}.cal-day b{font-size:15px}.cal-day small{font-size:9px;opacity:.82}.cal-day em{font-style:normal;font-size:8px;opacity:.82}.c-full{background:#3a551e}.c-part{background:#806326}.c-empty{background:#303640}.c-off{background:#26394a}.legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:13px;font-size:10px;color:#aeb6c2}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:3px}.legend .c-full{background:#b7ff00}.legend .c-part{background:#f2c34d}.legend .c-empty{background:#59616d}.legend .c-off{background:#5b98c4}.model-head,.model-row{display:grid;grid-template-columns:100px minmax(140px,1fr) minmax(170px,2fr) 140px 64px 66px;gap:7px;align-items:center}.model-head{font-size:10px;color:#a5adba;text-transform:uppercase;padding:8px}.model-list{display:grid;gap:7px}.model-row input,.model-row select,.holiday-input{min-width:0;width:100%;background:#111720;color:#f3f5f8;border:1px solid #363e4a;border-radius:8px;padding:9px;font:inherit;font-size:11px}.model-row button{font-size:10px}.holiday-input{max-width:600px}.task-modal{}@media(max-width:720px){.navpill{max-width:calc(100vw - 40px);width:100%;overflow-x:auto}.navpill button{padding:8px 11px;font-size:11px}.navbar{height:auto;flex-wrap:wrap}.navbar .navright{display:none}.goal-list{grid-template-columns:1fr}.rings-row{gap:7px;margin:14px 0}.ring{width:82px;height:82px}.ring b{font-size:17px}.task-person{grid-column:span 12}.cal-day{flex:0 0 52px;width:52px;min-height:43px}.model-head{display:none}.model-row{grid-template-columns:1fr 1fr}.model-row input:nth-of-type(1){grid-column:span 2}.model-row button{justify-self:start}.daily-line{justify-content:flex-start}.view-pane .s8,.view-pane .s4{grid-column:span 12}}
+
+.overview-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}.overview-main{display:grid;gap:13px;min-width:0}.overview-side{display:grid;gap:13px;position:sticky;top:12px}.hero-money{position:relative;overflow:hidden;background:linear-gradient(115deg,#85e9d9 0%,#baff48 72%,#d8ff8d 100%);border:0;border-radius:24px;padding:24px;color:#10170b;min-height:225px;box-shadow:0 18px 44px #0003}.hero-money:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-75px;top:45px;background:#ffffff25;pointer-events:none}.hero-money .eyebrow{color:#2f4a18}.hero-flex{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.hero-amount{font-size:clamp(34px,5vw,54px);font-weight:760;letter-spacing:-.055em;margin-top:8px}.hero-target{font-size:13px;color:#344329}.hero-note{font-size:11px;color:#42552f;margin-top:10px}.hero-orb{width:72px;height:72px;border-radius:50%;background:#172011;color:#c9ff5b;display:grid;place-content:center;text-align:center;font-size:16px;font-weight:800;flex:none}.hero-orb small{font-size:9px;color:#e2f7bf}.hero-track{height:9px;background:#31432230;border-radius:10px;overflow:hidden;margin:14px 0 12px;position:relative;z-index:1}.hero-track i{display:block;height:100%;background:#172011;border-radius:10px;transition:width .5s}.hero-buttons{display:flex;gap:8px;position:relative;z-index:1}.hero-btn{border:1px solid #24321b55;background:#f5ffe3a8;color:#18210d;border-radius:20px;padding:9px 14px;font-weight:750;font-size:11px;cursor:pointer}.hero-btn.primary{background:#141a10;color:white;border-color:#141a10}.overview-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.overview-stat{border-radius:16px;padding:14px 15px;background:linear-gradient(145deg,#202632,#191e28);border:1px solid #2e3541}.overview-stat span,.overview-stat small{display:block;color:#aab2bf;font-size:10px}.overview-stat b{display:block;font-size:25px;font-weight:600;margin:2px 0}.overview-stat small{font-size:9px}.overview-charts{display:grid;grid-template-columns:1.08fr .92fr;gap:12px}.chart-card,.side-card{background:linear-gradient(145deg,#1d232e,#181d27);border:1px solid #2b313c;border-radius:20px;padding:17px;min-width:0}.chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.chart-head h2,.side-card h2{font-size:14px;margin:0 0 3px}.chart-head .tiny{font-size:10px}.chart-pill,.chart-total{background:#303641;color:#e6ebf1;border-radius:20px;padding:6px 9px;font-size:10px;white-space:nowrap}.chart-total{font-weight:800;font-size:14px}.chart-total small{font-size:9px;font-weight:400;color:#b9c0ca}.week-chart{height:145px;display:flex;align-items:end;justify-content:space-around;gap:9px;padding:15px 5px 0}.week-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0}.week-col i{width:min(31px,75%);min-height:4px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#cdff51,#75d8a3);transition:height .4s}.week-value{height:12px;font-size:9px;color:#d9e1ed}.week-col small{font-size:9px;color:#9da6b3}.mix-list{display:grid;gap:12px;margin-top:16px}.mix-row{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:6px 8px;align-items:center;font-size:10px;color:#d8dee7}.mix-row>div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mix-row>b{text-align:right}.mix-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:7px}.mix-track{grid-column:1/-1;height:5px;border-radius:8px;background:#303742;overflow:hidden}.mix-fill{display:block;height:100%;border-radius:8px}.mix-0{background:#b7ff00}.mix-1{background:#76d9cc}.mix-2{background:#9e8be8}.mix-3{background:#ff86ba}.overview-goals{padding:17px 19px}.overview-goals .row{margin-bottom:7px}.overview-goals .goal-list{grid-template-columns:1fr 1fr}.text-link{border:0;background:transparent;color:#cfff6b;font-size:10px;font-weight:750;cursor:pointer;white-space:nowrap}.side-card{padding:17px}.side-rings{display:flex;justify-content:space-around;gap:8px;margin:15px 0 12px}.side-person{display:flex;flex-direction:column;align-items:center;gap:4px}.side-person .ring{width:76px;height:76px}.side-person .ring:before{inset:6px}.side-person .ring b{font-size:16px}.side-person .ring small{font-size:8px}.side-person>div:not(.ring){font-size:11px;font-weight:750}.side-person>small{font-size:9px;color:#9da6b3}.side-todo{font-size:10px;color:#b3bbc6;line-height:1.6;border-top:1px solid #ffffff12;padding:10px 0}.side-todo span{display:block}.side-todo i{display:none}.side-cta{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:#b7ff00;color:#17200d;padding:10px 13px;border-radius:12px;font-weight:800;font-size:11px;cursor:pointer}.side-milestones .badges{gap:5px;margin-top:10px}.side-milestones .badge{font-size:9px;padding:6px 8px}.streak-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.streak-cards>div{background:#252b36;border-radius:12px;padding:10px;display:grid;gap:3px}.streak-cards b{font-size:22px}.streak-cards b small{font-size:10px;color:#abb3be}.streak-cards .tiny{font-size:9px}.overview-goals .goal{margin:9px 0}.overview-goals .goal input[type=date]{width:105px}@media(max-width:920px){.overview-layout{grid-template-columns:minmax(0,1fr) 285px}.overview-charts{grid-template-columns:1fr}.overview-goals .goal-list{grid-template-columns:1fr}}@media(max-width:720px){.overview-layout{grid-template-columns:1fr}.overview-side{position:static;grid-row:1}.overview-main{grid-row:2}.hero-money{min-height:200px;padding:19px}.hero-orb{width:62px;height:62px}.overview-stats{gap:7px}.overview-stat{padding:11px 9px}.overview-stat b{font-size:21px}.overview-stat span{font-size:9px}.overview-charts{grid-template-columns:1fr}.chart-card{padding:15px}.week-chart{height:125px}.side-card{border-radius:18px}.side-rings{justify-content:space-evenly}.overview-goals .goal-list{grid-template-columns:1fr}.side-milestones .badges{gap:5px}}
+.lead-tools{display:flex;gap:8px;align-items:center;margin:8px 0 12px}.lead-search{flex:1;min-width:0;background:#111720;color:#f4f5f7;border:1px solid #363e4a;border-radius:20px;padding:10px 14px;font:inherit;font-size:12px}.danger-btn{color:#ffb5bd;border-color:#75434a}.master-item[hidden]{display:none}@media(max-width:720px){.lead-tools{align-items:stretch;flex-direction:column}.lead-tools .photo-btn{align-self:flex-start}}
+.front-list{display:grid;gap:8px}.front-row{display:grid;grid-template-columns:minmax(150px,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff12}.front-row input{min-width:0;background:#111720;color:#f3f5f8;border:1px solid #363e4a;border-radius:9px;padding:9px 11px;font:inherit;font-size:12px}@media(max-width:720px){.front-row{grid-template-columns:minmax(0,1fr) auto}.front-row .tiny{grid-column:1/-1;grid-row:2}}
+.cycle-list{display:flex;gap:8px;overflow:auto;padding:10px 0}.cycle-chip{border:1px solid #3b4452;border-radius:12px;background:#202631;color:#f4f5f7;padding:10px 14px;text-align:left;cursor:pointer;white-space:nowrap}.cycle-chip small{display:block;color:#aab2bf;font-size:10px}.cycle-chip.active{border-color:#b7ff00;color:#d8ff8a}.goal-actions{display:flex;gap:7px;margin-top:6px}.report-filters{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.report-filters label{display:grid;gap:3px;color:#adb5c2;font-size:10px}.report-filters input,.report-filters select,.lead-filter{background:#111720;color:#f3f5f8;border:1px solid #363e4a;border-radius:9px;padding:9px;font:inherit;font-size:11px}.report-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.report-kpis>div{background:#222833;border-radius:13px;padding:13px}.report-kpis small,.report-kpis b{display:block}.report-kpis small{color:#aab2bf;font-size:10px}.report-kpis b{font-size:19px;margin-top:5px}.report-row{display:grid;grid-template-columns:minmax(130px,1.4fr) repeat(4,minmax(70px,1fr));gap:8px;padding:10px 4px;border-bottom:1px solid #ffffff12;font-size:11px;align-items:center}.report-head{color:#aab2bf;font-size:10px;text-transform:uppercase}.lead-tools{flex-wrap:wrap}.lead-filter{border-radius:20px}.next-step-box{background:#222833;border-radius:12px;padding:11px;margin:12px 0;display:grid;gap:8px}.next-step-box div{font-size:12px;color:#dce3eb}@media(max-width:720px){.report-kpis{grid-template-columns:repeat(2,1fr)}.report-row{grid-template-columns:1fr 1fr}.report-head{display:none}.report-filters>*{flex:1}.lead-filter{min-width:130px}}
+.contribution-form{display:grid;grid-template-columns:150px 180px minmax(180px,1fr) auto;gap:10px;align-items:end}.contribution-form label,.month-filter{display:grid;gap:4px;color:#aeb6c2;font-size:11px}.contribution-form input,.month-filter input{min-width:0;background:#111720;color:#f3f5f8;border:1px solid #363e4a;border-radius:9px;padding:10px;font:inherit}.contribution-row{background:#222833;border:1px solid #303743;border-radius:12px;padding:11px}.contribution-list{display:grid;gap:7px}.month-filter{display:flex;align-items:center;gap:8px}.month-filter input{padding:7px}.report-kpis>div b{white-space:nowrap}@media(max-width:720px){.contribution-form{grid-template-columns:1fr}.month-filter{align-items:flex-start}.contribution-row{align-items:flex-start;flex-direction:column}}
+</style></head><body><main><div class="navbar"><div class="brand"><span class="brandmark">✳</span><span>Jornada CRM</span></div><div class="navpill"><button class="active" data-tab="overview" onclick="showTab('overview')">Hoje</button><button data-tab="leads" onclick="showTab('leads')">CRM</button><button data-tab="goals" onclick="showTab('goals')">Resultados · Metas</button><button data-tab="reports" onclick="showTab('reports')">Relatórios</button><button data-tab="support" onclick="showTab('support')">Contribuições</button><button data-tab="model" onclick="showTab('model')">Configurações</button><button data-tab="tasks" onclick="showTab('tasks')">Agenda</button></div><div class="navright">● Offline · dados neste aparelho</div></div><header class="top" id="inicio"><div><div class="eyebrow">CRM profissional · uso contínuo</div><h1 class="title">Painel do Wesley</h1><div class="sub" id="today"></div></div><div class="actions"><button class="btn alt" onclick="document.querySelector('#importFile').click()">Importar backup</button><button class="btn alt" onclick="exportData()">Exportar backup</button><button class="btn" onclick="openForm()">＋ Novo lead</button><input hidden id="importFile" type="file" accept=".json,application/json" onchange="importData(event)"></div></header><div class="notice">Offline neste aparelho. Para usar Syncthing: exporte o backup JSON para a pasta compartilhada e, no outro aparelho, importe o arquivo mais recente. O Syncthing sincroniza o arquivo, não o localStorage. Evitem editar/importar simultaneamente; a importação mescla registros e não é um banco multiusuário em tempo real.</div><div id="panel"></div></main><div class="modal" id="modal" onclick="if(event.target===this)closeForm()"><form class="form" onsubmit="saveLead(event)"><h2 id="formTitle">Novo lead</h2><div class="fields"><div class="field"><label>Responsável *</label><select name="owner"><option>Wesley</option></select></div><div class="field"><label>Frente *</label><select name="front"><option>Internacional rápido</option><option>Internacional lento</option><option>Sites locais</option><option>Vagas</option></select></div><div class="field wide"><label>Nome do negócio / contato / vaga *</label><input name="name" required maxlength="160" placeholder="Ex.: Padaria Central"></div><div class="field wide"><label>Foto (opcional)</label><input name="photo" type="file" accept="image/*"></div><div class="field"><label>Canal</label><input name="channel" placeholder="Instagram, e-mail…"></div><div class="field"><label>Link</label><input name="link" type="url" placeholder="https://…"></div><div class="field"><label>Status</label><select name="status"><option>Abordado</option><option>Respondeu</option><option>Proposta/Trial</option><option>Fechado</option><option>Perdido</option></select></div><div class="field"><label>Valor previsto (R$)</label><input name="value" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Recebido (R$)</label><input name="received" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Próximo retorno</label><input name="nextReturn" type="date"></div><div class="field wide"><label>Notas</label><textarea name="notes"></textarea></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeForm()">Cancelar</button><button class="btn">Salvar lead</button></div></form></div><div class="modal" id="agendaChoice" onclick="if(event.target===this)this.classList.remove('open')"><div class="form"><h2>Nova entrada na agenda</h2><p>Escolha o tipo:</p><div class="actions"><button type="button" class="btn" onclick="chooseAgenda('task')">Tarefa avulsa</button><button type="button" class="btn alt" onclick="chooseAgenda('checklist')">Checklist recorrente</button><button type="button" class="btn alt" onclick="chooseAgenda('event')">Evento</button></div></div></div><div class="modal" id="taskModal" onclick="if(event.target===this)closeTaskForm()"><form class="form" id="taskForm" onsubmit="saveTaskForm(event)"><h2>Nova tarefa avulsa</h2><p class="tiny">Esta entrada é separada do checklist recorrente. Para ajustar o checklist, use Editar modelo.</p><div class="fields"><div class="field"><label>Data</label><input name="date" type="date" required></div><div class="field"><label>Responsável</label><select name="owner"><option>Wesley</option></select></div><div class="field"><label>Frente</label><select name="front"><option value="">Sem frente</option><option>Internacional rápido</option><option>Internacional lento</option><option>Sites locais</option><option>Vagas</option></select></div><div class="field"><label>Tipo</label><select name="type"><option>Produzir amostra</option><option>Trial pago</option><option>Entrega</option><option>Abordagem</option><option>Follow-up</option><option>Vaga</option><option>Site</option><option>Outro</option></select></div><div class="field wide"><label>Tarefa</label><input name="task" required maxlength="180" placeholder="O que precisa ser feito?"></div><div class="field"><label>Quantidade</label><input name="qty" type="number" min="1" value="1"></div><div class="field"><label>Tempo gasto (min, opcional)</label><input name="minutes" type="number" min="0" step="1"></div><div class="field wide"><label>Link (opcional)</label><input name="link" type="url" placeholder="https://…"></div><div class="field wide"><label>Notas</label><textarea name="notes"></textarea></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeTaskForm()">Cancelar</button><button class="btn">Criar tarefa</button></div></form></div><div class="modal" id="agendaEventModal" onclick="if(event.target===this)closeAgendaEvent()"><form class="form" id="agendaEventForm" onsubmit="saveAgendaEvent(event);return false"><h2>Novo evento</h2><div class="fields"><div class="field wide"><label>Título</label><input name="title" required maxlength="120"></div><div class="field"><label>Data</label><input name="date" type="date" required></div><div class="field"><label>Hora</label><input name="time" type="time"></div><div class="field wide"><label>Repetição</label><select name="rep"><option value="">Não repete</option><option value="d">Diário</option><option value="w">Semanal</option><option value="m">Mensal</option></select></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeAgendaEvent()">Cancelar</button><button type="button" class="btn" onclick="saveAgendaEventFromForm()">Salvar evento</button></div></form></div><div class="toast" id="toast"></div><script>const KEY='jornada-crm-offline-v1';
+const STATUS=['Abordado','Respondeu','Proposta/Trial','Fechado','Perdido'];
+const FRONTS_DEFAULT=['Internacional rápido','Internacional lento','Sites locais','Vagas'];
+const TYPES=['Produzir amostra','Trial pago','Entrega','Abordagem','Follow-up','Vaga','Site','Outro'];
+const ROUTINE_START='2026-12-22';
+const HOLIDAYS=['2026-12-25','2027-01-01'];
+const GOALS_DEFAULT=[{id:'g-intl',name:'Envios internacionais',owner:'Wesley',target:70,deadline:'2026-12-31',kind:'count'},{id:'g-paid',name:'Entradas pagas',owner:'Wesley',target:1,deadline:'2027-01-08',kind:'count'},{id:'g-sites',name:'Sites fechados',owner:'Wesley',target:2,deadline:'2027-01-21',kind:'count'},{id:'g-clients',name:'Clientes internacionais fechados',owner:'Wesley',target:1,deadline:'2027-01-21',kind:'count'},{id:'g-revenue',name:'Receita total (R$)',owner:'Wesley',target:2000,deadline:'2027-01-21',kind:'money'}];
+const TEMPLATE_DEFAULT=[
+ {id:'tw1',owner:'Wesley',front:'Internacional rápido',task:'Responder mensagens e cobrar retornos',type:'Follow-up',qty:1},
+ {id:'tw2',owner:'Wesley',front:'Internacional rápido',task:'Produzir amostra ou concluir entrega',type:'Entrega',qty:1},
+ {id:'tw3',owner:'Wesley',front:'Internacional rápido',task:'Fazer abordagens no nicho rápido',type:'Abordagem',qty:15},
+ {id:'tw4',owner:'Wesley',front:'Internacional rápido',task:'Aplicar fluxo de IA',type:'Outro',qty:1},
+ {id:'tw5',owner:'Wesley',front:'Internacional lento',task:'Fazer abordagens no nicho lento',type:'Abordagem',qty:3},
+];
+let activeTab='overview',selectedId=null,editingId=null,taskLeadId=null,selectedTaskDate='',lastCurrentDate='',leadQuery='',showTrash=false,leadFilters={owner:'Todos responsáveis',status:'Todos status',front:'Todas frentes'};
+let db=loadDB();let FRONTS=db.fronts;for(const v of [...db.leads,...db.tasks,...db.templates,...db.trash].map(x=>x.front))if(v&&!FRONTS.includes(v))FRONTS.push(v);
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function loadDB(){try{let x=JSON.parse(localStorage.getItem(KEY)||'{}');return{life:x.life,v:x.v,leads:Array.isArray(x.leads)?x.leads:[],goals:Array.isArray(x.goals)?x.goals:clone(GOALS_DEFAULT),tasks:Array.isArray(x.tasks)?x.tasks:[],templates:Array.isArray(x.templates)?x.templates:clone(TEMPLATE_DEFAULT),holidays:Array.isArray(x.holidays)?x.holidays:HOLIDAYS.slice(),bestStreak:x.bestStreak||{Wesley:0},saraContributions:Array.isArray(x.saraContributions)?x.saraContributions:[],saraCleanupDone:!!x.saraCleanupDone,trash:Array.isArray(x.trash)?x.trash:[],fronts:Array.isArray(x.fronts)?x.fronts.slice():FRONTS_DEFAULT.slice(),cycles:Array.isArray(x.cycles)?x.cycles:[]}}catch(e){return{leads:[],goals:clone(GOALS_DEFAULT),tasks:[],templates:clone(TEMPLATE_DEFAULT),holidays:HOLIDAYS.slice(),bestStreak:{Wesley:0},saraContributions:[],saraCleanupDone:false,trash:[],fronts:FRONTS_DEFAULT.slice(),cycles:[] }}}
+function save(){db.fronts=FRONTS;localStorage.setItem(KEY,JSON.stringify(db))}
+function cleanSaraOperationalData(){if(db.saraCleanupDone)return;let old={leads:db.leads.filter(x=>x.owner!=='Wesley'),trash:db.trash.filter(x=>x.owner!=='Wesley'),tasks:db.tasks.filter(x=>x.owner!=='Wesley'),templates:db.templates.filter(x=>x.owner!=='Wesley'),goals:db.goals.filter(x=>x.owner==='Sara'||x.name==='Negócios locais abordados')};if(Object.values(old).some(a=>a.length)){try{localStorage.setItem(KEY+'-removed-sara-archive',JSON.stringify({archivedAt:new Date().toISOString(),...old}))}catch(e){}}db.leads=db.leads.filter(x=>x.owner==='Wesley');db.trash=db.trash.filter(x=>x.owner==='Wesley');db.tasks=db.tasks.filter(x=>x.owner==='Wesley');db.templates=db.templates.filter(x=>x.owner==='Wesley');db.goals=db.goals.filter(x=>x.owner!=='Sara'&&x.name!=='Negócios locais abordados').map(g=>({...g,owner:'Wesley'}));db.bestStreak={Wesley:Number(db.bestStreak?.Wesley||0)};db.saraContributions=Array.isArray(db.saraContributions)?db.saraContributions:[];db.saraCleanupDone=true;save()}
+
+function monthKey(d=day()){return String(d).slice(0,7)}function monthTitle(k){let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}
+let selectedCycleId='';let cyclesBootstrapped=false;let reportFilters={from:'',to:'',owner:'Todos',front:'Todas'};function ensureCycles(){db.cycles=Array.isArray(db.cycles)?db.cycles:[];if(!db.cycles.length){let starts=db.goals.map(g=>g.startDate||'2026-12-22').sort(),ends=db.goals.map(g=>g.deadline||'2027-01-21').sort();let first=starts[0]||day(),last=ends.at(-1)||day(),id='cycle-legacy';db.cycles.push({id,name:'Período inicial',start:first,end:last,status:'archived',created:new Date().toISOString(),legacy:true});db.goals.forEach(g=>{if(!g.cycleId)g.cycleId=id})}let k=monthKey();if(!db.cycles.some(c=>c.status==='active'&&c.start<=day()&&c.end>=day())){let c=db.cycles.find(c=>c.start.slice(0,7)===k&&c.status!=='archived');if(!c){let start=k+'-01',d=new Date(start+'T12:00:00');d.setMonth(d.getMonth()+1);d.setDate(0);db.cycles.push({id:'cycle-'+k,name:monthTitle(k),start,end:day(d),status:'active',created:new Date().toISOString()})}}if(!selectedCycleId||!db.cycles.some(c=>c.id===selectedCycleId)){selectedCycleId=db.cycles.find(c=>c.status==='active')?.id||db.cycles.at(-1).id}db.goals.forEach(g=>{if(!g.cycleId)g.cycleId=selectedCycleId;if(!g.metric)g.metric=legacyGoalMetric(g.name)});if(!cyclesBootstrapped){save();cyclesBootstrapped=true}}
+function legacyGoalMetric(n){return n==='Receita total (R$)'?'revenue':n.includes('abordados')?'outreach_local':n.includes('internacionais')?'outreach_international':n.includes('Entradas')?'paid_leads':n.includes('Sites fechados')?'closed_local':n.includes('Clientes internacionais')?'closed_international':'custom'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function day(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function df(s){return s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—'}
+function dtf(s){return s?new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—'}
+function money(n){return 'R$ '+Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:2})}
+function reached(l,s){return (l.history||[]).some(x=>x.status===s)||l.status===s}
+function leadDate(l){return String(l.created||'').slice(0,10)}function isInRange(l,a,b){let d=leadDate(l);return (!a||d>=a)&&(!b||d<=b)}
+function metricValue(metric,leads){switch(metric){case'revenue':return leads.reduce((n,l)=>n+Number(l.received||0),0);case'lead_count':return leads.length;case'outreach_local':return leads.filter(l=>l.front==='Sites locais').length;case'outreach_international':return leads.filter(l=>l.front.startsWith('Internacional')).length;case'paid_leads':return leads.filter(l=>Number(l.received)>0).length;case'closed':return leads.filter(l=>l.status==='Fechado').length;case'closed_local':return leads.filter(l=>l.status==='Fechado'&&l.front==='Sites locais').length;case'closed_international':return leads.filter(l=>l.status==='Fechado'&&l.front.startsWith('Internacional')).length;default:return Number(db.manualMetrics?.[metric]||0)}}
+function contributionValue(start,end){return (db.saraContributions||[]).filter(x=>{let d=String(x.date||'');return (!start||d>=start)&&(!end||d<=end)}).reduce((n,x)=>n+Number(x.amount||0),0)}
+function metrics(){let all=db.leads;return{'Negócios locais abordados':metricValue('outreach_local',all),'Envios internacionais':metricValue('outreach_international',all),'Entradas pagas':metricValue('paid_leads',all),'Sites fechados':metricValue('closed_local',all),'Clientes internacionais fechados':metricValue('closed_international',all),'Receita total (R$)':metricValue('revenue',all)}}
+function workday(s){if(s<ROUTINE_START)return false;let d=new Date(s+'T12:00:00');return d.getDay()!==0&&!(db.holidays||HOLIDAYS).includes(s)}
+function countDays(a,b){let n=0,d=new Date(a+'T12:00:00'),z=new Date(b+'T12:00:00');for(;d<=z;d.setDate(d.getDate()+1))if(workday(day(d)))n++;return n}
+function expected(g,today){const start=g.startDate||ROUTINE_START;if(today<start)return 0;let total=countDays(start,g.deadline);if(!total)return today>=g.deadline?g.target:0;return g.target*Math.min(1,countDays(start,today)/total)}
+function clearPreStartGeneratedTasks(){let n=db.tasks.length;db.tasks=db.tasks.filter(t=>!t.modelId||String(t.date||'')>=ROUTINE_START);if(db.tasks.length!==n)save()}
+function ensureDailyTasks(date){if(!workday(date))return;let made=false;for(const m of db.templates){if(db.tasks.some(t=>t.date===date&&t.modelId===m.id))continue;db.tasks.push({id:crypto.randomUUID(),date,owner:m.owner,front:m.front||'',task:m.task,type:m.type||'Outro',status:'A fazer',completedAt:'',minutes:null,notes:'',qty:Math.max(1,Number(m.qty)||1),count:0,modelId:m.id,leadId:''});made=true}if(made)save()}
+function taskUnits(t){return Math.max(1,Number(t.qty)||1)}
+function taskCount(t){return Math.min(taskUnits(t),Math.max(0,Number(t.count)||0))}
+function taskPct(t){return taskCount(t)/taskUnits(t)}
+function dateTasks(date,owner){return db.tasks.filter(t=>t.date===date&&(!owner||t.owner===owner))}
+function dayStats(date,owner){if(!workday(date))return{off:true,total:0,done:0,pct:1};let ts=dateTasks(date,owner),total=ts.reduce((a,t)=>a+taskUnits(t),0),done=ts.reduce((a,t)=>a+taskCount(t),0);return{off:false,total,done,pct:total?done/total:0}}
+function qualifies(date,owner){let s=dayStats(date,owner);return s.off||s.total>0&&s.pct>=.8}
+function streak(owner){let d=new Date();d.setDate(d.getDate()-(dayStats(day(),owner).pct>=.8?0:1));let n=0;for(let i=0;i<120;i++){let k=day(d);if(!workday(k)){d.setDate(d.getDate()-1);continue}if(!qualifies(k,owner))break;n++;d.setDate(d.getDate()-1)}return n}
+function updateRecords(){let today=day(),changed=false;for(let o of ['Wesley'])if(qualifies(today,o)){let n=Math.max(Number(db.bestStreak[o]||0),streak(o));if(n!==db.bestStreak[o]){db.bestStreak[o]=n;changed=true}}if(changed)save()}
+function xpValue(type){return {'Produzir amostra':10,'Trial pago':25,'Entrega':20,'Abordagem':8,'Follow-up':5,'Vaga':5,'Site':10,'Outro':5}[type]||5}
+function totalXP(){return db.tasks.reduce((n,t)=>n+taskCount(t)*xpValue(t.type),0)+db.leads.filter(l=>Number(l.received)>0).length*25}
+function progressRing(pct,label,owner){let tone='#69baff';return `<div class="ring" style="--pct:${Math.round(pct*100)}%;--ring:${tone}"><div><b>${Math.round(pct*100)}%</b><small>${esc(label)}</small></div></div>`}
+function showTab(tab){activeTab=tab;document.querySelectorAll('.navpill button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render()}
+function render(){ensureCycles();refreshFrontSelectors();let today=day();if(!selectedTaskDate||selectedTaskDate===lastCurrentDate)selectedTaskDate=today;lastCurrentDate=today;ensureDailyTasks(today);updateRecords();let m=metrics(),rev=m['Receita total (R$)'],due=db.leads.filter(l=>(l.nextStepDate||l.nextReturn)&&(l.nextStepDate||l.nextReturn)<=today&&!['Fechado','Perdido'].includes(l.status)).sort((a,b)=>(a.nextStepDate||a.nextReturn).localeCompare(b.nextStepDate||b.nextReturn)),recent=[...db.leads].sort((a,b)=>(b.created||'').localeCompare(a.created||''));if(!selectedId&&recent.length)selectedId=recent[0].id;if(selectedId&&!db.leads.some(l=>l.id===selectedId))selectedId=recent[0]?.id||null;
+ let funnel=FRONTS.map(front=>{let ls=db.leads.filter(l=>l.front===front);return `<div class="funnel"><span>${esc(front)}</span><span>${ls.filter(l=>['Abordado','Respondeu','Proposta/Trial','Fechado','Perdido'].some(s=>reached(l,s))).length}</span><span>${ls.filter(l=>['Respondeu','Proposta/Trial','Fechado'].some(s=>reached(l,s))).length}</span><span>${ls.filter(l=>['Proposta/Trial','Fechado'].some(s=>reached(l,s))).length}</span><span>${ls.filter(l=>reached(l,'Fechado')).length}</span></div>`}).join('');
+ let goals=db.goals.map((g,i)=>goalHtml(g,i,m,today)).join('');
+ let cycleObj=db.cycles.find(c=>c.id===selectedCycleId),cycleRevenue=cycleObj?metricValue('revenue',filteredLeads(cycleObj.start,cycleObj.end))+contributionValue(cycleObj.start,cycleObj.end):0,revenueTarget=db.goals.filter(g=>g.cycleId===selectedCycleId&&g.metric==='revenue').reduce((n,g)=>n+Number(g.target||0),0)||2000;let revenueCard=`<section class="card"><div class="eyebrow">Receita recebida · ${esc(cycleObj?.name||'período')}</div><div class="row"><div class="big">${money(cycleRevenue)}</div><div class="muted">de ${money(revenueTarget)}</div></div><div class="track"><div class="fill green" style="width:${Math.min(100,cycleRevenue/revenueTarget*100)}%"></div></div><div class="gfoot"><span>${Math.round(Math.min(100,cycleRevenue/revenueTarget*100))}% da meta</span><span>faltam ${money(Math.max(0,revenueTarget-cycleRevenue))}</span></div></section>`;
+ let todays=dateTasks(today),dailyLine=['Wesley'].map(o=>{let s=dayStats(today,o),left=todays.filter(t=>t.owner===o&&taskCount(t)<taskUnits(t)).slice(0,2).map(t=>t.task);return `<span><b class="person ${o==='Wesley'?'w':'e'}">${o}</b> ${s.off?'folga':`${s.done}/${s.total} ações${left.length?' · faltam '+esc(left.join(', ')):s.pct>=.8?' · dia concluído':''}`}</span>`}).join(' <i>•</i> ');
+ let todayLeads=db.leads.filter(l=>(l.created||'').slice(0,10)===today).length;
+ let proposals=db.leads.filter(l=>l.status==='Proposta/Trial').length,closed=db.leads.filter(l=>l.status==='Fechado').length;
+ let fronts=FRONTS.map(f=>({name:f,count:db.leads.filter(l=>l.front===f).length})),maxFront=Math.max(1,...fronts.map(x=>x.count));
+ let frontRows=fronts.map((x,i)=>`<div class="mix-row"><div><span class="mix-dot mix-${i}" style="background:hsl(${(i*83)%360} 75% 65%)"></span>${esc(x.name)}</div><b>${x.count}</b><div class="mix-track"><i class="mix-fill mix-${i}" style="width:${x.count/maxFront*100}%;background:hsl(${(i*83)%360} 75% 65%)"></i></div></div>`).join('');
+ let week=[];for(let i=6;i>=0;i--){let d=new Date(today+'T12:00:00');d.setDate(d.getDate()-i);let k=day(d);week.push({k,label:d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''),n:db.leads.filter(l=>(l.created||'').slice(0,10)===k).length})}let weekMax=Math.max(1,...week.map(x=>x.n));
+ let weekBars=week.map(x=>`<div class="week-col" title="${df(x.k)}: ${x.n} lead(s)"><span class="week-value">${x.n||''}</span><i style="height:${Math.max(5,x.n/weekMax*100)}%"></i><small>${esc(x.label)}</small></div>`).join('');
+ let overview=`<div class="view-pane"><div class="overview-layout"><div class="overview-main"><section class="hero-money"><div class="eyebrow">Jornada CRM · receita recebida</div><div class="hero-flex"><div><div class="hero-amount">${money(cycleRevenue)}</div><div class="hero-target">de ${money(revenueTarget)} · meta do ciclo</div><div class="hero-note">${Math.round(Math.min(100,cycleRevenue/revenueTarget*100))}% conquistado · faltam ${money(Math.max(0,revenueTarget-cycleRevenue))}</div></div><div class="hero-orb">${Math.round(Math.min(100,cycleRevenue/revenueTarget*100))}%<small>da meta</small></div></div><div class="hero-track"><i style="width:${Math.min(100,cycleRevenue/revenueTarget*100)}%"></i></div><div class="hero-buttons"><button class="hero-btn primary" onclick="openForm()">＋ Novo lead</button><button class="hero-btn" onclick="showTab('tasks')">Ver tarefas de hoje ↗</button></div></section><div class="overview-stats"><div class="overview-stat"><span>Leads hoje</span><b>${todayLeads}</b><small>registrados nesta data</small></div><div class="overview-stat"><span>Propostas / trials</span><b>${proposals}</b><small>em andamento</small></div><div class="overview-stat"><span>Fechados</span><b>${closed}</b><small>clientes ganhos</small></div></div><div class="overview-charts"><section class="chart-card"><div class="chart-head"><div><h2>Atividade de prospecção</h2><span class="tiny">Leads registrados · últimos 7 dias</span></div><span class="chart-pill">7 dias</span></div><div class="week-chart">${weekBars}</div></section><section class="chart-card"><div class="chart-head"><div><h2>Frentes do CRM</h2><span class="tiny">Leads por frente</span></div><span class="chart-total">${db.leads.length}<small> leads</small></span></div><div class="mix-list">${frontRows}</div></section></div><section class="card overview-goals"><div class="row"><h2>Metas principais</h2><button class="text-link" onclick="showTab('goals')">Ver todas ↗</button></div><div class="goal-list">${db.goals.slice(0,4).map((g,i)=>goalHtml(g,i,m,today)).join('')}</div></section></div><aside class="overview-side"><section class="side-card"><div class="row"><div><span class="eyebrow">Hoje · ${df(today)}</span><h2>Ritmo de hoje</h2></div><button class="text-link" onclick="showTab('tasks')">Tarefas ↗</button></div><div class="side-rings">${['Wesley'].map(o=>`<div class="side-person">${progressRing(dayStats(today,o).pct,o,o)}<div class="person ${o==='Wesley'?'w':'e'}">${o}</div><small>${dayStats(today,o).done}/${dayStats(today,o).total} ações</small></div>`).join('')}</div><div class="side-todo">${dailyLine}</div><button class="side-cta" onclick="showTab('tasks')">Continuar checklist <b>→</b></button></section><section class="side-card"><div class="row"><h2>Contribuições da Sara</h2><button class="text-link" onclick="showTab('support')">Abrir ↗</button></div><div class="streak-cards"><div><span class="tiny">Este mês</span><b>${money((db.saraContributions||[]).filter(x=>(x.date||'').slice(0,7)===monthKey()).reduce((a,x)=>a+Number(x.amount||0),0))}</b></div><div><span class="tiny">Acumulado</span><b>${money((db.saraContributions||[]).reduce((a,x)=>a+Number(x.amount||0),0))}</b></div></div></section><section class="side-card side-milestones"><div class="row"><h2>Conquistas</h2><span class="tiny">marcos</span></div>${milestoneHtml(m)}</section><section class="side-card"><div class="row"><h2>Sequência</h2><span class="badge unlocked">Jornada</span></div><div class="streak-cards">${['Wesley'].map(o=>`<div><span class="person ${o==='Wesley'?'w':'e'}">${o}</span><b>${streak(o)}<small> dias</small></b><span class="tiny">recorde ${db.bestStreak[o]||0}</span></div>`).join('')}</div></section></aside></div></div>`;
+ let cycle=db.cycles.find(c=>c.id===selectedCycleId),cycleGoals=db.goals.filter(g=>g.cycleId===selectedCycleId);let goalsView=`<div class="view-pane"><div class="grid"><section class="card s12"><div class="row"><div><div class="eyebrow">Ciclos e metas</div><h2>Períodos de acompanhamento</h2></div><button class="btn" onclick="createCycle()">＋ Novo ciclo</button></div><div class="cycle-list">${db.cycles.slice().sort((a,b)=>b.start.localeCompare(a.start)).map(c=>`<button class="cycle-chip ${c.id===selectedCycleId?'active':''}" onclick="selectCycle('${c.id}')">${esc(c.name)}<small>${df(c.start)} — ${df(c.end)} · ${c.status==='archived'?'Arquivado':c.status==='closed'?'Concluído':'Ativo'}</small></button>`).join('')}</div></section>${cycle?`<section class="card s12"><div class="row"><div><h2>${esc(cycle.name)}</h2><span class="tiny">${df(cycle.start)} — ${df(cycle.end)} · ${cycle.status==='active'?'Ativo':'Histórico preservado'}</span></div><div class="actions"><button class="btn alt" onclick="editCycle('${cycle.id}')">Editar período</button><button class="btn alt danger-btn" onclick="removeCycle('${cycle.id}')">Remover período</button>${cycle.status==='active'?`<button class="btn alt" onclick="closeCycle('${cycle.id}')">Concluir ciclo</button>`:`<button class="btn alt" onclick="reopenCycle('${cycle.id}')">Reabrir período</button>`}<button class="btn" onclick="addGoal('${cycle.id}')">＋ Nova meta</button></div></div><div class="goal-list">${cycleGoals.map(g=>goalHtml(g,db.goals.indexOf(g),m,today)).join('')||'<div class="none">Nenhuma meta neste período.</div>'}</div></section>`:''}<section class="card s12">${revenueCard}<p class="tiny">Indicadores de atividade usam leads criados dentro do período; receita usa valores recebidos registrados nos leads. Indicadores atuais não reescrevem períodos encerrados.</p></section></div></div>`;
+ let leadsView=`<div class="view-pane"><div class="grid"><section class="card s12"><h2>Funil por frente</h2><div class="funnel head"><span>Frente</span><span>Abordados</span><span>Respostas</span><span>Propostas</span><span>Fechados</span></div>${funnel}</section><section class="card s12" id="leads"><div class="master-heading"><h2>Leads <span class="tiny">(${db.leads.length})</span></h2><span class="tiny">Selecione um lead para ver detalhes</span></div><div class="lead-tools"><select class="lead-filter" onchange="setLeadFilter('owner',this.value)"><option>Todos responsáveis</option><option>Wesley</option></select><select class="lead-filter" onchange="setLeadFilter('status',this.value)"><option>Todos status</option>${STATUS.map(x=>`<option>${esc(x)}</option>`).join('')}</select><select class="lead-filter" onchange="setLeadFilter('front',this.value)"><option>Todas frentes</option>${FRONTS.map(x=>`<option>${esc(x)}</option>`).join('')}</select><input class="lead-search" type="search" placeholder="Buscar nome, frente, responsável ou status…" value="${esc(leadQuery)}" oninput="filterLeadList(this.value)"><button class="photo-btn" onclick="toggleTrash()">${showTrash?'Ver leads ativos':'Lixeira ('+db.trash.length+')'}</button></div>${showTrash?`${db.trash.length?`<div class="master-list">${db.trash.map(trashRow).join('')}</div>`:'<div class="none">A lixeira está vazia.</div>'}`:`${recent.length?`<div class="workspace"><div class="master-list">${recent.map(masterRow).join('')}</div><div class="detail-pane">${detailHtml(db.leads.find(l=>l.id===selectedId)||recent[0])}</div></div>`:'<div class="none">Ainda sem leads. Registre o primeiro para começar.</div>'}`}</section></div></div>`;
+ let returnsView=`<div class="view-pane"><div class="grid"><section class="card s12"><h2>Cobrar hoje <span class="tag">${due.length}</span></h2>${due.length?`<div class="leadlist">${due.map(leadRow).join('')}</div>`:'<div class="none">Nenhum retorno vencido.</div>'}</section></div></div>`;
+ let tasksView=taskView(selectedTaskDate);
+ let modelView=modelPage();
+ let reportsView=reportsPage(),supportView=supportPage();let pages={overview,goals:goalsView,leads:leadsView,returns:returnsView,tasks:tasksView,model:modelView,reports:reportsView,support:supportView};
+ document.querySelector('#panel').innerHTML=pages[activeTab]||overview;
+ document.querySelector('#today').textContent='Hoje · '+df(today);if(activeTab==='leads'&&!showTrash){filterLeadList(leadQuery);document.querySelectorAll('.lead-filter').forEach((el,i)=>el.value=[leadFilters.owner,leadFilters.status,leadFilters.front][i])}
+}
+function goalHtml(g,i,m,today){let cycle=db.cycles.find(c=>c.id===g.cycleId)||{start:'2026-12-22',end:g.deadline},leads=filteredLeads(cycle.start,cycle.end,'Wesley',g.front||'Todas'),metric=g.metric||legacyGoalMetric(g.name),actual=g.kind==='manual'?Number(g.actual||0):metric==='revenue'?metricValue(metric,leads)+contributionValue(cycle.start,cycle.end):metricValue(metric,leads),ex=expected({...g,startDate:cycle.start,deadline:g.deadline||cycle.end},today),pct=g.target?Math.min(1,actual/g.target):0,ep=g.target?Math.min(1,ex/g.target):0,ratio=ex?actual/ex:1,tone=ratio>=1?'green':ratio>=.8?'yellow':'red',remain=Math.max(0,g.target-actual),n=new Date(today+'T12:00:00');n.setDate(n.getDate()+1);let days=today>(g.deadline||cycle.end)?0:countDays(day(n),g.deadline||cycle.end),fmt=x=>g.kind==='money'||g.metric==='revenue'?money(x):Number(x).toLocaleString('pt-BR',{maximumFractionDigits:1});return `<div class="goal"><div class="goalhead"><b>${esc(g.name)}</b><span class="person ${'w'}">${esc(g.owner||'Wesley')}</span></div><div class="track"><div class="fill ${tone}" style="width:${pct*100}%"></div><i class="marker" style="left:${ep*100}%"></i></div><div class="gfoot"><span>${g.metric==='manual'?`realizado <input aria-label="Realizado ${esc(g.name)}" type="number" min="0" step="1" value="${Number(g.actual||0)}" onchange="editGoal(${i},'actual',this.value)">`:fmt(actual)} / <input aria-label="Meta ${esc(g.name)}" type="number" min="0" step="${g.metric==='revenue'?'50':'1'}" value="${esc(g.target)}" onchange="editGoal(${i},'target',this.value)"> · esperado ${fmt(ex)}</span><span>prazo <input aria-label="Prazo ${esc(g.name)}" type="date" value="${esc(g.deadline||cycle.end)}" onchange="editGoal(${i},'deadline',this.value)"></span></div><div class="gfoot"><span>${remain?fmt(remain)+' faltam':'Meta concluída'}</span><span>${remain?fmt(days?remain/days:remain)+' por dia útil':''}</span></div><div class="goal-actions"><button class="photo-btn" onclick="editGoalDetails(${i})">Editar</button><button class="photo-btn danger-btn" onclick="removeGoal(${i})">Remover meta</button></div></div>`}
+function filteredLeads(a='',b='',owner='Todos',front='Todas'){return db.leads.filter(l=>isInRange(l,a,b)&&(owner==='Todos'||l.owner===owner)&&(front==='Todas'||l.front===front))}
+function selectCycle(id){selectedCycleId=id;render()}function createCycle(){let k=prompt('Mês do novo ciclo (formato AAAA-MM, por exemplo 2026-12):',monthKey());if(!k||!/^\d{4}-\d{2}$/.test(k))return;let [y,m]=k.split('-').map(Number),start=`${k}-01`,d=new Date(y,m,0),end=day(d),id='cycle-'+k;if(db.cycles.some(c=>c.id===id)){alert('Já existe um ciclo para esse período.');return}let name=prompt('Nome para identificar este ciclo:',monthTitle(k));if(!name)return;db.cycles.push({id,name:name.trim(),start,end,status:'active',created:new Date().toISOString()});selectedCycleId=id;save();render();toast('Novo ciclo criado')}
+function editCycle(id){let c=db.cycles.find(x=>x.id===id);if(!c)return;let name=prompt('Nome para identificar este ciclo:',c.name);if(name===null)return;let start=prompt('Data de início (formato AAAA-MM-DD, por exemplo 2026-12-01):',c.start);if(start===null)return;let end=prompt('Data de término (formato AAAA-MM-DD, por exemplo 2026-12-31):',c.end);if(end===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)||end<start){alert('Confira as datas: use AAAA-MM-DD e escolha um término igual ou posterior ao início.');return}c.name=name.trim()||c.name;c.start=start;c.end=end;save();render()}
+function removeCycle(id){let c=db.cycles.find(x=>x.id===id);if(!c)return;if(!confirm(`Remover o período "${c.name}" e as ${db.goals.filter(g=>g.cycleId===id).length} metas vinculadas? Essa ação não pode ser desfeita.`))return;db.goals=db.goals.filter(g=>g.cycleId!==id);db.cycles=db.cycles.filter(x=>x.id!==id);selectedCycleId=db.cycles.find(x=>x.status==='active')?.id||db.cycles.slice().sort((a,b)=>b.start.localeCompare(a.start))[0]?.id||null;save();render();toast('Período removido')}function reopenCycle(id){let c=db.cycles.find(x=>x.id===id);if(!c||c.status==='active')return;c.status='active';save();render();toast('Período reaberto')}function closeCycle(id){let c=db.cycles.find(x=>x.id===id);if(!c||!confirm('Concluir este ciclo? Metas e resultados ficam preservados no histórico.'))return;c.status='closed';save();render();toast('Ciclo concluído e arquivado')}
+function addGoal(cycleId){let name=prompt('Nome da meta (ex.: Receita do mês):');if(!name)return;let metric=prompt('Indicador (digite um dos códigos abaixo para definir como o progresso será calculado): revenue = receita recebida; lead_count = quantidade de leads; outreach_local = contatos locais; outreach_international = contatos internacionais; paid_leads = leads com pagamento; closed = negócios fechados; closed_local = negócios locais fechados; closed_international = negócios internacionais fechados; manual = valor informado manualmente', 'lead_count');if(!['revenue','lead_count','outreach_local','outreach_international','paid_leads','closed','closed_local','closed_international','manual'].includes(metric)){alert('Código de indicador inválido. Digite exatamente um dos códigos apresentados na lista.');return}let target=Number(prompt('Valor que deseja alcançar (use apenas números; para receita, informe o valor em reais):',metric==='revenue'?'2000':'10'));if(!(target>0))return;let owner='Wesley',front=prompt('Frente relacionada (deixe em branco para considerar todas):','')||'';let c=db.cycles.find(x=>x.id===cycleId);db.goals.push({id:crypto.randomUUID(),name:name.trim(),owner,target,deadline:c?.end||day(),kind:metric==='revenue'?'money':metric==='manual'?'manual':'count',metric,front,cycleId,createdAt:new Date().toISOString()});save();render();toast('Meta criada')}
+function editGoalDetails(i){let g=db.goals[i];if(!g)return;let name=prompt('Nome da meta (ex.: Receita do mês):',g.name);if(name===null)return;let metric=prompt('Indicador (digite um dos códigos abaixo para definir como o progresso será calculado): revenue = receita recebida; lead_count = quantidade de leads; outreach_local = contatos locais; outreach_international = contatos internacionais; paid_leads = leads com pagamento; closed = negócios fechados; closed_local = negócios locais fechados; closed_international = negócios internacionais fechados; manual = valor informado manualmente',g.metric||'lead_count');if(metric===null)return;if(!['revenue','lead_count','outreach_local','outreach_international','paid_leads','closed','closed_local','closed_international','manual'].includes(metric)){alert('Código de indicador inválido. Digite exatamente um dos códigos apresentados na lista.');return}let front=prompt('Frente relacionada (deixe em branco para considerar todas):',g.front||'');if(front===null)return;g.name=name.trim()||g.name;g.metric=metric;g.kind=metric==='revenue'?'money':metric==='manual'?'manual':'count';g.owner='Wesley';g.front=front;save();render()}
+function removeGoal(i){if(!confirm('Remover esta meta? O histórico comercial não será apagado.'))return;db.goals.splice(i,1);save();render()}
+function milestoneHtml(m){let rev=m['Receita total (R$)'],items=[['Primeira resposta',db.leads.some(l=>reached(l,'Respondeu'))],['Primeira proposta',db.leads.some(l=>reached(l,'Proposta/Trial'))],['Primeiro trial pago',db.tasks.some(t=>t.type==='Trial pago'&&taskCount(t)>0)],['Primeira entrada',db.leads.some(l=>Number(l.received)>0)],['R$ 500',rev>=500],['R$ 1.000',rev>=1000],['R$ 2.000',rev>=2000],['7 dias de sequência',Number(db.bestStreak.Wesley||0)>=7]];return `<div class="badges">${items.map(([n,ok])=>`<span class="badge ${ok?'unlocked':''}">${ok?'✦':'◦'} ${n}</span>`).join('')}</div>`}
+function supportPage(){db.saraContributions=db.saraContributions||[];let month=selectedContributionMonth||monthKey(),rows=db.saraContributions.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')),monthly=rows.filter(x=>(x.date||'').slice(0,7)===month).reduce((n,x)=>n+Number(x.amount||0),0),all=rows.reduce((n,x)=>n+Number(x.amount||0),0),months={};rows.forEach(x=>{let k=(x.date||'').slice(0,7);months[k]=(months[k]||0)+Number(x.amount||0)});let monthRows=Object.keys(months).sort().reverse().map(k=>`<div class="report-row"><b>${esc(monthTitle(k))}</b><span>${money(months[k])}</span></div>`).join('');return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="eyebrow">Acompanhamento financeiro familiar</div><h2>Recursos recebidos da Sara</h2><p class="tiny">Registro simples de valores que ela contribui para o orçamento familiar. Não inclui leads, tarefas ou metas comerciais dela.</p><div class="report-kpis"><div><small>${esc(monthTitle(month))}</small><b>${money(monthly)}</b></div><div><small>Total acumulado</small><b>${money(all)}</b></div><div><small>Lançamentos</small><b>${rows.length}</b></div></div></section><section class="card s12"><h2>Registrar contribuição</h2><form class="contribution-form" onsubmit="addContribution(event)"><label>Data<input type="date" name="date" value="${day()}" required></label><label>Valor recebido (R$)<input type="number" name="amount" min="0.01" step="0.01" required placeholder="0,00"></label><label>Descrição (opcional)<input type="text" name="note" maxlength="160" placeholder="Ex.: contribuição do mês"></label><button class="btn">＋ Salvar contribuição</button></form></section><section class="card s12"><div class="row"><h2>Histórico</h2><label class="month-filter">Ver mês<input type="month" value="${esc(month)}" onchange="setContributionMonth(this.value)"></label></div>${rows.filter(x=>(x.date||'').slice(0,7)===month).length?`<div class="contribution-list">${rows.filter(x=>(x.date||'').slice(0,7)===month).map(x=>`<div class="lead contribution-row"><div><b>${df(x.date)} · ${money(x.amount)}</b><div class="tiny">${esc(x.note||'Sem descrição')}</div></div><div class="actions"><button class="photo-btn" onclick="editContribution('${esc(x.id)}')">Editar</button><button class="photo-btn danger-btn" onclick="deleteContribution('${esc(x.id)}')">Excluir</button></div></div>`).join('')}</div>`:'<div class="none">Nenhuma contribuição registrada neste mês.</div>'}</section><section class="card s12"><h2>Totais por mês</h2>${monthRows||'<div class="none">Os totais mensais aparecerão após os primeiros lançamentos.</div>'}</section></div></div>`}
+let selectedContributionMonth=monthKey();function setContributionMonth(k){if(k){selectedContributionMonth=k;render()}}function addContribution(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.currentTarget).entries()),amount=Number(d.amount);if(!(amount>0))return alert('Informe um valor maior que zero.');db.saraContributions=db.saraContributions||[];db.saraContributions.push({id:crypto.randomUUID(),date:d.date,amount,note:d.note.trim(),createdAt:new Date().toISOString()});selectedContributionMonth=d.date.slice(0,7);save();render();toast('Contribuição registrada')}function editContribution(id){let x=db.saraContributions.find(v=>v.id===id);if(!x)return;let amount=Number(prompt('Valor recebido pela Sara, em reais (R$):',x.amount));if(!(amount>0))return;let note=prompt('Descrição breve do que esse valor representa:',x.note||'');if(note===null)return;let date=prompt('Data do recebimento (formato AAAA-MM-DD, por exemplo 2026-12-22):',x.date);if(date===null||!/^\d{4}-\d{2}-\d{2}$/.test(date))return alert('Data inválida.');x.amount=amount;x.note=note.trim();x.date=date;selectedContributionMonth=date.slice(0,7);save();render()}function deleteContribution(id){if(!confirm('Excluir este lançamento de contribuição?'))return;db.saraContributions=db.saraContributions.filter(x=>x.id!==id);save();render()}
+function habitTrendHtml(){const habits=(db.life&&db.life.habits)||[],log=(db.life&&db.life.hlog)||{},now=new Date(day()+"T12:00:00"),start=new Date(now);start.setDate(start.getDate()-55);const weeks=Array.from({length:8},(_,i)=>({label:`Sem ${i+1}`,u:{},d:{}}));for(let dt=new Date(start);dt<=now;dt.setDate(dt.getDate()+1)){const key=day(dt),ix=Math.min(7,Math.floor((dt-start)/604800000));for(const [id,e] of Object.entries(log[key]||{})){weeks[ix].u[id]=(weeks[ix].u[id]||0)+Number(e.u||0);weeks[ix].d[id]=(weeks[ix].d[id]||0)+Number(e.d||0)}}const totals=habits.map(h=>({h,prev:weeks.slice(0,4).reduce((n,w)=>n+(w.u[h.id]||0),0),recent:weeks.slice(4).reduce((n,w)=>n+(w.u[h.id]||0),0),fails:weeks.slice(4).reduce((n,w)=>n+(w.d[h.id]||0),0)}));const max=Math.max(1,...weeks.flatMap(w=>habits.map(h=>w.u[h.id]||0)));let chart=habits.length?`<div style="display:grid;gap:10px;margin-top:12px">${habits.map(h=>`<div><div class="row"><b>${esc(h.n)}</b><span class="tiny">${weeks.slice(4).reduce((n,w)=>n+(w.u[h.id]||0),0)} nas últimas 4 semanas</span></div><div style="display:grid;grid-template-columns:repeat(8,1fr);gap:5px;align-items:end;height:100px">${weeks.map(w=>{let v=w.u[h.id]||0;return `<div title="${w.label}: ${v} conclusão(ões)" style="height:${Math.max(6,v/max*100)}%;background:#b7ff00;border-radius:5px 5px 0 0;align-self:end;position:relative"><small style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px">${v||''}</small></div>`}).join('')}</div><div class="tiny" style="display:grid;grid-template-columns:repeat(8,1fr);text-align:center">${weeks.map(w=>`<span>${w.label}</span>`).join('')}</div></div>`).join('')}</div>`:'<p class="tiny">Adicione hábitos e registre ocorrências para ver tendências.</p>';let advice=totals.map(x=>x.recent<x.prev?`<li><b>${esc(x.h.n)}:</b> houve menos conclusões nas últimas 4 semanas (${x.recent}) do que nas 4 anteriores (${x.prev}). Veja se a rotina, o horário ou o tamanho da meta mudou.</li>`:x.fails?`<li><b>${esc(x.h.n)}:</b> foram registradas ${x.fails} falha(s) nas últimas 4 semanas. Identifique em quais dias ou situações elas aparecem.</li>`:`<li><b>${esc(x.h.n)}:</b> frequência estável ou crescente nas últimas 4 semanas (${x.recent} conclusões).</li>`).join('');return `<section class="card s12"><div class="eyebrow">Hábitos</div><h2>Tendências das últimas 8 semanas</h2><p class="tiny">Cada barra mostra conclusões registradas por semana. A comparação usa as 4 semanas mais recentes contra as 4 anteriores.</p>${chart}<h3 style="margin-top:18px">O que os registros sugerem</h3><ul class="tiny">${advice}</ul><p class="tiny">As observações são regras simples baseadas nos registros, não previsões. Sem registros em um dia, o sistema não presume que houve falha.</p></section>`}function reportsPage(){let f=reportFilters,ls=filteredLeads(f.from,f.to,f.owner,f.front),rev=ls.reduce((n,l)=>n+Number(l.received||0),0),closed=ls.filter(l=>l.status==='Fechado'),proposal=ls.filter(l=>l.status==='Proposta/Trial'),responded=ls.filter(l=>['Respondeu','Proposta/Trial','Fechado'].includes(l.status)),conv=ls.length?Math.round(closed.length/ls.length*100):0,byFront=FRONTS.map((name,i)=>{let a=ls.filter(l=>l.front===name),won=a.filter(l=>l.status==='Fechado').length,amt=a.reduce((n,l)=>n+Number(l.received||0),0);return `<div class="report-row"><b>${esc(name)}</b><span>${a.length} leads</span><span>${a.length?Math.round(a.filter(x=>['Respondeu','Proposta/Trial','Fechado'].includes(x.status)).length/a.length*100):0}% responderam</span><span>${won} ganhos</span><span>${money(amt)}</span></div>`}).join('');return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="eyebrow">Relatórios</div><h2>Resultados por período</h2><div class="report-filters"><label>De <input type="date" value="${esc(f.from)}" onchange="setReportFilter('from',this.value)"></label><label>Até <input type="date" value="${esc(f.to)}" onchange="setReportFilter('to',this.value)"></label><label>Responsável <select onchange="setReportFilter('owner',this.value)"><option ${f.owner==='Todos'?'selected':''}>Todos</option><option ${f.owner==='Wesley'?'selected':''}>Wesley</option></select></label><label>Frente <select onchange="setReportFilter('front',this.value)"><option>Todas</option>${FRONTS.map(x=>`<option ${f.front===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label><button class="photo-btn" onclick="resetReportFilters()">Limpar</button></div><p class="tiny">Período aplicado pela data de criação do lead. Receita é a soma do campo “Recebido” dos leads do período; não é faturamento parcelado.</p></section><section class="card s12"><div class="report-kpis"><div><small>Leads criados</small><b>${ls.length}</b></div><div><small>Responderam ou avançaram</small><b>${responded.length}</b></div><div><small>Propostas / trials abertos</small><b>${proposal.length}</b></div><div><small>Fechados</small><b>${closed.length}</b></div><div><small>Conversão em fechamento</small><b>${conv}%</b></div><div><small>Receita recebida registrada</small><b>${money(rev)}</b></div></div></section><section class="card s12"><h2>Desempenho por frente</h2><div class="report-row report-head"><b>Frente</b><span>Leads</span><span>Resposta/avanço*</span><span>Ganhos</span><span>Receita recebida</span></div>${byFront}<p class="tiny">* Percentual de leads no status Respondeu, Proposta/Trial ou Fechado dividido pelo total da frente no período. Conversão geral = fechados ÷ leads criados.</p></section>${habitTrendHtml()}<section class="card s12"><h2>Funil no período</h2>${STATUS.map(st=>`<div class="report-row"><b>${esc(st)}</b><span>${ls.filter(l=>l.status===st).length} leads atualmente neste status</span></div>`).join('')}</section></div></div>`}
+function reportsPage(){let f=reportFilters,ls=filteredLeads(f.from,f.to,f.owner,f.front),rev=ls.reduce((n,l)=>n+Number(l.received||0),0),closed=ls.filter(l=>l.status==='Fechado'),proposal=ls.filter(l=>l.status==='Proposta/Trial'),responded=ls.filter(l=>['Respondeu','Proposta/Trial','Fechado'].includes(l.status)),conv=ls.length?Math.round(closed.length/ls.length*100):0,byFront=FRONTS.map((name,i)=>{let a=ls.filter(l=>l.front===name),won=a.filter(l=>l.status==='Fechado').length,amt=a.reduce((n,l)=>n+Number(l.received||0),0);return `<div class="report-row"><b>${esc(name)}</b><span>${a.length} leads</span><span>${a.length?Math.round(a.filter(x=>['Respondeu','Proposta/Trial','Fechado'].includes(x.status)).length/a.length*100):0}% responderam</span><span>${won} ganhos</span><span>${money(amt)}</span></div>`}).join('');return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="eyebrow">Relatórios</div><h2>Resultados por período</h2><div class="report-filters"><label>De <input type="date" value="${esc(f.from)}" onchange="setReportFilter('from',this.value)"></label><label>Até <input type="date" value="${esc(f.to)}" onchange="setReportFilter('to',this.value)"></label><label>Responsável <select onchange="setReportFilter('owner',this.value)"><option ${f.owner==='Todos'?'selected':''}>Todos</option><option ${f.owner==='Wesley'?'selected':''}>Wesley</option></select></label><label>Frente <select onchange="setReportFilter('front',this.value)"><option>Todas</option>${FRONTS.map(x=>`<option ${f.front===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label><button class="photo-btn" onclick="resetReportFilters()">Limpar</button></div><p class="tiny">Período aplicado pela data de criação do lead. Receita é a soma do campo “Recebido” dos leads do período; não é faturamento parcelado.</p></section><section class="card s12"><div class="report-kpis"><div><small>Leads criados</small><b>${ls.length}</b></div><div><small>Responderam ou avançaram</small><b>${responded.length}</b></div><div><small>Propostas / trials abertos</small><b>${proposal.length}</b></div><div><small>Fechados</small><b>${closed.length}</b></div><div><small>Conversão em fechamento</small><b>${conv}%</b></div><div><small>Receita recebida registrada</small><b>${money(rev)}</b></div></div></section><section class="card s12"><h2>Desempenho por frente</h2><div class="report-row report-head"><b>Frente</b><span>Leads</span><span>Resposta/avanço*</span><span>Ganhos</span><span>Receita recebida</span></div>${byFront}<p class="tiny">* Percentual de leads no status Respondeu, Proposta/Trial ou Fechado dividido pelo total da frente no período. Conversão geral = fechados ÷ leads criados.</p></section>${habitTrendHtml()}<section class="card s12"><h2>Funil no período</h2>${STATUS.map(st=>`<div class="report-row"><b>${esc(st)}</b><span>${ls.filter(l=>l.status===st).length} leads atualmente neste status</span></div>`).join('')}</section></div></div>`}
+function setReportFilter(k,v){reportFilters[k]=v;render()}function resetReportFilters(){reportFilters={from:'',to:'',owner:'Todos',front:'Todas'};render()}
+function taskView(date){let current=day(),all=dateTasks(date),stats=['Wesley'].map(o=>dayStats(date,o)),combined=dayStats(date),off=!workday(date);let blocks=['Wesley'].map((owner,idx)=>{let list=all.filter(t=>t.owner===owner),expected=db.templates.filter(t=>t.owner===owner);return `<section class="card task-person"><div class="row"><div><span class="person ${owner==='Wesley'?'w':'e'}">${owner}</span><h2 style="margin:4px 0">${date===current?'Checklist de hoje':'Checklist · '+df(date)}</h2></div>${progressRing(stats[idx].pct,stats[idx].off?'Folga':`${stats[idx].done}/${stats[idx].total}`,owner)}</div><div class="task-list">${off?'<div class="none">Folga configurada para esta data.</div>':list.length?list.map(t=>taskRow(t)).join(''):expected.filter(t=>!t.owner||t.owner===owner).map(t=>`<div class="task-row expected-row"><span class="task-check expected-check">·</span><div class="task-copy"><b>${esc(t.task)}</b><div class="tiny">Previsto · ${esc(t.type)}${t.front?' · '+esc(t.front):''}</div></div>${Number(t.qty)>1?`<span class="task-count">0/${Number(t.qty)}</span>`:''}</div>`).join('')||'<div class="none">Sem tarefas previstas no modelo.</div>'}</div>${!off&&!list.length&&expected.length?`<div class="expected-callout"><b>Sem registro para este dia.</b> O modelo previa ${expected.length} tarefa(s). <button class="mini-action" onclick="registerModelForDate('${date}')">Registrar rotina prevista</button></div>`:''}<div class="streak-line">${date===current?'Sequência atual:':'Progresso do dia:'} <b>${date===current?streak(owner)+' dias':Math.round(stats[idx].pct*100)+'%'}</b> · recorde ${db.bestStreak[owner]||0} dias</div></section>`}).join('');let xp=totalXP(),level=Math.floor(xp/100)+1,within=xp%100;return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="row"><div><div class="eyebrow">Tarefas · ${df(date)}${date===current?' · HOJE':''}</div><h2 style="margin:4px 0">O progresso é feito de ações pequenas.</h2><div class="daily-line">${['Wesley'].map((o,i)=>`<span class="person ${o==='Wesley'?'w':'e'}">${o}: ${stats[i].off?'folga':Math.round(stats[i].pct*100)+'%'}</span>`).join(' · ')} ${combined.off?'· juntos: folga':'· juntos '+Math.round(combined.pct*100)+'%'}</div></div><div class="actions"><button class="btn alt" onclick="showTab('model')">Editar modelo</button><button class="btn alt" onclick="selectedTaskDate='${current}';render()">Hoje</button><button class="btn" onclick="openAgendaEntry()">＋ Entrada na agenda</button></div></div><div class="xpbox"><div><b>Nível ${level}</b><span class="tiny"> · ${xp} XP totais</span></div><div class="xpbar"><span style="width:${within}%"></span></div><div class="tiny">${within}/100 XP para o próximo nível · ${combined.off?'Folga planejada.':combined.pct>=.8?'Dia concluído. Boa jornada!':combined.total?'Cada ação conta. Vamos avançar.':'Sem tarefas registradas neste dia.'}</div></div></section>${blocks}<section class="card s12"><div class="row"><h2>Calendário · 30 dias</h2><span class="tiny">Toque numa data para consultar ou registrar</span></div><div class="calendar-scroll"><div class="calendar">${calendarHtml(current,date)}</div></div><div class="legend"><span><i class="c-full"></i> Cumprido (≥80%)</span><span><i class="c-part"></i> Parcial</span><span><i class="c-empty"></i> Vazio / sem registro</span><span><i class="c-off"></i> Folga</span></div></section><section class="card s12"><h2>Marcos</h2>${milestoneHtml(metrics())}</section></div></div>`}
+function taskRow(t){let done=taskCount(t),qty=taskUnits(t),finished=done>=qty;return `<div class="task-row ${finished?'task-done':''}"><button class="task-check" title="Marcar progresso" onclick="advanceTask('${esc(t.id)}')">${finished?'✓':qty>1?'+1':'○'}</button><div class="task-copy"><b>${esc(t.task)}</b><div class="tiny">${esc(t.type)}${t.front?' · '+esc(t.front):''}${t.minutes?' · '+esc(t.minutes)+' min':''}${t.notes?' · '+esc(t.notes):''}${t.link?' · <a href="'+esc(t.link)+'" target="_blank" rel="noopener">link ↗</a>':''}</div></div>${qty>1?`<span class="task-count">${done}/${qty}</span>`:''}${t.type==='Abordagem'?`<button class="mini-action" onclick="newLeadFromTask('${esc(t.id)}')">Criar lead</button>`:''}<button class="mini-action" title="Registrar tempo gasto" onclick="setTaskMinutes('${esc(t.id)}')">min</button></div>`}
+function setTaskMinutes(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;let v=prompt('Tempo gasto nesta tarefa, em minutos (deixe em branco para remover o registro):',t.minutes??'');if(v===null)return;t.minutes=v.trim()===''?null:Math.max(0,Number(v)||0);save();render()}
+function calendarHtml(today,selected){let arr=[];for(let i=-15;i<15;i++){let d=new Date(today+'T12:00:00');d.setDate(d.getDate()+i);let k=day(d),s=dayStats(k),cls=s.off?'c-off':!s.total?'c-empty':s.pct>=.8?'c-full':s.pct>0?'c-part':'c-empty';arr.push(`<button type="button" class="cal-day ${cls} ${k===selected?'selected':''}" onclick="selectTaskDate('${k}')" title="${df(k)} · ${s.total?Math.round(s.pct*100)+'%':s.off?'folga':'sem registro'}"><b>${new Date(k+'T12:00:00').getDate()}</b><small>${new Date(k+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small><em>${s.off?'Folga':s.total?Math.round(s.pct*100)+'%':'—'}</em></button>`)}return arr.join('')}function selectTaskDate(date){const sc=document.querySelector('.calendar-scroll'),left=sc?sc.scrollLeft:0;ensureDailyTasks(date);selectedTaskDate=date;activeTab='tasks';document.querySelectorAll('.navpill button').forEach(b=>b.classList.toggle('active',b.dataset.tab==='tasks'));render();const next=document.querySelector('.calendar-scroll');if(next)next.scrollLeft=left}function registerModelForDate(date){ensureDailyTasks(date);selectedTaskDate=date;render()}
+function modelPage(){let rows=db.templates.map((t,i)=>`<div class="model-row"><select onchange="updateTemplate(${i},'owner',this.value)"><option ${t.owner==='Wesley'?'selected':''}>Wesley</option></select><select onchange="updateTemplate(${i},'front',this.value)"><option value="">Sem frente</option>${FRONTS.map(f=>`<option ${t.front===f?'selected':''}>${esc(f)}</option>`).join('')}</select><input value="${esc(t.task)}" aria-label="Nome da tarefa prevista neste modelo" onchange="updateTemplate(${i},'task',this.value)"><select onchange="updateTemplate(${i},'type',this.value)">${TYPES.map(x=>`<option ${t.type===x?'selected':''}>${esc(x)}</option>`).join('')}</select><input type="number" min="1" max="100" value="${taskUnits(t)}" aria-label="Número de vezes que a tarefa se repete no dia" onchange="updateTemplate(${i},'qty',this.value)"><button class="photo-btn" onclick="deleteTemplate(${i})">Excluir</button></div>`).join('');return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="row"><div><div class="eyebrow">Modelo recorrente</div><h2>Configure o checklist automático</h2><p class="tiny">As alterações valem para novas tarefas geradas a partir de amanhã; tarefas já criadas não são sobrescritas.</p></div><button class="btn" onclick="addTemplate()">＋ Adicionar ao modelo</button></div><div class="model-head"><span>Responsável</span><span>Frente</span><span>Tarefa</span><span>Tipo</span><span>Qtd.</span><span></span></div><div class="model-list">${rows}</div></section>${frontsHtml()}<section class="card s12"><h2>Folgas</h2><p class="tiny">Domingos são folga automaticamente. Para adicionar outros feriados, digite as datas separadas por vírgula no formato AAAA-MM-DD (ex.: 2026-12-25).</p><div class="row"><input class="holiday-input" id="holidayInput" value="${esc((db.holidays||[]).join(', '))}"><button class="btn alt" onclick="saveHolidays()">Salvar folgas</button></div><div class="tiny" style="margin-top:8px">Padrão: 25/12/2026 e 01/01/2027.</div></section></div></div>`}
+function advanceTask(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;const before=totalXP();let q=taskUnits(t),n=taskCount(t);if(q===1){n=n?0:1}else n=Math.min(q,n+1);t.count=n;t.status=n>=q?"Feito":"A fazer";t.completedAt=n>=q?new Date().toISOString():"";save();render();const after=totalXP();const gained=after-before;if(n>0)toast(gained>0?("Tarefa atualizada! +"+gained+" XP. Total: "+after):("Tarefa atualizada · "+after+" XP no total"))}
+function addOneTask(owner,front,name,type,qty,notes='',leadId=''){let t={id:crypto.randomUUID(),date:day(),owner,front:front||'',task:name,type:type||'Outro',status:'A fazer',completedAt:'',minutes:null,notes,qty:Math.max(1,Number(qty)||1),count:0,modelId:'',leadId};db.tasks.push(t);save();return t}
+function openAgendaEntry(){document.querySelector('#agendaChoice').classList.add('open')}function chooseAgenda(type){document.querySelector('#agendaChoice').classList.remove('open');if(type==='task')openTaskForm();else if(type==='checklist'){ensureDailyTasks(selectedTaskDate||day());render()}else if(type==='event')openAgendaEvent()}function openAgendaEvent(){let f=document.querySelector('#agendaEventForm');f.reset();f.elements.date.value=selectedTaskDate||day();document.querySelector('#agendaEventModal').classList.add('open')}function closeAgendaEvent(){document.querySelector('#agendaEventModal').classList.remove('open')}function saveAgendaEvent(e){if(e){e.preventDefault();e.stopPropagation()}const f=document.querySelector('#agendaEventForm'),v=Object.fromEntries(new FormData(f).entries());if(!v.title||!v.date)return;db.life.events.push({id:'ev'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:v.title,date:v.date,time:v.time||'',rep:v.rep||''});save();closeAgendaEvent();showTab('cal');render();toast('Evento criado')}function saveAgendaEventFromForm(){saveAgendaEvent(null)}function openTaskForm(){let f=document.querySelector('#taskForm');f.reset();f.elements.date.value=selectedTaskDate||day();document.querySelector('#taskModal').classList.add('open')}
+function closeTaskForm(){document.querySelector('#taskModal').classList.remove('open')}
+function saveTaskForm(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.currentTarget).entries()),t=addOneTask(d.owner,d.front,d.task,d.type,d.qty,d.notes);t.date=d.date||selectedTaskDate||day();selectedTaskDate=t.date;t.minutes=d.minutes?Number(d.minutes):null;t.link=d.link||'';save();closeTaskForm();render();toast('Tarefa criada')}
+function newLeadFromTask(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;taskLeadId=id;activeTab='leads';editingId=null;let f=document.querySelector('.form');f.reset();f.elements.owner.value=t.owner;f.elements.front.value=t.front||'Sites locais';f.elements.name.value='';f.elements.notes.value='Tarefa: '+t.task;document.querySelector('#formTitle').textContent='Novo lead a partir da abordagem';document.querySelector('#modal').classList.add('open');showTab('leads')}
+function maybeCreateTask(l,status){let type=status==='Fechado'?'Entrega':Number(l.received)>0?'Trial pago':'Produzir amostra';if(!confirm(`Lead atualizado. Criar tarefa de “${type}” para ${l.owner}?`))return;addOneTask(l.owner,l.front,`${type}: ${l.name}`,type,1,l.link||'',l.id);toast('Tarefa criada e vinculada ao lead')}
+function frontsHtml(){return `<section class="card s12"><div class="row"><div><h2>Frentes de trabalho</h2><p class="tiny">Adicione novas categorias quando identificar oportunidades. Renomear atualiza leads, tarefas e modelos existentes.</p></div><button class="btn alt" onclick="addFront()">＋ Nova frente</button></div><div class="front-list">${FRONTS.map((f,i)=>`<div class="front-row"><input aria-label="Nome da frente" value="${esc(f)}" onchange="renameFront(${i},this.value)"><span class="tiny">${db.leads.filter(l=>l.front===f).length} leads · ${db.tasks.filter(t=>t.front===f).length} tarefas</span><button class="photo-btn danger-btn" onclick="deleteFront(${i})">Excluir</button></div>`).join('')}</div></section>`}
+function addFront(){let name=prompt('Nome da nova frente de trabalho:');if(name===null)return;name=name.trim();if(!name)return;if(FRONTS.some(f=>f.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'))){alert('Essa frente já existe.');return}FRONTS.push(name);save();render();toast('Nova frente adicionada')}
+function renameFront(i,value){let old=FRONTS[i],name=String(value||'').trim();if(!old)return;if(!name){render();alert('Digite um nome para a frente.');return}if(FRONTS.some((f,j)=>j!==i&&f.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'))){render();alert('Esse nome já está sendo usado por outra frente.');return}FRONTS[i]=name;for(const list of [db.leads,db.trash,db.tasks,db.templates])for(const x of list)if(x.front===old)x.front=name;save();render();toast('Frente renomeada; registros relacionados atualizados')}
+function deleteFront(i){let name=FRONTS[i];if(!name)return;let used=[...db.leads,...db.trash,...db.tasks,...db.templates].some(x=>x.front===name);if(used){alert('Esta frente ainda está em uso. Renomeie-a ou atualize os registros e modelos antes de excluir.');return}if(!confirm(`Excluir a frente “${name}”?`))return;FRONTS.splice(i,1);save();render();toast('Frente excluída')}
+function refreshFrontSelectors(){let lead=document.querySelector('.form select[name=front]'),task=document.querySelector('#taskForm select[name=front]');if(lead){let old=lead.value;lead.innerHTML=FRONTS.map(f=>`<option>${esc(f)}</option>`).join('');if(FRONTS.includes(old))lead.value=old}if(task){let old=task.value;task.innerHTML='<option value="">Sem frente</option>'+FRONTS.map(f=>`<option>${esc(f)}</option>`).join('');if(FRONTS.includes(old))task.value=old}}
+function updateTemplate(i,key,val){if(!db.templates[i])return;db.templates[i][key]=key==='qty'?Math.max(1,Number(val)||1):val;save();render()}
+function addTemplate(){db.templates.push({id:crypto.randomUUID(),owner:'Wesley',front:'',task:'Nova tarefa diária',type:'Outro',qty:1});save();render()}
+function deleteTemplate(i){if(!confirm('Excluir esta linha do modelo? As tarefas já geradas ficam preservadas.'))return;db.templates.splice(i,1);save();render()}
+function saveHolidays(){db.holidays=document.querySelector('#holidayInput').value.split(',').map(x=>x.trim()).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x));save();render();toast('Folgas salvas')}
+function editGoal(i,key,val){db.goals[i][key]=['target','actual'].includes(key)?Number(val)||0:val;save();render()}
+function initials(name){return String(name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
+function photoSrc(l){return typeof l.photo==='string'&&/^data:image\/(?:webp|jpeg|png);base64,/i.test(l.photo)?l.photo:''}
+function avatar(l,large=false){let p=photoSrc(l),c='w';return `<span class="avatar ${c} ${large?'large':''}">${p?`<img src="${esc(p)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(initials(l.name))}</span>`}
+function masterRow(l){let c='w',sel=l.id===selectedId,amount=Number(l.received)>0?money(l.received):Number(l.value)>0?money(l.value):'—',date=l.nextReturn?'Retorno '+df(l.nextReturn):'Criado '+df((l.created||'').slice(0,10));return `<div class="master-item ${sel?'selected':''}" data-lead-search="${esc([l.name,l.front,l.owner,l.status,l.channel,l.notes].join(' ').toLowerCase())}" onclick="selectLead('${esc(l.id)}')">${avatar(l)}<div><div class="master-name">${esc(l.name)}</div><div class="mini"><span class="person ${c}">${esc(l.owner)}</span> · ${esc(l.front)}</div><span class="stage">${esc(l.status)}</span></div><div class="master-right"><div class="master-amount">${amount}</div><div class="master-date">${date}</div></div></div>`}
+function detailHtml(l){if(!l)return '<div class="none">Selecione um lead.</div>';let history=(l.history||[]).slice().reverse(),created=l.created?dtf(l.created):'—',links=l.link?`<a href="${esc(l.link)}" target="_blank" rel="noopener">Abrir link ↗</a>`:'Sem link cadastrado';return `<div class="detail-top"><div class="detail-identity">${avatar(l,true)}<div><h3>${esc(l.name)}</h3><div class="detail-sub">${esc(l.front)} · ${esc(l.owner)} · ${esc(l.channel||'canal não informado')}</div></div></div><div><select aria-label="Status atual" onchange="changeStatus('${esc(l.id)}',this.value)">${STATUS.map(s=>`<option ${s===l.status?'selected':''}>${esc(s)}</option>`).join('')}</select><div style="text-align:right;margin-top:7px;display:flex;justify-content:flex-end;gap:6px"><button type="button" class="photo-btn" onclick="openEdit('${esc(l.id)}')">Editar dados</button><button type="button" class="photo-btn danger-btn" onclick="trashLead('${esc(l.id)}')">Mover para lixeira</button><label class="photo-btn">Alterar foto<input hidden type="file" accept="image/*" onchange="changePhoto('${esc(l.id)}',this.files[0])"></label></div></div></div><div class="detail-stats"><div class="detail-stat"><label>Valor previsto</label><b>${money(l.value)}</b></div><div class="detail-stat"><label>Recebido</label><b>${money(l.received)}</b></div><div class="detail-stat"><label>Próxima data de retorno</label><b>${df(l.nextReturn)}</b></div></div><div class="detail-meta"><div class="meta-box"><label>Registrado em</label><div>${created}</div></div><div class="meta-box"><label>Contato / canal</label><div>${esc(l.channel||'—')}</div></div><div class="meta-box detail-links"><label>Link</label><div>${links}</div></div><div class="meta-box"><label>Notas</label><div class="detail-note">${esc(l.notes||'Sem notas.')}</div></div></div><div class="row"><div class="detail-sub">Histórico e interações</div><button class="photo-btn" onclick="addInteraction('${esc(l.id)}')">＋ Registrar contato</button></div><div class="next-step-box"><b>Próxima ação</b><div>${esc(l.nextStep||'Sem próxima ação registrada')}${l.nextStepDate?' · '+df(l.nextStepDate):''}</div><button class="photo-btn" onclick="setNextStep('${esc(l.id)}')">Editar próximo passo</button></div><div class="timeline">${[...history.map(h=>({kind:'status',label:'Status: '+h.status,at:h.at})),...(l.interactions||[]).map(x=>({kind:'contact',label:x.type+' · '+x.note,at:x.at}))].sort((a,b)=>(b.at||'').localeCompare(a.at||'')).map(h=>`<div class="timeitem"><i class="time-dot"></i><span><b>${esc(h.label)}</b> · ${h.at?dtf(h.at):'data não informada'}</span></div>`).join('')||'<span class="mini">Sem histórico disponível.</span>'}</div>`}
+function filterLeadList(q){leadQuery=String(q||'').toLocaleLowerCase('pt-BR').trim();applyLeadFilters()}function setLeadFilter(k,v){leadFilters[k]=v;applyLeadFilters()}function applyLeadFilters(){document.querySelectorAll('[data-lead-search]').forEach(el=>{let t=db.leads.find(x=>x.id===el.getAttribute('onclick')?.match(/selectLead\('([^']+)/)?.[1]);el.hidden=!el.dataset.leadSearch.includes(leadQuery)||(leadFilters.owner!=='Todos responsáveis'&&t?.owner!==leadFilters.owner)||(leadFilters.status!=='Todos status'&&t?.status!==leadFilters.status)||(leadFilters.front!=='Todas frentes'&&t?.front!==leadFilters.front)})}
+function toggleTrash(){showTrash=!showTrash;render()}
+function trashRow(l){return `<div class="lead"><div><b>${esc(l.name)}</b><div class="tiny">${esc(l.front)} · ${esc(l.owner)} · ${esc(l.status)} · removido ${df((l.deletedAt||'').slice(0,10))}</div></div><div class="actions"><button class="photo-btn" onclick="restoreLead('${esc(l.id)}')">Restaurar</button><button class="photo-btn danger-btn" onclick="deleteLeadForever('${esc(l.id)}')">Excluir definitivo</button></div></div>`}
+function trashLead(id){let i=db.leads.findIndex(l=>l.id===id);if(i<0)return;let l=db.leads.splice(i,1)[0];l.deletedAt=new Date().toISOString();db.trash.push(l);save();render();toast('Lead movido para a lixeira; é possível restaurar')}
+function restoreLead(id){let i=db.trash.findIndex(l=>l.id===id);if(i<0)return;let l=db.trash.splice(i,1)[0];delete l.deletedAt;db.leads.push(l);selectedId=id;showTrash=false;save();render();toast('Lead restaurado')}
+function deleteLeadForever(id){if(!confirm('Excluir este lead definitivamente? Essa ação não pode ser desfeita.'))return;db.trash=db.trash.filter(l=>l.id!==id);save();render();toast('Lead excluído definitivamente')}
+function addInteraction(id){let l=db.leads.find(x=>x.id===id);if(!l)return;let type=prompt('Como foi o contato? Digite: Ligação, E-mail, Mensagem, Reunião ou Outro.','Mensagem');if(!type)return;let note=prompt('O que foi conversado ou combinado?');if(!note)return;l.interactions=Array.isArray(l.interactions)?l.interactions:[];l.interactions.push({id:crypto.randomUUID(),type:type.trim(),note:note.trim(),at:new Date().toISOString()});save();render();toast('Interação registrada')}function setNextStep(id){let l=db.leads.find(x=>x.id===id);if(!l)return;let step=prompt('Qual é a próxima ação para este lead?',l.nextStep||'');if(step===null)return;let date=prompt('Quando fará essa ação? Use AAAA-MM-DD (ex.: 2026-12-22) ou deixe em branco para remover a data:',l.nextStepDate||l.nextReturn||'');if(date===null)return;if(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Data inválida.');return}l.nextStep=step.trim();l.nextStepDate=date;l.nextReturn=date;save();render();toast('Próximo passo atualizado')}
+function selectLead(id){selectedId=id;render()}
+function changePhoto(id,file){if(!file)return;compressPhoto(file).then(src=>{let l=db.leads.find(x=>x.id===id);if(l){l.photo=src;save();render();toast('Foto atualizada')}}).catch(e=>alert(e.message))}
+function compressPhoto(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith('image/'))return reject(Error('Escolha um arquivo de imagem.'));let img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let canvas=document.createElement('canvas'),scale=Math.min(1,240/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/webp',.72))};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Não foi possível abrir esta foto.'))};img.src=url})}
+function leadRow(l){let person='w';return `<div class="lead"><div><b>${esc(l.name)}</b> <span class="person ${person}">· ${esc(l.owner)}</span><div class="tiny">${esc(l.front)} · ${esc(l.channel||'sem canal')}${(l.nextStepDate||l.nextReturn)?' · próximo passo '+df(l.nextStepDate||l.nextReturn):''}${l.link?' · <a href="'+esc(l.link)+'" target="_blank" rel="noopener">abrir</a>':''}</div></div><select aria-label="Trocar status" onchange="changeStatus('${esc(l.id)}',this.value)">${STATUS.map(s=>`<option ${s===l.status?'selected':''}>${esc(s)}</option>`).join('')}</select></div>`}
+function editGoalAndKeep(){}
+function openForm(){editingId=null;taskLeadId=null;let f=document.querySelector('.form');f.reset();document.querySelector('#formTitle').textContent='Novo lead';document.querySelector('#modal').classList.add('open')}
+function openEdit(id){let l=db.leads.find(x=>x.id===id);if(!l)return;editingId=id;taskLeadId=null;let f=document.querySelector('.form');f.reset();for(let k of ['owner','front','name','channel','link','status','value','received','nextReturn','notes']){let el=f.elements.namedItem(k);if(el)el.value=l[k]??''}document.querySelector('#formTitle').textContent='Editar lead';document.querySelector('#modal').classList.add('open')}
+function closeForm(){document.querySelector('#modal').classList.remove('open')}
+async function saveLead(e){e.preventDefault();let form=e.currentTarget,d=Object.fromEntries(new FormData(form).entries()),now=new Date().toISOString(),existing=editingId?db.leads.find(x=>x.id===editingId):null;if(!existing&&!taskLeadId){let dupe=db.leads.find(l=>l.name.trim().toLocaleLowerCase('pt-BR')===d.name.trim().toLocaleLowerCase('pt-BR')&&l.front===d.front&&l.status!=='Perdido');if(dupe&&!confirm(`Já existe “${dupe.name}” em ${dupe.front} (${dupe.status}). Criar outro mesmo assim?`))return;if(d.front==='Vagas'&&!confirm('Confirma que já se candidatou/aplicou a esta vaga?'))return;}let photo='';try{if(form.elements.namedItem('photo').files[0])photo=await compressPhoto(form.elements.namedItem('photo').files[0])}catch(err){alert(err.message);return}if(existing){let before=JSON.stringify(existing),previousStatus=existing.status;existing.owner=d.owner;existing.front=d.front;existing.name=d.name.trim();existing.channel=d.channel;existing.link=d.link;existing.value=Number(d.value||0);existing.received=Number(d.received||0);existing.nextReturn=d.nextReturn;existing.notes=d.notes;if(photo)existing.photo=photo;if(existing.status!==d.status){existing.status=d.status;existing.history=existing.history||[];existing.history.push({status:d.status,at:now})}try{save()}catch(err){Object.assign(existing,JSON.parse(before));alert('Não foi possível salvar. O armazenamento pode estar cheio.');return}selectedId=existing.id;editingId=null;form.reset();closeForm();render();if(previousStatus!==existing.status&&['Proposta/Trial','Fechado'].includes(existing.status))setTimeout(()=>maybeCreateTask(existing,existing.status),80);else toast('Alterações salvas')}else{let l={id:crypto.randomUUID(),created:now,owner:d.owner,front:d.front,name:d.name.trim(),channel:d.channel,link:d.link,status:d.status,value:Number(d.value||0),received:Number(d.received||0),nextReturn:d.nextReturn,notes:d.notes,photo,history:[{status:d.status,at:now}]};db.leads.push(l);selectedId=l.id;if(taskLeadId){let task=db.tasks.find(x=>x.id===taskLeadId);if(task){task.count=Math.min(taskUnits(task),taskCount(task)+1);task.status=taskCount(task)>=taskUnits(task)?'Feito':'A fazer';task.completedAt=task.status==='Feito'?now:'';l.originTaskId=task.id}}try{save()}catch(err){db.leads.pop();alert('O armazenamento do navegador ficou sem espaço. Use fotos menores ou exporte um backup.');return}editingId=null;taskLeadId=null;form.reset();closeForm();if(l.received>0)toast('Lead salvo · entrada registrada');else toast('Lead salvo neste navegador');render()}}
+function changeStatus(id,status){let l=db.leads.find(x=>x.id===id);if(!l)return;let old=l.status;if(old!==status){l.status=status;l.history=l.history||[];l.history.push({status,at:new Date().toISOString()});save();render();if(['Proposta/Trial','Fechado'].includes(status))setTimeout(()=>maybeCreateTask(l,status),80);else toast('Status e histórico atualizados')}}
+function exportData(){let payload={format:'jornada-crm-backup-v2',exportedAt:new Date().toISOString(),...db};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='crm-jornada-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast('Backup completo baixado')}
+function importData(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.leads))throw Error('Arquivo não parece ser backup do CRM.');const defaults={leads:[],goals:clone(GOALS_DEFAULT),tasks:[],templates:clone(TEMPLATE_DEFAULT),holidays:HOLIDAYS.slice(),bestStreak:{Wesley:0},saraContributions:[],saraCleanupDone:false,trash:[],fronts:FRONTS_DEFAULT.slice(),cycles:[],life:{habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null}};const restored={...defaults,...x};restored.life={...defaults.life,...(x.life||{}),timer:null};Object.assign(db,restored);if(Array.isArray(db.fronts))FRONTS.splice(0,FRONTS.length,...db.fronts);save();render();toast('Backup completo restaurado')}catch(err){alert('Não foi possível importar: '+err.message)}e.target.value=''};r.readAsText(f)}
+function editGoal(i,key,val){db.goals[i][key]=['target','actual'].includes(key)?Number(val)||0:val;save();render()}
+function openForm(){editingId=null;taskLeadId=null;let f=document.querySelector('.form');f.reset();document.querySelector('#formTitle').textContent='Novo lead';document.querySelector('#modal').classList.add('open')}
+function openEdit(id){let l=db.leads.find(x=>x.id===id);if(!l)return;editingId=id;taskLeadId=null;let f=document.querySelector('.form');f.reset();for(let k of ['owner','front','name','channel','link','status','value','received','nextReturn','notes']){let el=f.elements.namedItem(k);if(el)el.value=l[k]??''}document.querySelector('#formTitle').textContent='Editar lead';document.querySelector('#modal').classList.add('open')}
+function closeForm(){document.querySelector('#modal').classList.remove('open')}
+function toast(s){let t=document.querySelector('#toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+cleanSaraOperationalData();clearPreStartGeneratedTasks();ensureDailyTasks(day());render();
+</script><style>
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.dcell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;min-height:104px;cursor:pointer;overflow:hidden}
+.week .dcell{min-height:440px}.dcell.out{opacity:.4}.dcell.hoje{border-color:var(--green);border-width:2px}
+.ev{font-size:11px;border-radius:6px;padding:2px 5px;margin-top:3px;background:#2b4c7e;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.t{background:#3a4152}.ev.r{background:#7a5a14}.ev.f{background:#1e6b45}.lrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.lrow>span{flex:1}
+#ldlg{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(420px,94vw)}#ldlg label{display:block;margin:8px 0;font-size:13px}#ldlg input,#ldlg select{width:100%}
+#lal{position:fixed;inset:0;z-index:99;background:#000d;color:#fff;display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center;font-size:24px}#lal[hidden]{display:none}
+@media(max-width:700px){.dcell{min-height:64px;padding:3px}.week{grid-template-columns:1fr}.week .dcell{min-height:60px}}
+</style>
+<dialog id="ldlg"></dialog><div id="lal" hidden><b></b><button class="btn" data-a="stop">Parar alarme</button></div>
+<script>
+(()=>{
+db.life=Object.assign({habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null},db.life||{});
+const L=()=>db.life,Q=s=>document.querySelector(s),uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),at=k=>new Date(k+'T12:00:00');
+let view='month',cur=at(day()),touched=false,fh=null,locked=false,busy=Promise.resolve(),ac;
+const _xp=totalXP;totalXP=()=>Math.max(0,_xp()+Object.values(L().hlog).reduce((n,d)=>n+Object.values(d).reduce((a,e)=>a+e.xp,0),0));
+const _save=save;save=()=>{if(touched)db.v=Date.now();_save();if(touched)write()};
+['pointerdown','keydown','change'].forEach(t=>addEventListener(t,()=>{touched=true;try{ac=ac||new AudioContext();ac.resume()}catch(e){}},true));
+const done=()=>{save();render()};
+function life(){const d=L().hlog[day()]||{},bal=totalXP()-L().spent;
+ return `<div class="grid"><section class="card s12"><h2>Hábitos</h2>${L().habits.map(h=>{const e=d[h.id]||{u:0,d:0},on=L().timer?.id===h.id;return `<div class="lrow"><button class="btn" data-a="up" data-id="${h.id}">+</button><span>${esc(h.n)}<br><small>+${e.u} / -${e.d} hoje · ${h.x} XP</small></span><b data-clock="${h.id}"></b><button class="btn alt" data-a="timer" data-id="${h.id}">${on?'⏹':'▶'}</button><button class="btn alt" data-a="eh" data-id="${h.id}">✎</button><button class="btn alt" data-a="down" data-id="${h.id}">-</button></div>`}).join('')}<p><button class="btn" data-a="eh">＋ Hábito</button> </p></section>
+ <section class="card s12"><h2>Recompensas · saldo ${bal} XP</h2>${L().rewards.map(r=>`<div class="lrow"><span>${esc(r.n)} · ${r.c} XP</span><button class="btn" data-a="buy" data-id="${r.id}" ${bal<r.c?'disabled':''}>Resgatar</button><button class="btn alt" data-a="er" data-id="${r.id}">✎</button></div>`).join('')}<p><button class="btn" data-a="er">＋ Recompensa</button></p></section></div>`}
+const occurs=(e,k)=>k===e.date||(k>e.date&&(e.rep==='d'||(e.rep==='w'&&at(k).getDay()===at(e.date).getDay())||(e.rep==='m'&&k.slice(8)===e.date.slice(8))));
+function items(k){const o=L().events.filter(e=>occurs(e,k)).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(e=>`<div class="ev" draggable="${!e.rep}" data-a="ev" data-id="${e.id}">${e.time||''} ${esc(e.title)}</div>`);
+ const ts=dateTasks(k);if(ts.length){for(const t of ts)o.push(`<div class="ev t" data-a="tk" data-k="${k}" title="Tarefa · ${esc(t.type||'Outro')}">${esc(t.task)}</div>`);const s=dayStats(k);o.push(`<div class="ev t" data-a="tk" data-k="${k}">Checklist ${s.done}/${s.total}</div>`)}
+ const h=Object.values(L().hlog[k]||{});if(h.length)o.push(`<div class="ev t">Hábitos +${h.reduce((n,e)=>n+e.u,0)} -${h.reduce((n,e)=>n+e.d,0)}</div>`);
+ db.leads.forEach(l=>{if((l.nextStepDate||l.nextReturn)===k&&!['Fechado','Perdido'].includes(l.status))o.push(`<div class="ev r">Cobrar ${esc(l.name)}</div>`);const f=(l.history||[]).find(x=>x.status==='Fechado');if(f&&day(new Date(f.at))===k)o.push(`<div class="ev f">Fechado ${esc(l.name)} ${money(l.received)}</div>`)});return o.join('')}
+function cal(){const s=new Date(cur);if(view==='month')s.setDate(1);s.setDate(s.getDate()-s.getDay());let c='';
+ for(let i=0;i<(view==='month'?42:7);i++){const d=new Date(s);d.setDate(d.getDate()+i);const k=day(d);c+=`<div class="dcell ${view==='month'&&d.getMonth()!==cur.getMonth()?'out':''} ${k===day()?'hoje':''}" data-a="new" data-k="${k}"><small>${view==='week'?df(k):d.getDate()}</small>${items(k)}</div>`}
+ return `<section class="card"><p><button class="btn alt" data-a="prev">‹</button> <button class="btn alt" data-a="now">Hoje</button> <button class="btn alt" data-a="next">›</button> <b>${monthTitle(monthKey(day(cur)))}</b> <button class="btn alt" data-a="view">${view==='month'?'Ver semana':'Ver mês'}</button> <button class="btn alt" data-a="ics">Exportar .ics</button></p><div class="mgrid">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x=>`<small>${x}</small>`).join('')}</div><div class="mgrid ${view==='week'?'week':''}">${c}</div></section>`}
+const _render=render;render=()=>{_render();if(activeTab==='life')Q('#panel').innerHTML=life();if(activeTab==='cal')Q('#panel').innerHTML=cal()};
+function form(fields,ok,del){const d=Q('#ldlg');d.innerHTML=fields.map(([id,l,v,t])=>`<label>${l}${t==='rep'?`<select id="f_${id}">${[['','Não repete'],['d','Diário'],['w','Semanal'],['m','Mensal']].map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('')}</select>`:`<input id="f_${id}" type="${t||'text'}" value="${esc(String(v??''))}">`}</label>`).join('')+`<p><button class="btn" id="fok">Salvar</button> <button class="btn alt" id="fno">Cancelar</button> ${del?'<button class="btn alt" id="fdel">Apagar</button>':''}</p>`;
+ d.showModal();const val=()=>Object.fromEntries(fields.map(([id])=>[id,d.querySelector('#f_'+id).value]));
+ d.querySelector('#fok').onclick=()=>{ok(val());d.close();done()};d.querySelector('#fno').onclick=()=>d.close();if(del)d.querySelector('#fdel').onclick=()=>{if(confirm('Apagar?')){del();d.close();done()}}}
+function editEvent(e,k){form([['title','Título',e?.title],['date','Data',e?.date||k,'date'],['time','Hora',e?.time,'time'],['rep','Repetição',e?.rep||'','rep']],v=>{if(!v.title||!v.date)return;e?Object.assign(e,v):L().events.push({id:uid(),...v})},e&&(()=>L().events=L().events.filter(x=>x!==e)))}
+function editHabit(h){const f=[['n','Nome',h?.n],['x','XP',h?.x??10,'number'],['min','Minutos do timer (0 = sem alarme)',h?.min??0,'number']];if(h){const e=(L().hlog[day()]||{})[h.id]||{u:0,d:0};f.push(['date','Dia a corrigir',day(),'date'],['u','Quantas vezes concluído nesse dia',e.u,'number'],['d','Falhas nesse dia',e.d,'number'])}
+ form(f,v=>{const o=h||{id:uid()};Object.assign(o,{n:v.n||'Hábito',x:Math.max(1,+v.x||10),min:Math.max(0,+v.min||0)});if(!h){L().habits.push(o);return}if(!v.date||v.date>day())return;const g=L().hlog[v.date]||={},e=g[o.id]||{u:0,d:0,xp:0},u=Math.max(0,+v.u),n=Math.max(0,+v.d);if(u!==e.u||n!==e.d)g[o.id]={u,d:n,xp:e.xp+(u-e.u)*o.x-(n-e.d)*o.x}
+ },h&&(()=>L().habits=L().habits.filter(x=>x!==h)));
+ if(h&&Q('#f_date'))Q('#f_date').onchange=ev=>{const e=(L().hlog[ev.target.value]||{})[h.id]||{u:0,d:0};Q('#f_u').value=e.u;Q('#f_d').value=e.d}}
+function mark(h,s){const g=L().hlog[day()]||={},e=g[h.id]||={u:0,d:0,xp:0};if(s>0){e.u++;}else e.d++;e.xp+=s*h.x;done()}
+function alarm(){const t=L().timer,h=t&&L().habits.find(x=>x.id===t.id),el=h&&Math.floor((Date.now()-t.t)/1000);
+ document.querySelectorAll('[data-clock]').forEach(c=>c.textContent=h&&c.dataset.clock===h.id?Math.floor(el/60)+':'+String(el%60).padStart(2,'0'):'');
+ const on=!!h&&h.min>0&&!t.ack&&el>=h.min*60;Q('#lal').hidden=!on;if(on){Q('#lal b').textContent='⏰ '+h.n;if(ac){const o=ac.createOscillator();o.frequency.value=880;o.connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}}}
+try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)']))).onmessage=alarm}catch(e){setInterval(alarm,1000)}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function ics(){const R={d:'DAILY',w:'WEEKLY',m:'MONTHLY'},n=s=>s.replace(/[-:]/g,'');download('agenda.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hub//PT',...L().events.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@hub','DTSTAMP:'+n(day())+'T000000Z',e.time?'DTSTART:'+n(e.date)+'T'+n(e.time)+'00':'DTSTART;VALUE=DATE:'+n(e.date),...(e.time?['DURATION:PT1H']:[]),...(e.rep?['RRULE:FREQ='+R[e.rep]]:[]),'SUMMARY:'+e.title.replace(/([,;\\])/g,'\\$1'),'END:VEVENT']),'END:VCALENDAR'].join('\r\n'),'text/calendar')}
+const acts={up:h=>mark(h,1),down:h=>mark(h,-1),eh:h=>editHabit(h),
+ timer:h=>{const t=L().timer;if(t&&t.id!==h.id)return toast('Já existe um timer rodando');L().timer=t?null:{id:h.id,t:Date.now()};done();alarm()},
+ stop:()=>{L().timer.ack=true;save();alarm()},
+ buy:r=>{if(totalXP()-L().spent<r.c)return;L().spent+=r.c;L().redeemed.push({d:day(),n:r.n,c:r.c});done()},
+ er:r=>form([['n','Nome',r?.n],['c','Custo (XP)',r?.c??60,'number']],v=>{const o=r||{id:uid()};Object.assign(o,{n:v.n||'Recompensa',c:Math.max(1,+v.c||60)});if(!r)L().rewards.push(o)},r&&(()=>L().rewards=L().rewards.filter(x=>x!==r))),
+ ics,
+ prev:()=>move(-1),next:()=>move(1),now:()=>{cur=at(day());render()},view:()=>{view=view==='month'?'week':'month';render()}};
+function move(s){view==='month'?cur.setMonth(cur.getMonth()+s,1):cur.setDate(cur.getDate()+7*s);render()}
+addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const{a,id,k}=b.dataset;
+ if(a==='new')return editEvent(null,k);if(a==='ev')return editEvent(L().events.find(e=>e.id===id));if(a==='tk'){selectedTaskDate=k;return showTab('tasks')}
+ acts[a]?.(L().habits.find(x=>x.id===id)||L().rewards.find(x=>x.id===id))});
+addEventListener('dragstart',e=>{const b=e.target.closest?.('.ev[data-id]');if(b)e.dataTransfer.setData('text',b.dataset.id)});
+addEventListener('dragover',e=>{if(e.target.closest?.('.dcell'))e.preventDefault()});
+addEventListener('drop',e=>{const c=e.target.closest?.('.dcell'),ev=c&&L().events.find(x=>x.id===e.dataTransfer.getData('text'));if(ev){e.preventDefault();ev.date=c.dataset.k;done()}});
+Q('#lhf').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.habits))throw 0;const clean=a=>a.map(o=>({...o,id:String(o.id).replace(/[^\w-]/g,'')}));Object.assign(L(),{habits:clean(x.habits),hlog:x.hlog||{},rewards:clean(x.rewards||[]),spent:0});done();toast('Life Hub importado')}catch(z){toast('Arquivo sem hábitos')}e.target.value=''};
+/* sync por arquivo */
+const bar=document.createElement('span');bar.innerHTML='<button class="btn alt" id="so">Abrir JSON sync</button> <button class="btn alt" id="sn">Criar JSON sync</button> <small id="ss"></small>';Q('.actions').append(bar);
+const st=t=>Q('#ss').textContent=t,queue=f=>busy=busy.then(f).catch(()=>st('⚠ erro no arquivo'));
+const put=async()=>{const w=await fh.createWritable();await w.write(JSON.stringify({format:'jornada-crm-backup-v2',...db}));await w.close();st('salvo '+new Date().toLocaleTimeString('pt-BR'))};
+function write(){if(fh&&!locked)queue(put)}
+function pull(force){if(fh&&!locked)queue(async()=>{const t=await(await fh.getFile()).text();if(!t.trim())return put();const x=JSON.parse(t);if(!Array.isArray(x.leads))throw 0;
+ if(force||(x.v||0)>(db.v||0)){localStorage.setItem(KEY,t);Object.assign(db,loadDB());if(x.fronts)FRONTS.splice(0,FRONTS.length,...x.fronts);db.life=Object.assign({habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null},db.life);render();st('carregado')}else if((db.v||0)>(x.v||0))await put()})}
+const idb=(m,f)=>new Promise((ok,no)=>{const o=indexedDB.open('hubsync',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=no;o.onsuccess=()=>{const q=f(o.result.transaction('k',m).objectStore('k'));q.onsuccess=()=>ok(q.result);q.onerror=no}});
+async function link(h,force){if(await h.requestPermission({mode:'readwrite'})!=='granted')return;fh=h;locked=false;Q('#so').textContent='Abrir JSON sync';try{await idb('readwrite',s=>s.put(h,'h'))}catch(e){}pull(force)}
+const types=[{accept:{'application/json':['.json']}}];
+Q('#so').onclick=async()=>{try{locked?await link(fh,false):await link((await showOpenFilePicker({types}))[0],true)}catch(e){}};
+Q('#sn').onclick=async()=>{try{const h=await showSaveFilePicker({suggestedName:'hub.json',types});fh=null;await link(h,false);queue(put)}catch(e){}};
+if(!window.showOpenFilePicker){bar.hidden=true}else idb('readonly',s=>s.get('h')).then(async h=>{if(!h)return;fh=h;if(await h.queryPermission({mode:'readwrite'})==='granted')pull();else{locked=true;Q('#so').textContent='Reativar sync';st('reative antes de editar')}}).catch(()=>{});
+setInterval(()=>{if(!document.hidden)pull()},3000);
+[['life','Hábitos'],['cal','Calendário']].forEach(([t,n])=>{const b=document.createElement('button');b.dataset.tab=t;b.textContent=n;b.onclick=()=>showTab(t);Q('.navpill').append(b)});
+render();
+})();
+</script>
+<style>
+.top,.notice,.navright{display:none}main{max-width:1400px;width:100%;padding:8px 12px;overflow-x:hidden}.navbar{width:100%;margin-bottom:8px;gap:8px;height:auto;min-height:46px;min-width:0;overflow:hidden}.brand{flex:0 1 auto;min-width:0}.navpill{flex:1 1 auto;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#697386 transparent}.navpill::-webkit-scrollbar,.sub::-webkit-scrollbar{height:4px}.navpill::-webkit-scrollbar-thumb,.sub::-webkit-scrollbar-thumb{background:#697386;border-radius:9px}
+.sub{display:flex;gap:8px;margin:0 -3px 8px;padding:4px 3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#697386 transparent}.sub button{flex:0 0 auto;border-radius:999px;min-height:44px;padding:9px 16px;white-space:nowrap}.sub button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:1px}
+.cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}.col{min-width:0;display:grid;gap:10px;align-content:start}
+#cfg{display:none;margin-bottom:10px}#cfg .actions{display:flex;flex-wrap:wrap;gap:8px}#cfg .notice{display:block}
+.card{padding:12px}.model-row select:first-child,.model-head span:first-child,select[onchange*="setLeadFilter('owner'"],label:has(select[onchange*="'owner'"]),.field:has(select[name=owner]){display:none}
+.model-row,.model-head{grid-template-columns:1fr 2fr 1fr 70px auto!important}
+.hsub{display:none}.col>*{width:100%!important;max-width:none!important;margin:0!important;grid-column:1/-1!important}#panel.auto{height:auto!important}
+@media(min-width:900px){#panel{height:auto;min-height:calc(100dvh - 80px);overflow:visible}#panel.has-sub{height:calc(100dvh - 118px)}.cols{height:auto;min-height:100%}.col{overflow:visible;min-height:0}
+ .mgrid .dcell{min-height:calc((100dvh - 220px)/6);max-height:calc((100dvh - 220px)/6);overflow:auto}.week .dcell{min-height:calc(100dvh - 210px);max-height:none}.master-list{max-height:calc(100dvh - 290px)}}
+@media(max-width:899px){.cols{display:block;height:auto}.col{display:none;overflow:visible}.col.on{display:grid}.hsub{display:flex}.brand{display:none}.navpill button{padding-left:7px!important;padding-right:7px!important}.model-row,.model-head{grid-template-columns:1fr!important}}
+</style>
+<script>
+(()=>{
+const Q=s=>document.querySelector(s),panel=Q('#panel'),base=render;
+const GROUPS={hoje:['tasks','life','returns'],crm:['leads'],cal:['cal'],res:['overview','goals','reports','support'],cfg:['model']};
+const groupOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(t))||'hoje';
+let col=0;
+const nav=Q('.navpill');nav.innerHTML='';
+[['hoje','Hoje','tasks'],['crm','CRM','leads'],['cal','Agenda','cal'],['res','Resultados','overview'],['cfg','⚙','model']].forEach(([g,n,t])=>{const b=document.createElement('button');b.dataset.g=g;b.textContent=n;if(g==='cfg')b.title='Ajustes';b.onclick=()=>showTab(t);nav.append(b)});
+const add=document.createElement('button');add.className='btn';add.textContent='＋ Lead';add.onclick=()=>openForm();
+const warn=document.createElement('button');warn.className='btn alt';warn.hidden=true;warn.onclick=()=>Q('#so').click();Q('.navbar').append(warn,add);
+const cfg=document.createElement('div');cfg.id='cfg';cfg.append(Q('.actions'),Q('.notice'));panel.before(cfg);
+const subs=document.createElement('div');panel.before(subs);
+const ss=Q('#ss');if(ss)new MutationObserver(()=>{warn.hidden=!/reative|⚠/.test(ss.textContent);warn.textContent='⚠ Sync'}).observe(ss,{childList:true});
+const btn=(label,on,fn)=>{const b=document.createElement('button');b.className='btn alt';b.textContent=label;b.setAttribute('aria-pressed',on);b.onclick=fn;return b};
+const part=t=>{activeTab=t;base();return [...panel.querySelectorAll('.grid>section, .view-pane>section, :scope>section')]};
+showTab=t=>{activeTab=t;render()};
+render=()=>{const tab=activeTab,g=groupOf(tab),keep=[...panel.querySelectorAll('.col')].map(c=>c.scrollTop);
+ if(g==='hoje'){const cols=[0,1,2].map(i=>{const d=document.createElement('div');d.className='col'+(i===col?' on':'');return d});
+  cols[0].append(...part('tasks').sort((a,b)=>b.classList.contains('task-person')-a.classList.contains('task-person')));const [hab,...rew]=part('life');if(hab)cols[1].append(hab);cols[2].append(...part('returns'),...rew);
+  const hist=(db.life.redeemed||[]).slice(-5).reverse();
+  if(rew[0]&&hist.length){const p=document.createElement('p');p.className='tiny';p.textContent='Resgatados: '+hist.map(r=>df(r.d)+' '+r.n).join(' · ');rew[0].append(p)}
+  activeTab=tab;const w=document.createElement('div');w.className='cols';w.append(...cols);panel.replaceChildren(w);cols.forEach((c,i)=>c.scrollTop=keep[i]||0)}
+ else{activeTab=tab;base()}
+ subs.replaceChildren();subs.className='sub'+(g==='hoje'?' hsub':'');
+ if(g==='hoje')['Checklist','Hábitos','Cobrar e prêmios'].forEach((n,i)=>subs.append(btn(n,i===col,()=>{col=i;render()})));
+ if(g==='res')[['overview','Resumo'],['goals','Metas'],['reports','Relatórios'],['support','Sara']].forEach(([t,n])=>subs.append(btn(n,t===tab,()=>showTab(t))));
+ panel.classList.toggle('has-sub',g==='res');panel.classList.toggle('auto',g==='cfg');cfg.style.display=g==='cfg'?'block':'none';
+ nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.g===g));
+ panel.querySelectorAll('.task-row').forEach(r=>{const c=r.querySelector('.task-count'),k=r.querySelector('.task-check[onclick]');if(!c||!k)return;const id=k.getAttribute('onclick').match(/'([^']+)'/)[1],x=db.tasks.find(v=>v.id===id);if(!x||!taskCount(x))return;
+  const b=document.createElement('button');b.className='mini-action';b.textContent='-1';b.onclick=()=>{x.count=taskCount(x)-1;x.status='A fazer';x.completedAt='';save();render()};r.append(b)})};
+/* XP por tempo: 1 XP por minuto, teto de 180 por registro */
+const bonus=m=>Math.min(180,Math.max(0,Math.floor(Number(m)||0)));
+const _xp=totalXP;totalXP=()=>_xp()+db.tasks.reduce((n,t)=>n+bonus(t.minutes),0);
+addEventListener('click',e=>{const b=e.target.closest('[data-a="timer"]'),t=db.life.timer;if(!b||!t||t.id!==b.dataset.id)return;const m=bonus((Date.now()-t.t)/60000);if(!m)return;
+ const d=db.life.hlog[day()]||={},h=d[t.id]||={u:0,d:0,xp:0};h.xp+=m;toast('+'+m+' XP pelo tempo')},true);
+activeTab='tasks';render();
+})();
+</script>
+<script>
+/* ===== Jornada Cloud Sync v1: bloco opcional adicionado em 2026-12-22 ===== */
+/* Jornada Cloud Sync v1: sincronizacao opcional com Supabase.
+   Sem configuracao, o Hub continua 100% local como antes.
+   Chaves usadas apenas no navegador: configuracao publica, sessao e metadados de sincronizacao. */
+(()=>{
+'use strict';
+const CFG_KEY='jornada-cloud-config-v1',SESSION_KEY='jornada-cloud-session-v1',META_KEY='jornada-cloud-meta-v1';
+const TABLE='hub_states',PUSH_DELAY=650,POLL_MS=20000;
+let cfg=readJson(localStorage.getItem(CFG_KEY));
+if(cfg&&(!cfg.url||!cfg.key))cfg=null;
+let session=readJson(localStorage.getItem(SESSION_KEY));
+if(session&&(!session.access_token||!session.refresh_token||!session.user||!session.user.id))session=null;
+if(!cfg)session=null;
+let meta=readJson(localStorage.getItem(META_KEY));
+if(meta&&(!meta.userId||!meta.revision))meta=null;
+let status='off',statusMsg='',conflict=null,loginMessage='',retryStep=0;
+let busy=false,syncPaused=true,needPush=false,pushTimer=null,retryTimer=null,refreshPromise=null,busyLogin=false;
+let modal=null,lastInteraction=Date.now(),started=false;
+
+function readJson(s){try{return s?JSON.parse(s):null}catch(e){return null}}
+function base(){return String(cfg&&cfg.url||'').replace(/\/+$/,'')}
+function uid(){return session&&session.user&&session.user.id||''}
+function currentMeta(){return meta&&meta.userId===uid()?meta:null}
+function fmtTime(ms){try{return ms?new Date(Number(ms)).toLocaleString('pt-BR'):'—'}catch(e){return '—'}}
+function validUrl(u){try{const x=new URL(String(u||'').trim());return x.protocol==='https:'||(x.protocol==='http:'&&['localhost','127.0.0.1','[::1]','::1'].includes(x.hostname))}catch(e){return false}}
+function validDb(x){return x&&typeof x==='object'&&Array.isArray(x.leads)&&Array.isArray(x.tasks)&&Array.isArray(x.goals)&&Array.isArray(x.templates)}
+function saveSession(){try{localStorage.setItem(SESSION_KEY,JSON.stringify(session))}catch(e){}}
+function saveMeta(m){meta=m;try{localStorage.setItem(META_KEY,JSON.stringify(m))}catch(e){}}
+function persistRaw(){db.fronts=FRONTS;localStorage.setItem(KEY,JSON.stringify(db))}
+function hasDirty(){const m=currentMeta();return !!m&&Number(db.v||0)!==Number(m.lastSyncedV||0)}
+function authError(msg){const e=new Error(msg);e.authExpired=true;return e}
+
+function authGrant(grant,payload){
+ return fetch(base()+'/auth/v1/token?grant_type='+encodeURIComponent(grant),{method:'POST',headers:{'apikey':cfg.key,'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(()=>{const e=new Error('Sem conexão com a nuvem. Verifique a internet e a URL do projeto.');e.network=true;throw e}).then(async res=>{
+  const text=await res.text();let data=null;try{data=text?JSON.parse(text):{}}catch(e){data={}}
+  if(!res.ok){const e=new Error(data&&(data.error_description||data.msg||data.message||data.error)||('Falha de autenticação ('+res.status+').'));e.auth=true;e.status=res.status;e.code=data&&(data.error_code||data.error);throw e}
+  return data||{};
+ });
+}
+function jwtSub(token){try{const p=String(token||'').split('.')[1];if(!p)return '';const pad=p.replace(/-/g,'+').replace(/_/g,'/')+'===';const o=JSON.parse(atob(pad.slice(0,Math.ceil(pad.length/4)*4)));return o.sub||''}catch(e){return ''}}
+function makeSession(data,fallback){
+ const u=(data&&data.user)||{};const id=u.id||fallback&&fallback.id||jwtSub(data&&data.access_token);
+ if(!data||!data.access_token||!data.refresh_token||!id)throw new Error('Resposta de login inesperada. Confira a URL e a chave do projeto.');
+ return{access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+Math.max(30,Number(data.expires_in)||3600)*1000,user:{id:id,email:u.email||(fallback&&fallback.email)||cfg.email||''}};
+}
+function doRefresh(){
+ if(!session||!session.refresh_token)return Promise.reject(authError('Sessão expirada. Entre novamente.'));
+ const expected=uid();
+ return authGrant('refresh_token',{refresh_token:session.refresh_token}).then(data=>{
+  session=makeSession(data,{id:expected,email:session&&session.user&&session.user.email||cfg.email});
+  if(!uid())throw authError('Sessão expirada. Entre novamente.');
+  saveSession();return session.access_token;
+ }).catch(e=>{if(e&&e.auth)throw authError('Sessão expirada. Entre novamente.');throw e});
+}
+function forceRefresh(){
+ if(!refreshPromise)refreshPromise=doRefresh().finally(()=>{refreshPromise=null});
+ return refreshPromise;
+}
+function ensureToken(){
+ if(session&&session.access_token&&Number(session.expires_at||0)-Date.now()>60000)return Promise.resolve(session.access_token);
+ return forceRefresh();
+}
+async function apiRequest(path,opts,retry=true){
+ opts=opts||{};
+ let token;
+ try{token=await ensureToken()}catch(e){throw e}
+ let res;
+ try{res=await fetch(base()+path,Object.assign({},opts,{headers:Object.assign({},opts.headers||{},{'apikey':cfg.key,'Authorization':'Bearer '+token})}))}
+ catch(e){const x=new Error('Sem conexão com a nuvem. Verifique a internet e a URL do projeto.');x.network=true;throw x}
+ if(res.status===401&&retry){await forceRefresh();return apiRequest(path,opts,false)}
+ const text=await res.text();let data=null;if(text){try{data=JSON.parse(text)}catch(e){data=text}}
+ if(!res.ok){
+  const code=data&&typeof data==='object'&&data.code;
+  let msg;
+  if(res.status===404||code==='42P01'||code==='PGRST205')msg='Tabela hub_states não encontrada. Execute o SQL do tutorial no Supabase.';
+  else if(code==='42501'||res.status===403)msg='A nuvem recusou a operação. Confira o SQL e as permissões da tabela hub_states.';
+  else if(res.status===401)msg='Sessão expirada ou chave inválida. Saia e entre novamente.';
+  else if(res.status===409)msg='Já existe um registro na nuvem. Sincronize novamente.';
+  else msg=(data&&typeof data==='object'&&(data.message||data.msg||data.error_description||data.error||data.error_code))||('Erro da nuvem ('+res.status+').');
+  const x=new Error(msg);x.status=res.status;x.detail=data;throw x;
+ }
+ return{status:res.status,data:data};
+}
+async function fetchRemote(){
+ const q='?user_id=eq.'+encodeURIComponent(uid())+'&select=revision,updated_at,data';
+ const r=await apiRequest('/rest/v1/'+TABLE+q,{method:'GET',headers:{'Accept':'application/json'}});
+ if(!Array.isArray(r.data))throw new Error('Resposta inesperada da nuvem.');
+ return r.data.length?r.data[0]:null;
+}
+
+function setStatus(s,msg){
+ status=s;statusMsg=msg||'';
+ const labels={off:'☁ Nuvem',syncing:'☁ …',synced:'☁ Em dia',pending:'☁ Pendente',offline:'☁ Offline',error:'☁ Erro',conflict:'☁ Conflito'};
+ const titles={off:'Abrir sincronização na nuvem (opcional)',syncing:'Sincronizando com a nuvem…',synced:'Dados sincronizados com a nuvem',pending:'Alterações aguardando envio para a nuvem',offline:'Sem internet. As alterações serão enviadas quando a conexão voltar.',error:'Falha ao sincronizar. Os dados continuam salvos neste aparelho.',conflict:'Há alterações diferentes neste aparelho e na nuvem. Abra para resolver.'};
+ const b=document.getElementById('cloudBtn');
+ if(b){b.textContent=labels[s]||labels.off;b.title=msg||titles[s]||titles.off;b.dataset.state=s}
+ if(modal&&modal.classList.contains('open')&&!busyLogin)paintCloud();
+}
+function noteLogin(msg){loginMessage=msg||'';const el=modal&&modal.querySelector('#cloudMsg');if(el){el.textContent=loginMessage;el.style.display=loginMessage?'block':'none'}}
+
+function openCloud(){
+ if(!modal)return;
+ loginMessage=loginMessage||'';
+ modal.classList.add('open');
+ paintCloud();
+}
+function closeCloud(){if(modal)modal.classList.remove('open')}
+
+function paintCloud(){
+ if(!modal)return;
+ const card=modal.querySelector('.cloud-card');if(!card)return;
+ const stateText={off:'Desconectado',syncing:'Sincronizando…',synced:'Em dia',pending:'Alterações aguardando envio',offline:'Sem internet',error:'Erro ao sincronizar',conflict:'Conflito de sincronização'};
+ let html='';
+ if(session&&conflict){
+  const remoteAt=conflict.updatedAt?Date.parse(conflict.updatedAt):0;
+  html=`<div class="eyebrow">Sincronização na nuvem</div><h2 id="cloudTitle">Conflito de sincronização</h2>
+   <p class="cloud-note">Este aparelho e a nuvem têm alterações diferentes desde a última sincronização. Escolha qual versão deve valer. A outra será substituída na nuvem ou neste aparelho.</p>
+   <div class="cloud-info"><div><span>Nuvem</span><b>${esc(fmtTime(remoteAt||conflict.detectedAt))}</b></div><div><span>Este aparelho</span><b>${esc(fmtTime(Number(db.v)||0))}</b></div></div>
+   <p class="cloud-note">Para não perder nada, baixe primeiro um backup do aparelho se quiser guardar a versão local.</p>
+   <div class="cloud-actions">
+    <button type="button" class="btn" data-cloud-action="keep-local" ${busy?'disabled':''}>Manter este aparelho</button>
+    <button type="button" class="btn alt" data-cloud-action="use-remote" ${busy?'disabled':''}>Usar dados da nuvem</button>
+    <button type="button" class="btn alt" data-cloud-action="export-local">Baixar backup local</button>
+   </div>
+   <div class="cloud-msg" id="cloudMsg">${esc(statusMsg)}</div>`;
+ }else if(session){
+  const m=currentMeta();
+  html=`<div class="eyebrow">Sincronização na nuvem</div><h2 id="cloudTitle">Nuvem conectada</h2>
+   <p class="cloud-note">Conta: <b>${esc(session.user.email||cfg.email||'')}</b></p>
+   <div class="cloud-info"><div><span>Status</span><b data-cloud-status="${esc(status)}">${esc(stateText[status]||status)}</b></div><div><span>Última sincronização</span><b>${esc(fmtTime(m&&m.lastSyncAt))}</b></div></div>
+   ${statusMsg?`<div class="cloud-msg" id="cloudMsg">${esc(statusMsg)}</div>`:'<div class="cloud-msg" id="cloudMsg" style="display:none"></div>'}
+   <div class="cloud-actions">
+    <button type="button" class="btn" data-cloud-action="sync" ${busy?'disabled':''}>Sincronizar agora</button>
+    <button type="button" class="btn alt" data-cloud-action="export-local">Exportar backup local</button>
+    <button type="button" class="btn alt" data-cloud-action="logout" ${busy?'disabled':''}>Sair da nuvem</button>
+    <button type="button" class="btn alt" data-cloud-action="close">Fechar</button>
+   </div>
+   <p class="cloud-note">Os dados continuam salvos neste aparelho. Quando há internet, as alterações são enviadas automaticamente para o seu projeto Supabase.</p>`;
+ }else{
+  html=`<div class="eyebrow">Sincronização opcional</div><h2 id="cloudTitle">Conectar à nuvem</h2>
+   <p class="cloud-note">Use o seu projeto Supabase preparado com o tutorial. Sem isso, o Hub continua funcionando normalmente só neste navegador. A senha não é guardada.</p>
+   <form id="cloudForm" autocomplete="off" novalidate>
+    <div class="cloud-row"><label for="cloudUrl">URL do projeto</label><input id="cloudUrl" name="url" type="url" placeholder="https://seu-projeto.supabase.co" value="${esc((cfg&&cfg.url)||'')}" spellcheck="false" autocapitalize="off"></div>
+    <div class="cloud-row"><label for="cloudKey">Chave publicável (publishable/anon)</label><input id="cloudKey" name="key" type="text" placeholder="sb_publishable_... ou eyJ..." value="${esc((cfg&&cfg.key)||'')}" spellcheck="false" autocapitalize="off"></div>
+    <div class="cloud-row"><label for="cloudEmail">E-mail da sua conta no Hub</label><input id="cloudEmail" name="email" type="email" placeholder="voce@exemplo.com" value="${esc((cfg&&cfg.email)||'')}" spellcheck="false" autocapitalize="off"></div>
+    <div class="cloud-row"><label for="cloudPass">Senha</label><input id="cloudPass" name="password" type="password" autocomplete="current-password"></div>
+    <div class="cloud-actions"><button type="submit" class="btn" id="cloudLoginBtn" ${busyLogin?'disabled':''}>${busyLogin?'Entrando…':'Entrar e sincronizar'}</button><button type="button" class="btn alt" data-cloud-action="close">Fechar</button></div>
+    <div class="cloud-msg" id="cloudMsg" style="display:${loginMessage?'block':'none'}">${esc(loginMessage)}</div>
+   </form>`;
+ }
+ card.innerHTML=html;
+}
+
+function clearTimers(){
+ if(pushTimer){clearTimeout(pushTimer);pushTimer=null}
+ if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
+}
+function expireSession(msg){
+ clearTimers();session=null;localStorage.removeItem(SESSION_KEY);conflict=null;needPush=false;retryStep=0;
+ loginMessage=msg||'Sessão expirada. Entre novamente.';
+ setStatus('off',loginMessage);
+}
+function handleSyncError(err){
+ if(err&&err.authExpired){expireSession(err.message||'Sessão expirada. Entre novamente.');return}
+ const msg=err&&err.message||'Falha ao sincronizar.';
+ if(typeof navigator!=='undefined'&&navigator.onLine===false){setStatus('offline','Sem internet. As alterações serão enviadas quando a conexão voltar.')}
+ else setStatus('error',msg+' Os dados continuam salvos neste aparelho.');
+ if(session&&cfg){
+  retryStep=Math.min(retryStep+1,5);
+  const delay=Math.min(60000,2000*Math.pow(2,retryStep-1));
+  if(retryTimer)clearTimeout(retryTimer);
+  retryTimer=setTimeout(()=>{retryTimer=null;if(!busy&&session&&cfg&&!conflict)reconcile(false)},delay);
+ }
+}
+
+function setConflict(remote){
+ conflict={revision:Number(remote&&remote.revision)||0,updatedAt:remote&&remote.updated_at||'',remoteV:Number(remote&&remote.data&&remote.data.v)||0,detectedAt:Date.now()};
+ clearTimers();needPush=false;
+ setStatus('conflict','Conflito de sincronização. Escolha qual versão deve valer.');
+ try{toast('Conflito de sincronização. Escolha a versão na janela da nuvem.')}catch(e){}
+ if(!document.querySelector('.modal.open'))openCloud();else paintCloud();
+ setTimeout(()=>{if(conflict&&modal&&modal.classList.contains('open'))paintCloud()},0);
+}
+
+function applyRemote(remote){
+ const data=remote&&remote.data;
+ if(!validDb(data))throw new Error('Os dados da nuvem não têm o formato esperado do Jornada Hub.');
+ db=data;
+ const fronts=Array.isArray(db.fronts)&&db.fronts.length?db.fronts:(Array.isArray(FRONTS)&&FRONTS.length?FRONTS.slice():[]);
+ FRONTS.splice(0,FRONTS.length,...fronts);
+ db.fronts=FRONTS;
+ if(!db.life||typeof db.life!=='object')db.life={};
+ db.life=Object.assign({habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null},db.life);
+ db.holidays=Array.isArray(db.holidays)?db.holidays:[];
+ db.bestStreak=db.bestStreak&&typeof db.bestStreak==='object'?db.bestStreak:{Wesley:0};
+ db.saraContributions=Array.isArray(db.saraContributions)?db.saraContributions:[];
+ db.trash=Array.isArray(db.trash)?db.trash:[];
+ db.cycles=Array.isArray(db.cycles)?db.cycles:[];
+ db.v=Number(db.v)||Date.now();
+ persistRaw();
+ saveMeta({userId:uid(),revision:Number(remote.revision),lastSyncedV:Number(db.v),lastSyncAt:Date.now()});
+ conflict=null;retryStep=0;clearTimers();
+ render();
+ if(Number(db.v)===Number(meta.lastSyncedV)&&!pushTimer&&!needPush)setStatus('synced','Dados atualizados a partir da nuvem.');
+}
+
+async function pushFirst(){
+ const sentV=Math.max(Number(db.v)||0,Date.now());db.v=sentV;persistRaw();
+ const r=await apiRequest('/rest/v1/'+TABLE+'?select=revision',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({user_id:uid(),data:db,revision:1,updated_at:new Date().toISOString()})});
+ const row=Array.isArray(r.data)&&r.data[0];
+ if(!row)throw new Error('A nuvem não confirmou o envio dos dados.');
+ saveMeta({userId:uid(),revision:Number(row.revision)||1,lastSyncedV:sentV,lastSyncAt:Date.now()});
+ retryStep=0;setStatus('synced');return true;
+}
+async function pushExisting(remote,sentV){
+ const baseRev=Number(remote&&remote.revision)||0,targetRev=baseRev+1;
+ sentV=Number(sentV)||Number(db.v)||Date.now();
+ const q='?user_id=eq.'+encodeURIComponent(uid())+'&revision=eq.'+baseRev+'&select=revision';
+ const r=await apiRequest('/rest/v1/'+TABLE+q,{method:'PATCH',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({data:db,revision:targetRev,updated_at:new Date().toISOString()})});
+ const rows=Array.isArray(r.data)?r.data:[];
+ if(!rows.length){
+  const latest=await fetchRemote();
+  if(latest&&Number(latest.revision)>baseRev){setConflict(latest);return false}
+  if(!latest)return await pushFirst();
+  throw new Error('A nuvem recusou a gravação. Confira o SQL e as permissões da tabela hub_states.');
+ }
+ saveMeta({userId:uid(),revision:Number(rows[0].revision)||targetRev,lastSyncedV:sentV,lastSyncAt:Date.now()});
+ retryStep=0;return true;
+}
+
+async function reconcile(manual){
+ if(!cfg||!session){if(manual)openCloud();return false}
+ if(busy){if(manual)try{toast('Sincronização em andamento. Aguarde um instante.')}catch(e){}return false}
+ if(conflict){if(manual)openCloud();return false}
+ busy=true;syncPaused=true;needPush=false;clearTimers();
+ setStatus('syncing');
+ let ok=false;
+ try{
+  const remote=await fetchRemote();
+  const m=currentMeta();
+  const localV=Number(db.v)||0;
+  if(!m){
+   if(!remote)ok=await pushFirst();
+   else{
+    if(!localV){applyRemote(remote);ok=true}
+    else setConflict(remote);
+   }
+  }else{
+   const remoteRev=remote?Number(remote.revision)||0:0,mRev=Number(m.revision)||0;
+   const dirty=localV!==Number(m.lastSyncedV);
+   if(!remote)ok=await pushFirst();
+   else if(remoteRev===mRev){
+    if(dirty)ok=await pushExisting(remote,localV);
+    else{ok=true}
+   }else if(remoteRev>mRev){
+    if(!dirty){applyRemote(remote);ok=true}
+    else setConflict(remote);
+   }else throw new Error('A revisão da nuvem é anterior à deste aparelho. Confira os aparelhos conectados à mesma conta.');
+  }
+  if(ok&&!conflict){
+   retryStep=0;
+   if(status!=='pending')setStatus('synced');
+   if(manual)try{toast('Sincronizado com a nuvem')}catch(e){}
+  }
+  return ok;
+ }catch(err){handleSyncError(err);return false}
+ finally{
+  syncPaused=false;busy=false;if(modal&&modal.classList.contains('open')&&!busyLogin)paintCloud();
+  if(session&&cfg&&!conflict&&(needPush||hasDirty())&&!retryTimer){needPush=false;schedulePush(120)}
+ }
+}
+
+async function pushLoop(){
+ if(!cfg||!session){return}
+ if(syncPaused){needPush=true;return}
+ if(conflict){setStatus('conflict');return}
+ if(busy){needPush=true;return}
+ if(!currentMeta()){return reconcile(false)}
+ busy=true;needPush=false;
+ if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
+ try{
+  while(session&&cfg&&meta&&meta.userId===uid()&&!conflict){
+   const sentV=Number(db.v)||Date.now();
+   if(sentV===Number(meta.lastSyncedV)){retryStep=0;setStatus('synced');break}
+   setStatus('syncing');
+   const ok=await pushExisting({revision:meta.revision},sentV);
+   if(!ok)break;
+   if(Number(db.v)===Number(meta.lastSyncedV)){retryStep=0;setStatus('synced');break}
+  }
+ }catch(err){handleSyncError(err)}
+ finally{
+  busy=false;if(modal&&modal.classList.contains('open')&&!busyLogin)paintCloud();
+  if(needPush&&session&&cfg&&!conflict&&!retryTimer){needPush=false;schedulePush(250)}
+ }
+}
+
+function schedulePush(delay){
+ if(!cfg||!session)return;
+ if(syncPaused){needPush=true;return}
+ if(conflict){setStatus('conflict');return}
+ if(typeof navigator!=='undefined'&&navigator.onLine===false){setStatus('offline','Sem internet. As alterações serão enviadas quando a conexão voltar.');return}
+ if(pushTimer)clearTimeout(pushTimer);
+ setStatus('pending');
+ pushTimer=setTimeout(()=>{pushTimer=null;pushLoop()},typeof delay==='number'?delay:PUSH_DELAY);
+}
+
+async function resolveKeepLocal(){
+ if(!cfg||!session||busy)return;
+ busy=true;setStatus('syncing');
+ try{
+  const latest=await fetchRemote();
+  const baseRev=latest?Number(latest.revision)||0:0,targetRev=baseRev+1;
+  const sentV=Math.max(Date.now(),(Number(db.v)||0)+1);db.v=sentV;persistRaw();
+  const r=await apiRequest('/rest/v1/'+TABLE+'?on_conflict=user_id&select=revision',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify({user_id:uid(),data:db,revision:targetRev,updated_at:new Date().toISOString()})});
+  const rows=Array.isArray(r.data)?r.data:[];
+  if(!rows.length)throw new Error('A nuvem não confirmou a gravação.');
+  conflict=null;needPush=false;retryStep=0;clearTimers();
+  saveMeta({userId:uid(),revision:Number(rows[0].revision)||targetRev,lastSyncedV:sentV,lastSyncAt:Date.now()});
+  setStatus('synced');try{toast('Este aparelho foi enviado para a nuvem')}catch(e){}
+ }catch(err){handleSyncError(err)}
+ finally{
+  busy=false;if(modal&&modal.classList.contains('open')&&!busyLogin)paintCloud();
+  if(session&&cfg&&!conflict&&(needPush||hasDirty())&&!retryTimer){needPush=false;schedulePush(150)}
+ }
+}
+async function resolveUseRemote(){
+ if(!cfg||!session||busy)return;
+ busy=true;setStatus('syncing');
+ try{
+  const remote=await fetchRemote();
+  if(!remote){conflict=null;await pushFirst();try{toast('A nuvem estava vazia. Este aparelho foi enviado.')}catch(e){}}
+  else{applyRemote(remote);try{toast('Dados da nuvem aplicados neste aparelho')}catch(e){}}
+ }catch(err){handleSyncError(err)}
+ finally{
+  busy=false;if(modal&&modal.classList.contains('open')&&!busyLogin)paintCloud();
+  if(session&&cfg&&!conflict&&(needPush||hasDirty())&&!retryTimer){needPush=false;schedulePush(150)}
+ }
+}
+
+function logoutCloud(){
+ if(!session||busy)return;
+ const old=session;
+ clearTimers();session=null;localStorage.removeItem(SESSION_KEY);conflict=null;needPush=false;retryStep=0;syncPaused=false;
+ loginMessage='Você saiu da nuvem. Os dados deste aparelho continuam salvos.';
+ setStatus('off');
+ try{fetch(base()+'/auth/v1/logout',{method:'POST',headers:{'apikey':cfg.key,'Authorization':'Bearer '+old.access_token}}).catch(()=>{})}catch(e){}
+ paintCloud();
+}
+async function submitLogin(form){
+ if(busyLogin)return;
+ const fd=new FormData(form);
+ const url=String(fd.get('url')||'').trim().replace(/\/+$/,''),key=String(fd.get('key')||'').trim(),email=String(fd.get('email')||'').trim(),password=String(fd.get('password')||'');
+ if(!validUrl(url)){noteLogin('URL inválida. Use o endereço do seu projeto, como https://seu-projeto.supabase.co');return}
+ if(!key){noteLogin('Informe a chave publicável do projeto.');return}
+ if(!email||!email.includes('@')){noteLogin('Informe o e-mail criado no Supabase.');return}
+ if(!password){noteLogin('Informe a senha.');return}
+ busyLogin=true;noteLogin('');
+ const btn=form.querySelector('#cloudLoginBtn');if(btn){btn.disabled=true;btn.textContent='Entrando…'}
+ cfg={url:url,key:key,email:email};
+ try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(e){}
+ let data;
+ try{data=await authGrant('password',{email:email,password:password})}
+ catch(err){
+  busyLogin=false;session=null;localStorage.removeItem(SESSION_KEY);
+  loginMessage=err&&err.auth?((err.code==='email_not_confirmed')?'E-mail ainda não confirmado. Crie o usuário já confirmado no Supabase (Authentication → Users → Add user) ou confirme o e-mail.':((err.status===400||err.code==='invalid_grant'||err.code==='invalid_credentials')?'E-mail ou senha incorretos.':err.message)):(err&&err.message||'Não foi possível entrar.');
+  paintCloud();return;
+ }
+ try{session=makeSession(data,{email:email})}catch(err){busyLogin=false;session=null;paintCloud();noteLogin(err.message);return}
+ saveSession();conflict=null;needPush=false;retryStep=0;clearTimers();
+ await reconcile(false);
+ busyLogin=false;
+ paintCloud();
+}
+
+function isIdle(){
+ if(typeof document!=='undefined'&&document.visibilityState!=='visible')return false;
+ if(document.querySelector('.modal.open'))return false;
+ const a=document.activeElement;
+ if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return false;
+ if(Date.now()-lastInteraction<2500)return false;
+ return true;
+}
+async function autoRefresh(){
+ if(!cfg||!session||busy||syncPaused||conflict||pushTimer||retryTimer||busyLogin)return;
+ if(typeof navigator!=='undefined'&&navigator.onLine===false)return;
+ if(!isIdle())return;
+ busy=true;
+ try{
+  const remote=await fetchRemote();
+  const m=currentMeta();
+  if(!m){return}
+  if(!remote)return;
+  const remoteRev=Number(remote.revision)||0,mRev=Number(m.revision)||0,localV=Number(db.v)||0,lastV=Number(m.lastSyncedV)||0;
+  if(remoteRev>mRev){
+   if(localV===lastV){applyRemote(remote);if(status!=='pending')setStatus('synced')}
+   else setConflict(remote);
+  }else if(remoteRev===mRev&&localV!==lastV&&!pushTimer){schedulePush(0)}
+ }catch(err){handleSyncError(err)}
+ finally{
+  busy=false;if(modal&&modal.classList.contains('open')&&!busyLogin)paintCloud();
+  if(session&&cfg&&!conflict&&(needPush||hasDirty())&&!retryTimer){needPush=false;schedulePush(150)}
+ }
+}
+
+function buildUi(){
+ const st=document.createElement('style');
+ st.textContent=`#cloudBtn[data-state="synced"]{color:#1b7f4b;font-weight:700}#cloudBtn[data-state="pending"],#cloudBtn[data-state="syncing"]{color:#946200;font-weight:700}#cloudBtn[data-state="error"],#cloudBtn[data-state="conflict"]{color:#b42318;font-weight:800}#cloudBtn[data-state="offline"]{color:#636975;font-weight:700}
+#cloudModal .cloud-card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#111823;color:#eef2f7;border:1px solid #2b3544;border-radius:16px;padding:22px;box-shadow:0 20px 60px #000a;box-sizing:border-box}
+#cloudModal .cloud-card *{box-sizing:border-box}
+#cloudModal h2{margin:4px 0 10px;font-size:21px;line-height:1.2}
+#cloudModal p{margin:8px 0;font-size:13px;line-height:1.5}
+#cloudModal .cloud-note{color:#aebbd0}
+#cloudModal .cloud-row{display:grid;gap:5px;margin:11px 0}
+#cloudModal label{font-size:12px;color:#b8c4d6;font-weight:700}
+#cloudModal input{width:100%;max-width:none;min-width:0;background:#0b111a;color:#f3f6fb;border:1px solid #344258;border-radius:9px;padding:10px 12px;font:inherit;font-size:13px}
+#cloudModal input:focus{outline:2px solid #7bb8ff;outline-offset:1px}
+#cloudModal .cloud-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#cloudModal .cloud-actions .btn{cursor:pointer}
+#cloudModal .cloud-actions .btn[disabled]{opacity:.55;cursor:wait}
+#cloudModal .cloud-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+#cloudModal .cloud-info>div{background:#0b111a;border:1px solid #263246;border-radius:10px;padding:10px 11px;min-width:0}
+#cloudModal .cloud-info span{display:block;font-size:11px;color:#91a2ba;margin-bottom:3px}
+#cloudModal .cloud-info b{display:block;font-size:13px;overflow-wrap:anywhere}
+#cloudModal .cloud-info b[data-cloud-status="error"],#cloudModal .cloud-info b[data-cloud-status="conflict"]{color:#ff9c8f}
+#cloudModal .cloud-info b[data-cloud-status="synced"]{color:#8fe3ae}
+#cloudModal .cloud-info b[data-cloud-status="pending"],#cloudModal .cloud-info b[data-cloud-status="syncing"],#cloudModal .cloud-info b[data-cloud-status="offline"]{color:#ffd479}
+#cloudModal .cloud-msg{display:block;margin-top:12px;padding:9px 11px;border-radius:9px;background:#251b1b;border:1px solid #5b3333;color:#ffc9c2;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:560px){#cloudModal .cloud-info{grid-template-columns:1fr}#cloudModal .cloud-card{padding:17px}#cloudBtn{padding-left:9px;padding-right:9px}}`;
+ document.head.appendChild(st);
+ const nav=document.querySelector('.navpill');
+ const btn=document.createElement('button');btn.type='button';btn.id='cloudBtn';btn.textContent='☁ Nuvem';btn.title='Abrir sincronização na nuvem (opcional)';btn.dataset.state='off';
+ btn.addEventListener('click',openCloud);
+ if(nav)nav.appendChild(btn);
+ modal=document.createElement('div');modal.className='modal';modal.id='cloudModal';
+ modal.innerHTML='<div class="cloud-card" role="dialog" aria-modal="true" aria-labelledby="cloudTitle"></div>';
+ document.body.appendChild(modal);
+ modal.addEventListener('click',async e=>{
+  if(e.target===modal){closeCloud();return}
+  const b=e.target.closest('[data-cloud-action]');if(!b||b.disabled)return;
+  const action=b.dataset.cloudAction;
+  if(action==='close')closeCloud();
+  else if(action==='logout')logoutCloud();
+  else if(action==='sync')await reconcile(true);
+  else if(action==='export-local'){try{exportData()}catch(err){try{toast('Não foi possível exportar o backup local.')}catch(e){}}}
+  else if(action==='keep-local')await resolveKeepLocal();
+  else if(action==='use-remote')await resolveUseRemote();
+ });
+ modal.addEventListener('submit',async e=>{if(e.target&&e.target.id==='cloudForm'){e.preventDefault();await submitLogin(e.target)}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeCloud()});
+ ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{lastInteraction=Date.now()},{capture:true,passive:true}));
+}
+
+async function startCloud(){
+ if(started)return;started=true;
+ buildUi();
+ setStatus('off');
+ if(cfg&&session){await reconcile(false);if(status==='syncing')setStatus('synced')}
+}
+
+const _cloudSaveLocal=save;
+save=function(){
+ let stamp=0;
+ try{stamp=Math.max(Date.now(),(Number(db.v)||0)+1);db.v=stamp}catch(e){}
+ const r=_cloudSaveLocal();
+ try{if(stamp&&Number(db.v)<stamp){db.v=stamp;persistRaw()}}catch(e){}
+ if(!cfg||!session||syncPaused){if(syncPaused&&cfg&&session)needPush=true;return r}
+ if(conflict){setStatus('conflict');return}
+ schedulePush();
+};
+addEventListener('online',()=>{if(!cfg||!session||conflict)return;retryStep=0;if(retryTimer){clearTimeout(retryTimer);retryTimer=null}if(busy){needPush=true;return}reconcile(false)});
+addEventListener('offline',()=>{if(cfg&&session){setStatus('offline','Sem internet. As alterações serão enviadas quando a conexão voltar.')}});
+window.addEventListener('focus',()=>{if(cfg&&session&&!busy&&!conflict&&!syncPaused)autoRefresh()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg&&session&&!busy&&!conflict&&!syncPaused)autoRefresh()});
+setInterval(()=>{autoRefresh()},POLL_MS);
+startCloud();
+})();
+</script>
+</body></html>
