@@ -6,6 +6,7 @@ Você faz a parte da nuvem **uma vez**; depois só entra com e-mail e senha em c
 Arquivos que acompanham este tutorial:
 
 - `Hub.html` — Hub atualizado, com o botão **☁ Nuvem** no topo.
+- `index.html` — abre o endereço principal do GitHub Pages e leva para o `Hub.html`.
 - `supabase-schema.sql` — script SQL para colar no Supabase (o mesmo código também está abaixo).
 
 ---
@@ -24,7 +25,7 @@ O que a sincronização **não** faz:
 - Não é edição simultânea em tempo real. A troca acontece poucos segundos depois de cada alteração e ao voltar para o Hub.
 - Não junta automaticamente duas versões diferentes. Se o PC e o celular mudaram coisas diferentes antes de sincronizar, o Hub mostra um aviso de **Conflito** e pergunta qual versão deve valer (veja a seção 8).
 - Não substitui o backup em JSON. Continue exportando backup de vez em quando.
-- Não sincroniza o arquivo `Hub.html` em si, nem favoritos, nem senhas do navegador. Só os dados do CRM/rotina. Se um dia você atualizar o Hub, copie o novo `Hub.html` para o celular também.
+- Não sincroniza o código do app, nem favoritos, nem senhas do navegador. Só os dados do CRM/rotina. O código é atualizado pelo GitHub Pages: abra sempre o endereço fixo <https://wesleymoura95.github.io/Journey_HUB/> com internet para carregar a versão publicada mais recente.
 
 **Plano gratuito do Supabase:** dá para ter 2 projetos gratuitos. Um projeto gratuito pode ser pausado se ficar mais de uma semana sem atividade; ele não é apagado e dá para reativar no painel (veja a seção 11).
 
@@ -156,7 +157,7 @@ Guarde o e-mail e a senha que você criou. Se a mensagem "E-mail ainda não conf
 
 Faça primeiro no aparelho/navegador em que o Hub já está sendo usado (normalmente o PC).
 
-1. Abra o **novo `Hub.html`** nesse mesmo navegador. Os dados que já existiam continuam lá.
+1. Abra o endereço fixo <https://wesleymoura95.github.io/Journey_HUB/> nesse mesmo navegador. Se os seus dados antigos estavam salvos em outro endereço ou arquivo, exporte primeiro um backup no Hub antigo, use **Importar backup** no Hub publicado e confira se tudo apareceu antes de continuar. O navegador separa os dados por endereço, então o Hub publicado começa com um espaço local próprio.
 2. No topo, clique em **☁ Nuvem**.
 3. Preencha:
    - **URL do projeto:** a URL copiada no passo 6.
@@ -180,7 +181,7 @@ Feche a janela e use o Hub normalmente. Cada alteração é enviada sozinha em m
 
 ## 8. Conectar o celular
 
-1. No celular, abra o **mesmo `Hub.html`** no navegador (Chrome, Edge ou Safari). Você pode enviar o arquivo para o celular e abri-lo por lá, ou abrir pelo endereço onde ele estiver hospedado. Use sempre o mesmo navegador no celular e evite aba anônima/privada (nesse modo os dados somem ao fechar).
+1. No celular, abra o mesmo endereço fixo <https://wesleymoura95.github.io/Journey_HUB/> no navegador (Chrome, Edge ou Safari). Use sempre o mesmo navegador no celular e evite aba anônima/privada (nesse modo os dados somem ao fechar).
 2. Toque em **☁ Nuvem**.
 3. Informe a **mesma URL**, a **mesma chave publicável** e o **mesmo e-mail e senha** do passo 5.
 4. Toque em **Entrar e sincronizar**.
@@ -239,7 +240,7 @@ Usando na prática:
 - **Aparelho compartilhado:** clique em **Sair da nuvem** ao terminar. Isso apaga a sessão do Hub naquele navegador. Os dados locais do Hub continuam lá; se quiser apagá-los também, limpe os dados do site no navegador (ou use o próprio Hub para apagar) antes de sair. Sair da conta do Supabase no site também é recomendado.
 - **Onde os dados ficam:** cópia local no `localStorage` do navegador + cópia na nuvem (Supabase). Limpar os dados do navegador apaga a cópia local e a configuração da nuvem; a nuvem continua com a última versão sincronizada e você pode baixá-la entrando de novo.
 - **Backup:** continue usando **Exportar backup local** (na janela da nuvem) ou a exportação que o Hub já tinha de vez em quando. Se precisar restaurar um backup no Hub, importe-o e confira a sincronização em seguida; se outro aparelho tiver alterações mais novas, pode aparecer conflito.
-- **Privacidade:** o projeto Supabase é seu. O Hub funciona em qualquer endereço onde você abrir o arquivo, mas para uso real prefira HTTPS (a URL do Supabase já é HTTPS). Não abra o Hub por HTTP em rede pública.
+- **Privacidade:** o projeto Supabase é seu. Para uso real, use o endereço HTTPS do GitHub Pages <https://wesleymoura95.github.io/Journey_HUB/>. Ele também funciona aberto como arquivo local, mas cada endereço guarda uma cópia local separada. Não abra o Hub por HTTP em rede pública.
 
 ---
 

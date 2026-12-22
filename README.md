@@ -4,7 +4,7 @@ Aplicativo pessoal de CRM e rotina em um único arquivo HTML. Roda no navegador,
 
 ## Abrir o app
 
-- **Link publicado:** será adicionado aqui quando o GitHub Pages for ativado.
+- **Link publicado:** <https://wesleymoura95.github.io/Journey_HUB/>
 - **Arquivo local:** abra `Hub.html` no navegador. Ele continua funcionando sem internet e sem conta na nuvem.
 
 ## O que tem neste repositório
@@ -12,6 +12,7 @@ Aplicativo pessoal de CRM e rotina em um único arquivo HTML. Roda no navegador,
 | Arquivo | Para que serve |
 |---|---|
 | `Hub.html` | Aplicativo completo, com visual, tarefas, CRM e a opção de sincronização. |
+| `index.html` | Abre o endereço principal do GitHub Pages e leva para o `Hub.html`. |
 | `TUTORIAL-SINCRONIZACAO-SUPABASE.md` | Passo a passo para configurar a nuvem e conectar PC e celular. |
 | `supabase-schema.sql` | Script para criar a tabela e as proteções no Supabase. |
 | `CHANGELOG.md` | Histórico das versões entregues. |
