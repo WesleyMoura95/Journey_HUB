@@ -1,8 +1,61 @@
-# Backups e dados pessoais nunca devem entrar neste repositório público
+# ============================================================================
+# Jornada Hub | Proteção do repositório
+# ============================================================================
+# IMPORTANTE: este repositório é PÚBLICO.
+#
+# O .gitignore NÃO é um cofre e NÃO guarda chaves.
+# Ele serve apenas para dizer ao Git quais arquivos locais devem ficar de fora
+# do GitHub. Nunca coloque uma senha ou chave real dentro deste arquivo.
+#
+# ONDE FICAM AS CONFIGURAÇÕES:
+# 1. URL do projeto Supabase, chave publicável (publishable/anon), e-mail e
+#    sessão: ficam salvas somente no navegador de cada aparelho, quando você
+#    usa o botão "Nuvem" do Hub. Não precisam ser copiadas para o GitHub.
+# 2. Senha do Hub: não fica salva no Hub.
+# 3. Chave secreta do Supabase (service_role), senha do banco, tokens e senhas:
+#    NUNCA copie para o Hub, para este arquivo, para outro arquivo do projeto,
+#    para commits ou para conversas.
+#
+# As linhas abaixo são nomes de arquivos e pastas que o Git deve ignorar.
+# O .gitignore impede novos envios, mas não apaga algo que já esteja no histórico.
+# ============================================================================
+
+# Backups e dados pessoais do CRM
 backups/
+dados-locais/
 crm-jornada-backup-*.json
 *.backup.json
+*.backup.*
+*.bak
 
-# Arquivos locais de configuração e segredos
+# Arquivos de configuração local que podem conter chaves ou senhas
 .env
 .env.*
+*.env
+secrets/
+*.secret
+*.secrets
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+credentials*.json
+secrets*.json
+tokens*.json
+*.token
+config.local.*
+*.local.json
+
+# Chaves de acesso de ferramentas de desenvolvimento
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Bancos de dados locais e pastas temporárias do Supabase
+*.sqlite
+*.sqlite3
+*.db
+supabase/.temp/
+.supabase/
