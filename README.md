@@ -17,6 +17,14 @@ Aplicativo pessoal de CRM e rotina em um único arquivo HTML. Roda no navegador,
 | `supabase-schema.sql` | Script para criar a tabela e as proteções no Supabase. |
 | `CHANGELOG.md` | Histórico das versões entregues. |
 
+## XP, recompensas e prêmios
+
+- **Um único XP:** tarefas, hábitos e bônus de lead entram no mesmo histórico. O nível usa 100% do XP ganho.
+- **Dificuldade:** Banal (2 XP), Normal (5 XP), Difícil (10 XP) ou Extrema (20 XP). O tempo opcional soma blocos completos de 5 minutos, uma vez por atividade, até 180 minutos. Quantidade multiplica a base por unidade concluída.
+- **Carteira:** cada ganho novo separa 70% para recompensas e 30% para o prêmio em foco; sem foco, os 30% ficam em reserva.
+- **Preços:** calculados pelo D (média de XP por dia ativo nos últimos 14 dias ativos; começa em 100 até haver 7 dias). O preço fica congelado na criação e só muda pelo botão **Recalcular**. Recompensas e prêmios usam a mesma lista e o mesmo histórico de resgate.
+- **Dados antigos:** XP, resgates e histórico anteriores são preservados na primeira abertura. Atividades antigas recebem a dificuldade Normal para revisão. Exportar e importar backup continua funcionando, inclusive backups antigos.
+
 ## Onde ficam os dados
 
 - **No aparelho:** o navegador guarda uma cópia local para funcionar offline.
@@ -35,4 +43,4 @@ Aplicativo pessoal de CRM e rotina em um único arquivo HTML. Roda no navegador,
 - Cada mudança no código vira uma **versão** no histórico do Git, com data, descrição e possibilidade de voltar atrás.
 - Quando o GitHub Pages estiver ativo, a branch `main` será a versão publicada do app.
 - Antes de mudanças arriscadas, o responsável deve criar um backup e testar em uma cópia.
-- Versão inicial: `v1.0.0`.
+- Versão inicial: `v1.0.0`. Versão atual: `v2.0.0`.

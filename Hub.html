@@ -33,21 +33,65 @@ main{max-width:1440px;padding:14px 26px 50px}
 .front-list{display:grid;gap:8px}.front-row{display:grid;grid-template-columns:minmax(150px,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff12}.front-row input{min-width:0;background:#111720;color:#f3f5f8;border:1px solid #363e4a;border-radius:9px;padding:9px 11px;font:inherit;font-size:12px}@media(max-width:720px){.front-row{grid-template-columns:minmax(0,1fr) auto}.front-row .tiny{grid-column:1/-1;grid-row:2}}
 .cycle-list{display:flex;gap:8px;overflow:auto;padding:10px 0}.cycle-chip{border:1px solid #3b4452;border-radius:12px;background:#202631;color:#f4f5f7;padding:10px 14px;text-align:left;cursor:pointer;white-space:nowrap}.cycle-chip small{display:block;color:#aab2bf;font-size:10px}.cycle-chip.active{border-color:#b7ff00;color:#d8ff8a}.goal-actions{display:flex;gap:7px;margin-top:6px}.report-filters{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.report-filters label{display:grid;gap:3px;color:#adb5c2;font-size:10px}.report-filters input,.report-filters select,.lead-filter{background:#111720;color:#f3f5f8;border:1px solid #363e4a;border-radius:9px;padding:9px;font:inherit;font-size:11px}.report-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.report-kpis>div{background:#222833;border-radius:13px;padding:13px}.report-kpis small,.report-kpis b{display:block}.report-kpis small{color:#aab2bf;font-size:10px}.report-kpis b{font-size:19px;margin-top:5px}.report-row{display:grid;grid-template-columns:minmax(130px,1.4fr) repeat(4,minmax(70px,1fr));gap:8px;padding:10px 4px;border-bottom:1px solid #ffffff12;font-size:11px;align-items:center}.report-head{color:#aab2bf;font-size:10px;text-transform:uppercase}.lead-tools{flex-wrap:wrap}.lead-filter{border-radius:20px}.next-step-box{background:#222833;border-radius:12px;padding:11px;margin:12px 0;display:grid;gap:8px}.next-step-box div{font-size:12px;color:#dce3eb}@media(max-width:720px){.report-kpis{grid-template-columns:repeat(2,1fr)}.report-row{grid-template-columns:1fr 1fr}.report-head{display:none}.report-filters>*{flex:1}.lead-filter{min-width:130px}}
 .contribution-form{display:grid;grid-template-columns:150px 180px minmax(180px,1fr) auto;gap:10px;align-items:end}.contribution-form label,.month-filter{display:grid;gap:4px;color:#aeb6c2;font-size:11px}.contribution-form input,.month-filter input{min-width:0;background:#111720;color:#f3f5f8;border:1px solid #363e4a;border-radius:9px;padding:10px;font:inherit}.contribution-row{background:#222833;border:1px solid #303743;border-radius:12px;padding:11px}.contribution-list{display:grid;gap:7px}.month-filter{display:flex;align-items:center;gap:8px}.month-filter input{padding:7px}.report-kpis>div b{white-space:nowrap}@media(max-width:720px){.contribution-form{grid-template-columns:1fr}.month-filter{align-items:flex-start}.contribution-row{align-items:flex-start;flex-direction:column}}
-</style></head><body><main><div class="navbar"><div class="brand"><span class="brandmark">✳</span><span>Jornada CRM</span></div><div class="navpill"><button class="active" data-tab="overview" onclick="showTab('overview')">Hoje</button><button data-tab="leads" onclick="showTab('leads')">CRM</button><button data-tab="goals" onclick="showTab('goals')">Resultados · Metas</button><button data-tab="reports" onclick="showTab('reports')">Relatórios</button><button data-tab="support" onclick="showTab('support')">Contribuições</button><button data-tab="model" onclick="showTab('model')">Configurações</button><button data-tab="tasks" onclick="showTab('tasks')">Agenda</button></div><div class="navright">● Offline · dados neste aparelho</div></div><header class="top" id="inicio"><div><div class="eyebrow">CRM profissional · uso contínuo</div><h1 class="title">Painel do Wesley</h1><div class="sub" id="today"></div></div><div class="actions"><button class="btn alt" onclick="document.querySelector('#importFile').click()">Importar backup</button><button class="btn alt" onclick="exportData()">Exportar backup</button><button class="btn" onclick="openForm()">＋ Novo lead</button><input hidden id="importFile" type="file" accept=".json,application/json" onchange="importData(event)"></div></header><div class="notice">Offline neste aparelho. Para usar Syncthing: exporte o backup JSON para a pasta compartilhada e, no outro aparelho, importe o arquivo mais recente. O Syncthing sincroniza o arquivo, não o localStorage. Evitem editar/importar simultaneamente; a importação mescla registros e não é um banco multiusuário em tempo real.</div><div id="panel"></div></main><div class="modal" id="modal" onclick="if(event.target===this)closeForm()"><form class="form" onsubmit="saveLead(event)"><h2 id="formTitle">Novo lead</h2><div class="fields"><div class="field"><label>Responsável *</label><select name="owner"><option>Wesley</option></select></div><div class="field"><label>Frente *</label><select name="front"><option>Internacional rápido</option><option>Internacional lento</option><option>Sites locais</option><option>Vagas</option></select></div><div class="field wide"><label>Nome do negócio / contato / vaga *</label><input name="name" required maxlength="160" placeholder="Ex.: Padaria Central"></div><div class="field wide"><label>Foto (opcional)</label><input name="photo" type="file" accept="image/*"></div><div class="field"><label>Canal</label><input name="channel" placeholder="Instagram, e-mail…"></div><div class="field"><label>Link</label><input name="link" type="url" placeholder="https://…"></div><div class="field"><label>Status</label><select name="status"><option>Abordado</option><option>Respondeu</option><option>Proposta/Trial</option><option>Fechado</option><option>Perdido</option></select></div><div class="field"><label>Valor previsto (R$)</label><input name="value" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Recebido (R$)</label><input name="received" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Próximo retorno</label><input name="nextReturn" type="date"></div><div class="field wide"><label>Notas</label><textarea name="notes"></textarea></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeForm()">Cancelar</button><button class="btn">Salvar lead</button></div></form></div><div class="modal" id="agendaChoice" onclick="if(event.target===this)this.classList.remove('open')"><div class="form"><h2>Nova entrada na agenda</h2><p>Escolha o tipo:</p><div class="actions"><button type="button" class="btn" onclick="chooseAgenda('task')">Tarefa avulsa</button><button type="button" class="btn alt" onclick="chooseAgenda('checklist')">Checklist recorrente</button><button type="button" class="btn alt" onclick="chooseAgenda('event')">Evento</button></div></div></div><div class="modal" id="taskModal" onclick="if(event.target===this)closeTaskForm()"><form class="form" id="taskForm" onsubmit="saveTaskForm(event)"><h2>Nova tarefa avulsa</h2><p class="tiny">Esta entrada é separada do checklist recorrente. Para ajustar o checklist, use Editar modelo.</p><div class="fields"><div class="field"><label>Data</label><input name="date" type="date" required></div><div class="field"><label>Responsável</label><select name="owner"><option>Wesley</option></select></div><div class="field"><label>Frente</label><select name="front"><option value="">Sem frente</option><option>Internacional rápido</option><option>Internacional lento</option><option>Sites locais</option><option>Vagas</option></select></div><div class="field"><label>Tipo</label><select name="type"><option>Produzir amostra</option><option>Trial pago</option><option>Entrega</option><option>Abordagem</option><option>Follow-up</option><option>Vaga</option><option>Site</option><option>Outro</option></select></div><div class="field wide"><label>Tarefa</label><input name="task" required maxlength="180" placeholder="O que precisa ser feito?"></div><div class="field"><label>Quantidade</label><input name="qty" type="number" min="1" value="1"></div><div class="field"><label>Tempo gasto (min, opcional)</label><input name="minutes" type="number" min="0" step="1"></div><div class="field wide"><label>Link (opcional)</label><input name="link" type="url" placeholder="https://…"></div><div class="field wide"><label>Notas</label><textarea name="notes"></textarea></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeTaskForm()">Cancelar</button><button class="btn">Criar tarefa</button></div></form></div><div class="modal" id="agendaEventModal" onclick="if(event.target===this)closeAgendaEvent()"><form class="form" id="agendaEventForm" onsubmit="saveAgendaEvent(event);return false"><h2>Novo evento</h2><div class="fields"><div class="field wide"><label>Título</label><input name="title" required maxlength="120"></div><div class="field"><label>Data</label><input name="date" type="date" required></div><div class="field"><label>Hora</label><input name="time" type="time"></div><div class="field wide"><label>Repetição</label><select name="rep"><option value="">Não repete</option><option value="d">Diário</option><option value="w">Semanal</option><option value="m">Mensal</option></select></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeAgendaEvent()">Cancelar</button><button type="button" class="btn" onclick="saveAgendaEventFromForm()">Salvar evento</button></div></form></div><div class="toast" id="toast"></div><script>const KEY='jornada-crm-offline-v1';
+
+/* ===== XP, carteira, recompensas e prêmios ===== */
+.task-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.task-actions:empty{display:none}
+.navbar{overflow:visible!important;position:relative;z-index:2}
+.pinned-prizes{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;position:relative}
+.pinned-prizes.empty{display:none}
+.pin-item,.pin-mobile{position:relative;width:42px;height:42px;min-width:42px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;padding:3px;background:conic-gradient(var(--green) var(--pct,0%),#343b47 0);color:#fff;font:inherit}
+.pin-item .pin-inner,.pin-mobile .pin-inner{width:100%;height:100%;border-radius:50%;background:#1b202b;display:grid;place-items:center;font-size:18px;line-height:1}
+.pin-mobile{display:none}
+.pinned-prizes.only-focus .pin-mobile{display:grid}
+.pin-tip{display:none;position:absolute;top:49px;right:0;z-index:40;min-width:150px;max-width:240px;white-space:normal;text-align:left;background:#111823;color:#eef2f7;border:1px solid #3a465c;border-radius:11px;padding:9px 11px;font-size:11px;line-height:1.45;box-shadow:0 14px 30px #0009;pointer-events:none}
+.pin-item:hover .pin-tip,.pin-item:focus-visible .pin-tip,.pin-item.show-tip .pin-tip,.pin-mobile:hover .pin-tip,.pin-mobile:focus-visible .pin-tip,.pin-mobile.show-tip .pin-tip{display:block}
+@media(max-width:900px){.pinned-prizes .pin-item{display:none}.pinned-prizes .pin-mobile{display:grid}}
+.xp-preview{margin-top:10px;padding:10px 12px;border-radius:10px;background:#0d1525;border:1px solid #2d3a51;color:#d7ff85;font-size:12px;line-height:1.5}
+.xp-preview small{display:block;color:#aeb8c8;font-size:10px;margin-top:3px}
+.h2line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.h2line h2{margin:0}
+.mini-action.timer-on{background:#5b3b17;border-color:#bd8d44;color:#ffe0a6}
+.diff-badge{display:inline-block;font-size:9px;font-weight:750;padding:2px 6px;border-radius:999px;background:#2a3343;color:#cbd5e4;border:1px solid #3a4658;vertical-align:middle}
+.wallet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.wallet-box{background:#121720;border:1px solid #2e3644;border-radius:13px;padding:11px 12px;min-width:0}
+.wallet-box span{display:block;font-size:10px;color:#aab3c2}.wallet-box b{display:block;font-size:18px;margin-top:3px;white-space:nowrap}.wallet-box small{display:block;font-size:9px;color:#8f99a8;margin-top:2px}
+.prize-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:12px}
+.prize-card{background:linear-gradient(145deg,#1e2532,#171d27);border:1px solid #303846;border-radius:18px;padding:16px;display:grid;gap:10px;min-width:0}
+.prize-card.focused{border-color:var(--green);box-shadow:0 0 0 1px #b7ff0038,0 12px 28px #0004}
+.prize-head{display:flex;align-items:center;gap:11px;min-width:0}
+.prize-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:#111720;border:1px solid #343d4c;flex:none}
+.prize-name{font-size:15px;font-weight:750;overflow-wrap:anywhere}.prize-sub{font-size:10px;color:#9fa9b8;margin-top:2px}
+.prize-progress{display:grid;gap:5px}.prize-progress .bar{height:10px;border-radius:10px;background:#333b47;overflow:hidden}.prize-progress .bar i{display:block;height:100%;background:linear-gradient(90deg,#78d52d,#b7ff00);border-radius:10px;transition:width .35s}
+.prize-progress .nums{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#d6dde7}.prize-progress .nums b{color:#d7ff85}
+.prize-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.prize-actions .btn,.prize-actions .photo-btn{font-size:10px;padding:7px 9px;border-radius:14px;border:0;cursor:pointer;font-weight:750}
+.prize-actions .btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.4)}
+.prize-actions .photo-btn{background:#2a303a;color:#e6eaf0;border:1px solid #414956}
+.prize-actions .photo-btn.on{background:#27321a;color:#d9ff88;border-color:#5e7d24}
+.hist-list{display:grid;gap:6px;margin-top:10px}.hist-row{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:8px 10px;border-radius:10px;background:#181e28;border:1px solid #29313d;flex-wrap:wrap}.hist-row b{color:#d7ff85}
+#ldlg{width:min(540px,95vw);max-height:92vh;overflow:auto;padding:20px}#ldlg h2{margin:0 0 12px;font-size:19px}#ldlg input,#ldlg select{box-sizing:border-box;background:#111720;color:#f3f5f8;border:1px solid #363e4a;border-radius:8px;padding:9px;font:inherit;font-size:13px}#ldlg .dlg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.icon-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:7px 0 2px}.icon-opt{aspect-ratio:1;border:1px solid #343d4c;border-radius:9px;background:#111720;font-size:19px;cursor:pointer;display:grid;place-items:center;padding:0}.icon-opt.sel{border-color:#b7ff00;background:#27321a;box-shadow:0 0 0 2px #b7ff0033}
+@media(max-width:720px){.task-row{flex-wrap:wrap;align-items:flex-start;row-gap:8px}.task-copy{flex:1 1 calc(100% - 46px)}.task-actions{flex:1 0 100%;padding-left:42px;justify-content:flex-start;box-sizing:border-box}.wallet-grid{grid-template-columns:1fr 1fr}.icon-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.pinned-prizes{gap:4px}.pin-item,.pin-mobile{width:38px;height:38px;min-width:38px}.prize-grid{grid-template-columns:1fr}.navbar{gap:6px}}
+</style></head><body><main><div class="navbar"><div class="brand"><span class="brandmark">✳</span><span>Jornada CRM</span></div><div class="navpill"><button class="active" data-tab="overview" onclick="showTab('overview')">Hoje</button><button data-tab="leads" onclick="showTab('leads')">CRM</button><button data-tab="goals" onclick="showTab('goals')">Resultados · Metas</button><button data-tab="reports" onclick="showTab('reports')">Relatórios</button><button data-tab="support" onclick="showTab('support')">Contribuições</button><button data-tab="model" onclick="showTab('model')">Configurações</button><button data-tab="tasks" onclick="showTab('tasks')">Agenda</button></div><div class="navright">● Offline · dados neste aparelho</div></div><header class="top" id="inicio"><div><div class="eyebrow">CRM profissional · uso contínuo</div><h1 class="title">Painel do Wesley</h1><div class="sub" id="today"></div></div><div class="actions"><button class="btn alt" onclick="document.querySelector('#importFile').click()">Importar backup</button><button class="btn alt" onclick="exportData()">Exportar backup</button><button class="btn" onclick="openForm()">＋ Novo lead</button><input hidden id="importFile" type="file" accept=".json,application/json" onchange="importData(event)"></div></header><div class="notice">Offline neste aparelho. Para usar Syncthing: exporte o backup JSON para a pasta compartilhada e, no outro aparelho, importe o arquivo mais recente. O Syncthing sincroniza o arquivo, não o localStorage. Evitem editar/importar simultaneamente; a importação mescla registros e não é um banco multiusuário em tempo real.</div><div id="panel"></div></main><div class="modal" id="modal" onclick="if(event.target===this)closeForm()"><form class="form" onsubmit="saveLead(event)"><h2 id="formTitle">Novo lead</h2><div class="fields"><div class="field"><label>Responsável *</label><select name="owner"><option>Wesley</option></select></div><div class="field"><label>Frente *</label><select name="front"><option>Internacional rápido</option><option>Internacional lento</option><option>Sites locais</option><option>Vagas</option></select></div><div class="field wide"><label>Nome do negócio / contato / vaga *</label><input name="name" required maxlength="160" placeholder="Ex.: Padaria Central"></div><div class="field wide"><label>Foto (opcional)</label><input name="photo" type="file" accept="image/*"></div><div class="field"><label>Canal</label><input name="channel" placeholder="Instagram, e-mail…"></div><div class="field"><label>Link</label><input name="link" type="url" placeholder="https://…"></div><div class="field"><label>Status</label><select name="status"><option>Abordado</option><option>Respondeu</option><option>Proposta/Trial</option><option>Fechado</option><option>Perdido</option></select></div><div class="field"><label>Valor previsto (R$)</label><input name="value" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Recebido (R$)</label><input name="received" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Próximo retorno</label><input name="nextReturn" type="date"></div><div class="field wide"><label>Notas</label><textarea name="notes"></textarea></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeForm()">Cancelar</button><button class="btn">Salvar lead</button></div></form></div><div class="modal" id="agendaChoice" onclick="if(event.target===this)this.classList.remove('open')"><div class="form"><h2>Nova entrada na agenda</h2><p>Escolha o tipo:</p><div class="actions"><button type="button" class="btn" onclick="chooseAgenda('task')">Tarefa avulsa</button><button type="button" class="btn alt" onclick="chooseAgenda('checklist')">Checklist recorrente</button><button type="button" class="btn alt" onclick="chooseAgenda('event')">Evento</button></div></div></div><div class="modal" id="taskModal" onclick="if(event.target===this)closeTaskForm()"><form class="form" id="taskForm" onsubmit="saveTaskForm(event)"><h2 id="taskFormTitle">Nova tarefa avulsa</h2><p class="tiny">Esta entrada é separada do checklist recorrente. Para ajustar o checklist, use Editar modelo.</p><div class="fields"><div class="field"><label>Data</label><input name="date" type="date" required></div><div class="field"><label>Responsável</label><select name="owner"><option>Wesley</option></select></div><div class="field"><label>Frente</label><select name="front"><option value="">Sem frente</option><option>Internacional rápido</option><option>Internacional lento</option><option>Sites locais</option><option>Vagas</option></select></div><div class="field"><label>Tipo</label><select name="type"><option>Produzir amostra</option><option>Trial pago</option><option>Entrega</option><option>Abordagem</option><option>Follow-up</option><option>Vaga</option><option>Site</option><option>Outro</option></select></div><div class="field"><label>Dificuldade</label><select name="diff" onchange="updateXpPreview()"><option value="banal">Banal · 2 XP + 0/5 min</option><option value="normal" selected>Normal · 5 XP + 1/5 min</option><option value="dificil">Difícil · 10 XP + 1,5/5 min</option><option value="extrema">Extrema · 20 XP + 2/5 min</option></select></div><div class="field"><label>Quantidade</label><input name="qty" type="number" min="1" value="1" oninput="updateXpPreview()"></div><div class="field wide"><label>Tarefa</label><input name="task" required maxlength="180" placeholder="O que precisa ser feito?"></div><div class="field"><label>Tempo gasto (min, opcional, máx. 180)</label><input name="minutes" type="number" min="0" max="180" step="1" oninput="updateXpPreview()"></div><div class="field"><label>Link (opcional)</label><input name="link" type="url" placeholder="https://…"></div><div class="field wide"><label>Notas</label><textarea name="notes"></textarea></div><div class="field wide"><div class="xp-preview" id="taskXpPreview" aria-live="polite"></div></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeTaskForm()">Cancelar</button><button class="btn" id="taskSubmitBtn">Criar tarefa</button></div></form></div><div class="modal" id="agendaEventModal" onclick="if(event.target===this)closeAgendaEvent()"><form class="form" id="agendaEventForm" onsubmit="saveAgendaEvent(event);return false"><h2>Novo evento</h2><div class="fields"><div class="field wide"><label>Título</label><input name="title" required maxlength="120"></div><div class="field"><label>Data</label><input name="date" type="date" required></div><div class="field"><label>Hora</label><input name="time" type="time"></div><div class="field wide"><label>Repetição</label><select name="rep"><option value="">Não repete</option><option value="d">Diário</option><option value="w">Semanal</option><option value="m">Mensal</option></select></div></div><div class="formfoot"><button type="button" class="btn alt" onclick="closeAgendaEvent()">Cancelar</button><button type="button" class="btn" onclick="saveAgendaEventFromForm()">Salvar evento</button></div></form></div><div class="toast" id="toast"></div><script>const KEY='jornada-crm-offline-v1';
 const STATUS=['Abordado','Respondeu','Proposta/Trial','Fechado','Perdido'];
 const FRONTS_DEFAULT=['Internacional rápido','Internacional lento','Sites locais','Vagas'];
 const TYPES=['Produzir amostra','Trial pago','Entrega','Abordagem','Follow-up','Vaga','Site','Outro'];
+const DIFFICULTIES={banal:{label:'Banal',base:2,per5:0},normal:{label:'Normal',base:5,per5:1},dificil:{label:'Difícil',base:10,per5:1.5},extrema:{label:'Extrema',base:20,per5:2}};
+function normalizeDiff(v){let s=String(v||'').toLowerCase();return DIFFICULTIES[s]?s:'normal'}
+function diffInfo(v){return DIFFICULTIES[normalizeDiff(v)]}
+function xpBlockCount(minutes){return Math.floor(Math.min(180,Math.max(0,Number(minutes)||0))/5)}
+function xpActivityValue(diff,units,minutes){let d=diffInfo(diff);return Math.round(((Math.max(0,Number(units)||0)*d.base)+xpBlockCount(minutes)*d.per5)*100)/100}
 const ROUTINE_START='2026-12-22';
 const HOLIDAYS=['2026-12-25','2027-01-01'];
 const GOALS_DEFAULT=[{id:'g-intl',name:'Envios internacionais',owner:'Wesley',target:70,deadline:'2026-12-31',kind:'count'},{id:'g-paid',name:'Entradas pagas',owner:'Wesley',target:1,deadline:'2027-01-08',kind:'count'},{id:'g-sites',name:'Sites fechados',owner:'Wesley',target:2,deadline:'2027-01-21',kind:'count'},{id:'g-clients',name:'Clientes internacionais fechados',owner:'Wesley',target:1,deadline:'2027-01-21',kind:'count'},{id:'g-revenue',name:'Receita total (R$)',owner:'Wesley',target:2000,deadline:'2027-01-21',kind:'money'}];
 const TEMPLATE_DEFAULT=[
- {id:'tw1',owner:'Wesley',front:'Internacional rápido',task:'Responder mensagens e cobrar retornos',type:'Follow-up',qty:1},
- {id:'tw2',owner:'Wesley',front:'Internacional rápido',task:'Produzir amostra ou concluir entrega',type:'Entrega',qty:1},
- {id:'tw3',owner:'Wesley',front:'Internacional rápido',task:'Fazer abordagens no nicho rápido',type:'Abordagem',qty:15},
- {id:'tw4',owner:'Wesley',front:'Internacional rápido',task:'Aplicar fluxo de IA',type:'Outro',qty:1},
- {id:'tw5',owner:'Wesley',front:'Internacional lento',task:'Fazer abordagens no nicho lento',type:'Abordagem',qty:3},
+ {id:'tw1',owner:'Wesley',front:'Internacional rápido',task:'Responder mensagens e cobrar retornos',type:'Follow-up',qty:1,diff:'normal'},
+ {id:'tw2',owner:'Wesley',front:'Internacional rápido',task:'Produzir amostra ou concluir entrega',type:'Entrega',qty:1,diff:'normal'},
+ {id:'tw3',owner:'Wesley',front:'Internacional rápido',task:'Fazer abordagens no nicho rápido',type:'Abordagem',qty:15,diff:'normal'},
+ {id:'tw4',owner:'Wesley',front:'Internacional rápido',task:'Aplicar fluxo de IA',type:'Outro',qty:1,diff:'normal'},
+ {id:'tw5',owner:'Wesley',front:'Internacional lento',task:'Fazer abordagens no nicho lento',type:'Abordagem',qty:3,diff:'normal'},
 ];
-let activeTab='overview',selectedId=null,editingId=null,taskLeadId=null,selectedTaskDate='',lastCurrentDate='',leadQuery='',showTrash=false,leadFilters={owner:'Todos responsáveis',status:'Todos status',front:'Todas frentes'};
+let activeTab='overview',selectedId=null,editingId=null,editingTaskId=null,taskLeadId=null,selectedTaskDate='',lastCurrentDate='',leadQuery='',showTrash=false,leadFilters={owner:'Todos responsáveis',status:'Todos status',front:'Todas frentes'};
 let db=loadDB();let FRONTS=db.fronts;for(const v of [...db.leads,...db.tasks,...db.templates,...db.trash].map(x=>x.front))if(v&&!FRONTS.includes(v))FRONTS.push(v);
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function loadDB(){try{let x=JSON.parse(localStorage.getItem(KEY)||'{}');return{life:x.life,v:x.v,leads:Array.isArray(x.leads)?x.leads:[],goals:Array.isArray(x.goals)?x.goals:clone(GOALS_DEFAULT),tasks:Array.isArray(x.tasks)?x.tasks:[],templates:Array.isArray(x.templates)?x.templates:clone(TEMPLATE_DEFAULT),holidays:Array.isArray(x.holidays)?x.holidays:HOLIDAYS.slice(),bestStreak:x.bestStreak||{Wesley:0},saraContributions:Array.isArray(x.saraContributions)?x.saraContributions:[],saraCleanupDone:!!x.saraCleanupDone,trash:Array.isArray(x.trash)?x.trash:[],fronts:Array.isArray(x.fronts)?x.fronts.slice():FRONTS_DEFAULT.slice(),cycles:Array.isArray(x.cycles)?x.cycles:[]}}catch(e){return{leads:[],goals:clone(GOALS_DEFAULT),tasks:[],templates:clone(TEMPLATE_DEFAULT),holidays:HOLIDAYS.slice(),bestStreak:{Wesley:0},saraContributions:[],saraCleanupDone:false,trash:[],fronts:FRONTS_DEFAULT.slice(),cycles:[] }}}
@@ -71,7 +115,7 @@ function workday(s){if(s<ROUTINE_START)return false;let d=new Date(s+'T12:00:00'
 function countDays(a,b){let n=0,d=new Date(a+'T12:00:00'),z=new Date(b+'T12:00:00');for(;d<=z;d.setDate(d.getDate()+1))if(workday(day(d)))n++;return n}
 function expected(g,today){const start=g.startDate||ROUTINE_START;if(today<start)return 0;let total=countDays(start,g.deadline);if(!total)return today>=g.deadline?g.target:0;return g.target*Math.min(1,countDays(start,today)/total)}
 function clearPreStartGeneratedTasks(){let n=db.tasks.length;db.tasks=db.tasks.filter(t=>!t.modelId||String(t.date||'')>=ROUTINE_START);if(db.tasks.length!==n)save()}
-function ensureDailyTasks(date){if(!workday(date))return;let made=false;for(const m of db.templates){if(db.tasks.some(t=>t.date===date&&t.modelId===m.id))continue;db.tasks.push({id:crypto.randomUUID(),date,owner:m.owner,front:m.front||'',task:m.task,type:m.type||'Outro',status:'A fazer',completedAt:'',minutes:null,notes:'',qty:Math.max(1,Number(m.qty)||1),count:0,modelId:m.id,leadId:''});made=true}if(made)save()}
+function ensureDailyTasks(date){if(!workday(date))return;let made=false;for(const m of db.templates){if(db.tasks.some(t=>t.date===date&&t.modelId===m.id))continue;db.tasks.push({id:crypto.randomUUID(),date,owner:m.owner,front:m.front||'',task:m.task,type:m.type||'Outro',diff:normalizeDiff(m.diff),status:'A fazer',completedAt:'',minutes:null,xpTimeBlocks:0,notes:'',qty:Math.max(1,Number(m.qty)||1),count:0,modelId:m.id,leadId:''});made=true}if(made)save()}
 function taskUnits(t){return Math.max(1,Number(t.qty)||1)}
 function taskCount(t){return Math.min(taskUnits(t),Math.max(0,Number(t.count)||0))}
 function taskPct(t){return taskCount(t)/taskUnits(t)}
@@ -120,15 +164,17 @@ function habitTrendHtml(){const habits=(db.life&&db.life.habits)||[],log=(db.lif
 function reportsPage(){let f=reportFilters,ls=filteredLeads(f.from,f.to,f.owner,f.front),rev=ls.reduce((n,l)=>n+Number(l.received||0),0),closed=ls.filter(l=>l.status==='Fechado'),proposal=ls.filter(l=>l.status==='Proposta/Trial'),responded=ls.filter(l=>['Respondeu','Proposta/Trial','Fechado'].includes(l.status)),conv=ls.length?Math.round(closed.length/ls.length*100):0,byFront=FRONTS.map((name,i)=>{let a=ls.filter(l=>l.front===name),won=a.filter(l=>l.status==='Fechado').length,amt=a.reduce((n,l)=>n+Number(l.received||0),0);return `<div class="report-row"><b>${esc(name)}</b><span>${a.length} leads</span><span>${a.length?Math.round(a.filter(x=>['Respondeu','Proposta/Trial','Fechado'].includes(x.status)).length/a.length*100):0}% responderam</span><span>${won} ganhos</span><span>${money(amt)}</span></div>`}).join('');return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="eyebrow">Relatórios</div><h2>Resultados por período</h2><div class="report-filters"><label>De <input type="date" value="${esc(f.from)}" onchange="setReportFilter('from',this.value)"></label><label>Até <input type="date" value="${esc(f.to)}" onchange="setReportFilter('to',this.value)"></label><label>Responsável <select onchange="setReportFilter('owner',this.value)"><option ${f.owner==='Todos'?'selected':''}>Todos</option><option ${f.owner==='Wesley'?'selected':''}>Wesley</option></select></label><label>Frente <select onchange="setReportFilter('front',this.value)"><option>Todas</option>${FRONTS.map(x=>`<option ${f.front===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label><button class="photo-btn" onclick="resetReportFilters()">Limpar</button></div><p class="tiny">Período aplicado pela data de criação do lead. Receita é a soma do campo “Recebido” dos leads do período; não é faturamento parcelado.</p></section><section class="card s12"><div class="report-kpis"><div><small>Leads criados</small><b>${ls.length}</b></div><div><small>Responderam ou avançaram</small><b>${responded.length}</b></div><div><small>Propostas / trials abertos</small><b>${proposal.length}</b></div><div><small>Fechados</small><b>${closed.length}</b></div><div><small>Conversão em fechamento</small><b>${conv}%</b></div><div><small>Receita recebida registrada</small><b>${money(rev)}</b></div></div></section><section class="card s12"><h2>Desempenho por frente</h2><div class="report-row report-head"><b>Frente</b><span>Leads</span><span>Resposta/avanço*</span><span>Ganhos</span><span>Receita recebida</span></div>${byFront}<p class="tiny">* Percentual de leads no status Respondeu, Proposta/Trial ou Fechado dividido pelo total da frente no período. Conversão geral = fechados ÷ leads criados.</p></section>${habitTrendHtml()}<section class="card s12"><h2>Funil no período</h2>${STATUS.map(st=>`<div class="report-row"><b>${esc(st)}</b><span>${ls.filter(l=>l.status===st).length} leads atualmente neste status</span></div>`).join('')}</section></div></div>`}
 function setReportFilter(k,v){reportFilters[k]=v;render()}function resetReportFilters(){reportFilters={from:'',to:'',owner:'Todos',front:'Todas'};render()}
 function taskView(date){let current=day(),all=dateTasks(date),stats=['Wesley'].map(o=>dayStats(date,o)),combined=dayStats(date),off=!workday(date);let blocks=['Wesley'].map((owner,idx)=>{let list=all.filter(t=>t.owner===owner),expected=db.templates.filter(t=>t.owner===owner);return `<section class="card task-person"><div class="row"><div><span class="person ${owner==='Wesley'?'w':'e'}">${owner}</span><h2 style="margin:4px 0">${date===current?'Checklist de hoje':'Checklist · '+df(date)}</h2></div>${progressRing(stats[idx].pct,stats[idx].off?'Folga':`${stats[idx].done}/${stats[idx].total}`,owner)}</div><div class="task-list">${off?'<div class="none">Folga configurada para esta data.</div>':list.length?list.map(t=>taskRow(t)).join(''):expected.filter(t=>!t.owner||t.owner===owner).map(t=>`<div class="task-row expected-row"><span class="task-check expected-check">·</span><div class="task-copy"><b>${esc(t.task)}</b><div class="tiny">Previsto · ${esc(t.type)}${t.front?' · '+esc(t.front):''}</div></div>${Number(t.qty)>1?`<span class="task-count">0/${Number(t.qty)}</span>`:''}</div>`).join('')||'<div class="none">Sem tarefas previstas no modelo.</div>'}</div>${!off&&!list.length&&expected.length?`<div class="expected-callout"><b>Sem registro para este dia.</b> O modelo previa ${expected.length} tarefa(s). <button class="mini-action" onclick="registerModelForDate('${date}')">Registrar rotina prevista</button></div>`:''}<div class="streak-line">${date===current?'Sequência atual:':'Progresso do dia:'} <b>${date===current?streak(owner)+' dias':Math.round(stats[idx].pct*100)+'%'}</b> · recorde ${db.bestStreak[owner]||0} dias</div></section>`}).join('');let xp=totalXP(),level=Math.floor(xp/100)+1,within=xp%100;return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="row"><div><div class="eyebrow">Tarefas · ${df(date)}${date===current?' · HOJE':''}</div><h2 style="margin:4px 0">O progresso é feito de ações pequenas.</h2><div class="daily-line">${['Wesley'].map((o,i)=>`<span class="person ${o==='Wesley'?'w':'e'}">${o}: ${stats[i].off?'folga':Math.round(stats[i].pct*100)+'%'}</span>`).join(' · ')} ${combined.off?'· juntos: folga':'· juntos '+Math.round(combined.pct*100)+'%'}</div></div><div class="actions"><button class="btn alt" onclick="showTab('model')">Editar modelo</button><button class="btn alt" onclick="selectedTaskDate='${current}';render()">Hoje</button><button class="btn" onclick="openAgendaEntry()">＋ Entrada na agenda</button></div></div><div class="xpbox"><div><b>Nível ${level}</b><span class="tiny"> · ${xp} XP totais</span></div><div class="xpbar"><span style="width:${within}%"></span></div><div class="tiny">${within}/100 XP para o próximo nível · ${combined.off?'Folga planejada.':combined.pct>=.8?'Dia concluído. Boa jornada!':combined.total?'Cada ação conta. Vamos avançar.':'Sem tarefas registradas neste dia.'}</div></div></section>${blocks}<section class="card s12"><div class="row"><h2>Calendário · 30 dias</h2><span class="tiny">Toque numa data para consultar ou registrar</span></div><div class="calendar-scroll"><div class="calendar">${calendarHtml(current,date)}</div></div><div class="legend"><span><i class="c-full"></i> Cumprido (≥80%)</span><span><i class="c-part"></i> Parcial</span><span><i class="c-empty"></i> Vazio / sem registro</span><span><i class="c-off"></i> Folga</span></div></section><section class="card s12"><h2>Marcos</h2>${milestoneHtml(metrics())}</section></div></div>`}
-function taskRow(t){let done=taskCount(t),qty=taskUnits(t),finished=done>=qty;return `<div class="task-row ${finished?'task-done':''}"><button class="task-check" title="Marcar progresso" onclick="advanceTask('${esc(t.id)}')">${finished?'✓':qty>1?'+1':'○'}</button><div class="task-copy"><b>${esc(t.task)}</b><div class="tiny">${esc(t.type)}${t.front?' · '+esc(t.front):''}${t.minutes?' · '+esc(t.minutes)+' min':''}${t.notes?' · '+esc(t.notes):''}${t.link?' · <a href="'+esc(t.link)+'" target="_blank" rel="noopener">link ↗</a>':''}</div></div>${qty>1?`<span class="task-count">${done}/${qty}</span>`:''}${t.type==='Abordagem'?`<button class="mini-action" onclick="newLeadFromTask('${esc(t.id)}')">Criar lead</button>`:''}<button class="mini-action" title="Registrar tempo gasto" onclick="setTaskMinutes('${esc(t.id)}')">min</button></div>`}
-function setTaskMinutes(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;let v=prompt('Tempo gasto nesta tarefa, em minutos (deixe em branco para remover o registro):',t.minutes??'');if(v===null)return;t.minutes=v.trim()===''?null:Math.max(0,Number(v)||0);save();render()}
+function taskRow(t){let done=taskCount(t),qty=taskUnits(t),finished=done>=qty,di=diffInfo(t.diff),running=window.JornadaXP&&JornadaXP.timerRunning('task',t.id);let mins=Number(t.minutes)||0,minsTxt=mins>0?(' · '+fmtMinutes(mins)+' min'):'';return `<div class="task-row ${finished?'task-done':''}"><button class="task-check" title="Marcar progresso" onclick="advanceTask('${esc(t.id)}')">${finished?'✓':qty>1?'+1':'○'}</button><div class="task-copy"><b>${esc(t.task)}</b><div class="tiny"><span class="diff-badge">${esc(di.label)}</span> ${esc(t.type)}${t.front?' · '+esc(t.front):''}${minsTxt}${t.notes?' · '+esc(t.notes):''}${t.link?' · <a href="'+esc(t.link)+'" target="_blank" rel="noopener">link ↗</a>':''}</div></div><div class="task-actions">${qty>1?`<span class="task-count">${done}/${qty}</span>`:''}${t.type==='Abordagem'?`<button class="mini-action" onclick="newLeadFromTask('${esc(t.id)}')">Criar lead</button>`:''}<b class="tiny" data-clock="task:${esc(t.id)}"></b><button class="mini-action ${running?'timer-on':''}" title="Iniciar ou parar timer" onclick="JornadaXP.toggleTimer('task','${esc(t.id)}')">${running?'⏹':'▶'}</button><button class="mini-action" title="Registrar tempo manualmente" onclick="setTaskMinutes('${esc(t.id)}')">min</button><button class="mini-action" title="Editar tarefa" onclick="openTaskForm('${esc(t.id)}')">✎</button></div></div>`}
+function fmtMinutes(v){let n=Number(v)||0;return Number.isInteger(n)?String(n):n.toLocaleString('pt-BR',{maximumFractionDigits:1})}
+function updateXpPreview(){let f=document.querySelector('#taskForm'),box=document.querySelector('#taskXpPreview');if(!f||!box)return;let d=f.elements.diff?.value||'normal',qty=Math.max(1,Number(f.elements.qty?.value)||1),min=Math.max(0,Number(f.elements.minutes?.value)||0),inf=diffInfo(d),blocks=xpBlockCount(min),total=xpActivityValue(d,qty,min);box.innerHTML=`XP previsto: <b>${JornadaXP.fmtXP(total)} XP</b> ao concluir ${qty} unidade(s)<small>${qty} × ${JornadaXP.fmtXP(inf.base)} XP (base) + ${blocks} bloco(s) de 5 min × ${JornadaXP.fmtXP(inf.per5)} XP${min>180?' · tempo limitado a 180 min':''}</small>`}
+function setTaskMinutes(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;let v=prompt('Tempo gasto nesta tarefa, em minutos (máx. 180; deixe em branco para remover):',t.minutes??'');if(v===null)return;let before=totalXP();let val=v.trim()===''?null:Math.min(180,Math.max(0,Number(v.replace(',','.'))||0));if(window.JornadaXP)JornadaXP.setTaskTime(t,val);else t.minutes=val;save();render();let gained=Math.round((totalXP()-before)*100)/100;if(gained!==0)toast((gained>0?'Tempo registrado: +':'Tempo ajustado: ')+JornadaXP.fmtXP(gained)+' XP')}
 function calendarHtml(today,selected){let arr=[];for(let i=-15;i<15;i++){let d=new Date(today+'T12:00:00');d.setDate(d.getDate()+i);let k=day(d),s=dayStats(k),cls=s.off?'c-off':!s.total?'c-empty':s.pct>=.8?'c-full':s.pct>0?'c-part':'c-empty';arr.push(`<button type="button" class="cal-day ${cls} ${k===selected?'selected':''}" onclick="selectTaskDate('${k}')" title="${df(k)} · ${s.total?Math.round(s.pct*100)+'%':s.off?'folga':'sem registro'}"><b>${new Date(k+'T12:00:00').getDate()}</b><small>${new Date(k+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small><em>${s.off?'Folga':s.total?Math.round(s.pct*100)+'%':'—'}</em></button>`)}return arr.join('')}function selectTaskDate(date){const sc=document.querySelector('.calendar-scroll'),left=sc?sc.scrollLeft:0;ensureDailyTasks(date);selectedTaskDate=date;activeTab='tasks';document.querySelectorAll('.navpill button').forEach(b=>b.classList.toggle('active',b.dataset.tab==='tasks'));render();const next=document.querySelector('.calendar-scroll');if(next)next.scrollLeft=left}function registerModelForDate(date){ensureDailyTasks(date);selectedTaskDate=date;render()}
-function modelPage(){let rows=db.templates.map((t,i)=>`<div class="model-row"><select onchange="updateTemplate(${i},'owner',this.value)"><option ${t.owner==='Wesley'?'selected':''}>Wesley</option></select><select onchange="updateTemplate(${i},'front',this.value)"><option value="">Sem frente</option>${FRONTS.map(f=>`<option ${t.front===f?'selected':''}>${esc(f)}</option>`).join('')}</select><input value="${esc(t.task)}" aria-label="Nome da tarefa prevista neste modelo" onchange="updateTemplate(${i},'task',this.value)"><select onchange="updateTemplate(${i},'type',this.value)">${TYPES.map(x=>`<option ${t.type===x?'selected':''}>${esc(x)}</option>`).join('')}</select><input type="number" min="1" max="100" value="${taskUnits(t)}" aria-label="Número de vezes que a tarefa se repete no dia" onchange="updateTemplate(${i},'qty',this.value)"><button class="photo-btn" onclick="deleteTemplate(${i})">Excluir</button></div>`).join('');return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="row"><div><div class="eyebrow">Modelo recorrente</div><h2>Configure o checklist automático</h2><p class="tiny">As alterações valem para novas tarefas geradas a partir de amanhã; tarefas já criadas não são sobrescritas.</p></div><button class="btn" onclick="addTemplate()">＋ Adicionar ao modelo</button></div><div class="model-head"><span>Responsável</span><span>Frente</span><span>Tarefa</span><span>Tipo</span><span>Qtd.</span><span></span></div><div class="model-list">${rows}</div></section>${frontsHtml()}<section class="card s12"><h2>Folgas</h2><p class="tiny">Domingos são folga automaticamente. Para adicionar outros feriados, digite as datas separadas por vírgula no formato AAAA-MM-DD (ex.: 2026-12-25).</p><div class="row"><input class="holiday-input" id="holidayInput" value="${esc((db.holidays||[]).join(', '))}"><button class="btn alt" onclick="saveHolidays()">Salvar folgas</button></div><div class="tiny" style="margin-top:8px">Padrão: 25/12/2026 e 01/01/2027.</div></section></div></div>`}
-function advanceTask(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;const before=totalXP();let q=taskUnits(t),n=taskCount(t);if(q===1){n=n?0:1}else n=Math.min(q,n+1);t.count=n;t.status=n>=q?"Feito":"A fazer";t.completedAt=n>=q?new Date().toISOString():"";save();render();const after=totalXP();const gained=after-before;if(n>0)toast(gained>0?("Tarefa atualizada! +"+gained+" XP. Total: "+after):("Tarefa atualizada · "+after+" XP no total"))}
-function addOneTask(owner,front,name,type,qty,notes='',leadId=''){let t={id:crypto.randomUUID(),date:day(),owner,front:front||'',task:name,type:type||'Outro',status:'A fazer',completedAt:'',minutes:null,notes,qty:Math.max(1,Number(qty)||1),count:0,modelId:'',leadId};db.tasks.push(t);save();return t}
-function openAgendaEntry(){document.querySelector('#agendaChoice').classList.add('open')}function chooseAgenda(type){document.querySelector('#agendaChoice').classList.remove('open');if(type==='task')openTaskForm();else if(type==='checklist'){ensureDailyTasks(selectedTaskDate||day());render()}else if(type==='event')openAgendaEvent()}function openAgendaEvent(){let f=document.querySelector('#agendaEventForm');f.reset();f.elements.date.value=selectedTaskDate||day();document.querySelector('#agendaEventModal').classList.add('open')}function closeAgendaEvent(){document.querySelector('#agendaEventModal').classList.remove('open')}function saveAgendaEvent(e){if(e){e.preventDefault();e.stopPropagation()}const f=document.querySelector('#agendaEventForm'),v=Object.fromEntries(new FormData(f).entries());if(!v.title||!v.date)return;db.life.events.push({id:'ev'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:v.title,date:v.date,time:v.time||'',rep:v.rep||''});save();closeAgendaEvent();showTab('cal');render();toast('Evento criado')}function saveAgendaEventFromForm(){saveAgendaEvent(null)}function openTaskForm(){let f=document.querySelector('#taskForm');f.reset();f.elements.date.value=selectedTaskDate||day();document.querySelector('#taskModal').classList.add('open')}
-function closeTaskForm(){document.querySelector('#taskModal').classList.remove('open')}
-function saveTaskForm(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.currentTarget).entries()),t=addOneTask(d.owner,d.front,d.task,d.type,d.qty,d.notes);t.date=d.date||selectedTaskDate||day();selectedTaskDate=t.date;t.minutes=d.minutes?Number(d.minutes):null;t.link=d.link||'';save();closeTaskForm();render();toast('Tarefa criada')}
+function modelPage(){let rows=db.templates.map((t,i)=>`<div class="model-row"><select onchange="updateTemplate(${i},'owner',this.value)"><option ${t.owner==='Wesley'?'selected':''}>Wesley</option></select><select onchange="updateTemplate(${i},'front',this.value)"><option value="">Sem frente</option>${FRONTS.map(f=>`<option ${t.front===f?'selected':''}>${esc(f)}</option>`).join('')}</select><input value="${esc(t.task)}" aria-label="Nome da tarefa prevista neste modelo" onchange="updateTemplate(${i},'task',this.value)"><select onchange="updateTemplate(${i},'type',this.value)">${TYPES.map(x=>`<option ${t.type===x?'selected':''}>${esc(x)}</option>`).join('')}</select><input type="number" min="1" max="100" value="${taskUnits(t)}" aria-label="Número de vezes que a tarefa se repete no dia" onchange="updateTemplate(${i},'qty',this.value)"><select aria-label="Dificuldade da tarefa" onchange="updateTemplate(${i},'diff',this.value)">${Object.entries(DIFFICULTIES).map(([k,v])=>`<option value="${k}" ${normalizeDiff(t.diff)===k?'selected':''}>${esc(v.label)}</option>`).join('')}</select><button class="photo-btn" onclick="deleteTemplate(${i})">Excluir</button></div>`).join('');return `<div class="view-pane"><div class="grid"><section class="card s12"><div class="row"><div><div class="eyebrow">Modelo recorrente</div><h2>Configure o checklist automático</h2><p class="tiny">As alterações valem para novas tarefas geradas a partir de amanhã; tarefas já criadas não são sobrescritas.</p></div><button class="btn" onclick="addTemplate()">＋ Adicionar ao modelo</button></div><div class="model-head"><span>Responsável</span><span>Frente</span><span>Tarefa</span><span>Tipo</span><span>Qtd.</span><span>Dificuldade</span><span></span></div><div class="model-list">${rows}</div></section>${frontsHtml()}<section class="card s12"><h2>Folgas</h2><p class="tiny">Domingos são folga automaticamente. Para adicionar outros feriados, digite as datas separadas por vírgula no formato AAAA-MM-DD (ex.: 2026-12-25).</p><div class="row"><input class="holiday-input" id="holidayInput" value="${esc((db.holidays||[]).join(', '))}"><button class="btn alt" onclick="saveHolidays()">Salvar folgas</button></div><div class="tiny" style="margin-top:8px">Padrão: 25/12/2026 e 01/01/2027.</div></section></div></div>`}
+function advanceTask(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;const before=totalXP();let q=taskUnits(t),n=taskCount(t);if(q===1){n=n?0:1}else n=Math.min(q,n+1);if(window.JornadaXP)JornadaXP.setTaskUnits(t,n);else t.count=n;t.status=n>=q?"Feito":"A fazer";t.completedAt=n>=q?new Date().toISOString():"";save();render();const after=totalXP();const gained=Math.round((after-before)*100)/100;if(n>0)toast(gained>0?("Tarefa atualizada! +"+JornadaXP.fmtXP(gained)+" XP. Total: "+JornadaXP.fmtXP(after)):("Tarefa atualizada · "+JornadaXP.fmtXP(after)+" XP no total"))}
+function addOneTask(owner,front,name,type,qty,notes='',leadId='',diff='normal'){let t={id:crypto.randomUUID(),date:day(),owner,front:front||'',task:name,type:type||'Outro',diff:normalizeDiff(diff),status:'A fazer',completedAt:'',minutes:null,xpTimeBlocks:0,notes,qty:Math.max(1,Number(qty)||1),count:0,modelId:'',leadId};db.tasks.push(t);save();return t}
+function openAgendaEntry(){document.querySelector('#agendaChoice').classList.add('open')}function chooseAgenda(type){document.querySelector('#agendaChoice').classList.remove('open');if(type==='task')openTaskForm();else if(type==='checklist'){ensureDailyTasks(selectedTaskDate||day());render()}else if(type==='event')openAgendaEvent()}function openAgendaEvent(){let f=document.querySelector('#agendaEventForm');f.reset();f.elements.date.value=selectedTaskDate||day();document.querySelector('#agendaEventModal').classList.add('open')}function closeAgendaEvent(){document.querySelector('#agendaEventModal').classList.remove('open')}function saveAgendaEvent(e){if(e){e.preventDefault();e.stopPropagation()}const f=document.querySelector('#agendaEventForm'),v=Object.fromEntries(new FormData(f).entries());if(!v.title||!v.date)return;db.life.events.push({id:'ev'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:v.title,date:v.date,time:v.time||'',rep:v.rep||''});save();closeAgendaEvent();showTab('cal');render();toast('Evento criado')}function saveAgendaEventFromForm(){saveAgendaEvent(null)}function openTaskForm(id){editingTaskId=id||null;let f=document.querySelector('#taskForm'),t=id?db.tasks.find(x=>x.id===id):null;f.reset();refreshFrontSelectors();document.querySelector('#taskFormTitle').textContent=t?'Editar tarefa':'Nova tarefa avulsa';document.querySelector('#taskSubmitBtn').textContent=t?'Salvar alterações':'Criar tarefa';if(t){['owner','front','type','task','qty','link','notes'].forEach(k=>{if(f.elements[k])f.elements[k].value=t[k]??''});f.elements.date.value=t.date||selectedTaskDate||day();f.elements.diff.value=normalizeDiff(t.diff);f.elements.minutes.value=t.minutes??''}else{f.elements.date.value=selectedTaskDate||day();f.elements.diff.value='normal';f.elements.qty.value=1}updateXpPreview();document.querySelector('#taskModal').classList.add('open')}
+function closeTaskForm(){document.querySelector('#taskModal').classList.remove('open');editingTaskId=null}
+function saveTaskForm(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.currentTarget).entries()),t=editingTaskId?db.tasks.find(x=>x.id===editingTaskId):null;let newMin=d.minutes&&Number(String(d.minutes).replace(',','.'))>0?Math.min(180,Number(String(d.minutes).replace(',','.'))):null;if(t){t.owner=d.owner;t.front=d.front||'';t.task=d.task;t.type=d.type||'Outro';t.diff=normalizeDiff(d.diff);t.date=d.date||t.date;t.qty=Math.max(1,Number(d.qty)||1);if(taskCount(t)>taskUnits(t)){JornadaXP&&JornadaXP.setTaskUnits(t,taskUnits(t));t.count=taskCount(t)}t.notes=d.notes||'';t.link=d.link||'';if(window.JornadaXP)JornadaXP.setTaskTime(t,newMin);else t.minutes=newMin;t.status=taskCount(t)>=taskUnits(t)?'Feito':'A fazer';t.completedAt=t.status==='Feito'?(t.completedAt||new Date().toISOString()):'';selectedTaskDate=t.date;save();closeTaskForm();render();toast('Tarefa atualizada')}else{let nt=addOneTask(d.owner,d.front,d.task,d.type,d.qty,d.notes||'','',d.diff);nt.date=d.date||selectedTaskDate||day();selectedTaskDate=nt.date;nt.link=d.link||'';if(window.JornadaXP)JornadaXP.setTaskTime(nt,newMin);else nt.minutes=newMin;save();closeTaskForm();render();toast('Tarefa criada')}}
 function newLeadFromTask(id){let t=db.tasks.find(x=>x.id===id);if(!t)return;taskLeadId=id;activeTab='leads';editingId=null;let f=document.querySelector('.form');f.reset();f.elements.owner.value=t.owner;f.elements.front.value=t.front||'Sites locais';f.elements.name.value='';f.elements.notes.value='Tarefa: '+t.task;document.querySelector('#formTitle').textContent='Novo lead a partir da abordagem';document.querySelector('#modal').classList.add('open');showTab('leads')}
 function maybeCreateTask(l,status){let type=status==='Fechado'?'Entrega':Number(l.received)>0?'Trial pago':'Produzir amostra';if(!confirm(`Lead atualizado. Criar tarefa de “${type}” para ${l.owner}?`))return;addOneTask(l.owner,l.front,`${type}: ${l.name}`,type,1,l.link||'',l.id);toast('Tarefa criada e vinculada ao lead')}
 function frontsHtml(){return `<section class="card s12"><div class="row"><div><h2>Frentes de trabalho</h2><p class="tiny">Adicione novas categorias quando identificar oportunidades. Renomear atualiza leads, tarefas e modelos existentes.</p></div><button class="btn alt" onclick="addFront()">＋ Nova frente</button></div><div class="front-list">${FRONTS.map((f,i)=>`<div class="front-row"><input aria-label="Nome da frente" value="${esc(f)}" onchange="renameFront(${i},this.value)"><span class="tiny">${db.leads.filter(l=>l.front===f).length} leads · ${db.tasks.filter(t=>t.front===f).length} tarefas</span><button class="photo-btn danger-btn" onclick="deleteFront(${i})">Excluir</button></div>`).join('')}</div></section>`}
@@ -136,8 +182,8 @@ function addFront(){let name=prompt('Nome da nova frente de trabalho:');if(name=
 function renameFront(i,value){let old=FRONTS[i],name=String(value||'').trim();if(!old)return;if(!name){render();alert('Digite um nome para a frente.');return}if(FRONTS.some((f,j)=>j!==i&&f.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'))){render();alert('Esse nome já está sendo usado por outra frente.');return}FRONTS[i]=name;for(const list of [db.leads,db.trash,db.tasks,db.templates])for(const x of list)if(x.front===old)x.front=name;save();render();toast('Frente renomeada; registros relacionados atualizados')}
 function deleteFront(i){let name=FRONTS[i];if(!name)return;let used=[...db.leads,...db.trash,...db.tasks,...db.templates].some(x=>x.front===name);if(used){alert('Esta frente ainda está em uso. Renomeie-a ou atualize os registros e modelos antes de excluir.');return}if(!confirm(`Excluir a frente “${name}”?`))return;FRONTS.splice(i,1);save();render();toast('Frente excluída')}
 function refreshFrontSelectors(){let lead=document.querySelector('.form select[name=front]'),task=document.querySelector('#taskForm select[name=front]');if(lead){let old=lead.value;lead.innerHTML=FRONTS.map(f=>`<option>${esc(f)}</option>`).join('');if(FRONTS.includes(old))lead.value=old}if(task){let old=task.value;task.innerHTML='<option value="">Sem frente</option>'+FRONTS.map(f=>`<option>${esc(f)}</option>`).join('');if(FRONTS.includes(old))task.value=old}}
-function updateTemplate(i,key,val){if(!db.templates[i])return;db.templates[i][key]=key==='qty'?Math.max(1,Number(val)||1):val;save();render()}
-function addTemplate(){db.templates.push({id:crypto.randomUUID(),owner:'Wesley',front:'',task:'Nova tarefa diária',type:'Outro',qty:1});save();render()}
+function updateTemplate(i,key,val){if(!db.templates[i])return;db.templates[i][key]=key==='qty'?Math.max(1,Number(val)||1):key==='diff'?normalizeDiff(val):val;save();render()}
+function addTemplate(){db.templates.push({id:crypto.randomUUID(),owner:'Wesley',front:'',task:'Nova tarefa diária',type:'Outro',diff:'normal',qty:1});save();render()}
 function deleteTemplate(i){if(!confirm('Excluir esta linha do modelo? As tarefas já geradas ficam preservadas.'))return;db.templates.splice(i,1);save();render()}
 function saveHolidays(){db.holidays=document.querySelector('#holidayInput').value.split(',').map(x=>x.trim()).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x));save();render();toast('Folgas salvas')}
 function editGoal(i,key,val){db.goals[i][key]=['target','actual'].includes(key)?Number(val)||0:val;save();render()}
@@ -161,10 +207,10 @@ function editGoalAndKeep(){}
 function openForm(){editingId=null;taskLeadId=null;let f=document.querySelector('.form');f.reset();document.querySelector('#formTitle').textContent='Novo lead';document.querySelector('#modal').classList.add('open')}
 function openEdit(id){let l=db.leads.find(x=>x.id===id);if(!l)return;editingId=id;taskLeadId=null;let f=document.querySelector('.form');f.reset();for(let k of ['owner','front','name','channel','link','status','value','received','nextReturn','notes']){let el=f.elements.namedItem(k);if(el)el.value=l[k]??''}document.querySelector('#formTitle').textContent='Editar lead';document.querySelector('#modal').classList.add('open')}
 function closeForm(){document.querySelector('#modal').classList.remove('open')}
-async function saveLead(e){e.preventDefault();let form=e.currentTarget,d=Object.fromEntries(new FormData(form).entries()),now=new Date().toISOString(),existing=editingId?db.leads.find(x=>x.id===editingId):null;if(!existing&&!taskLeadId){let dupe=db.leads.find(l=>l.name.trim().toLocaleLowerCase('pt-BR')===d.name.trim().toLocaleLowerCase('pt-BR')&&l.front===d.front&&l.status!=='Perdido');if(dupe&&!confirm(`Já existe “${dupe.name}” em ${dupe.front} (${dupe.status}). Criar outro mesmo assim?`))return;if(d.front==='Vagas'&&!confirm('Confirma que já se candidatou/aplicou a esta vaga?'))return;}let photo='';try{if(form.elements.namedItem('photo').files[0])photo=await compressPhoto(form.elements.namedItem('photo').files[0])}catch(err){alert(err.message);return}if(existing){let before=JSON.stringify(existing),previousStatus=existing.status;existing.owner=d.owner;existing.front=d.front;existing.name=d.name.trim();existing.channel=d.channel;existing.link=d.link;existing.value=Number(d.value||0);existing.received=Number(d.received||0);existing.nextReturn=d.nextReturn;existing.notes=d.notes;if(photo)existing.photo=photo;if(existing.status!==d.status){existing.status=d.status;existing.history=existing.history||[];existing.history.push({status:d.status,at:now})}try{save()}catch(err){Object.assign(existing,JSON.parse(before));alert('Não foi possível salvar. O armazenamento pode estar cheio.');return}selectedId=existing.id;editingId=null;form.reset();closeForm();render();if(previousStatus!==existing.status&&['Proposta/Trial','Fechado'].includes(existing.status))setTimeout(()=>maybeCreateTask(existing,existing.status),80);else toast('Alterações salvas')}else{let l={id:crypto.randomUUID(),created:now,owner:d.owner,front:d.front,name:d.name.trim(),channel:d.channel,link:d.link,status:d.status,value:Number(d.value||0),received:Number(d.received||0),nextReturn:d.nextReturn,notes:d.notes,photo,history:[{status:d.status,at:now}]};db.leads.push(l);selectedId=l.id;if(taskLeadId){let task=db.tasks.find(x=>x.id===taskLeadId);if(task){task.count=Math.min(taskUnits(task),taskCount(task)+1);task.status=taskCount(task)>=taskUnits(task)?'Feito':'A fazer';task.completedAt=task.status==='Feito'?now:'';l.originTaskId=task.id}}try{save()}catch(err){db.leads.pop();alert('O armazenamento do navegador ficou sem espaço. Use fotos menores ou exporte um backup.');return}editingId=null;taskLeadId=null;form.reset();closeForm();if(l.received>0)toast('Lead salvo · entrada registrada');else toast('Lead salvo neste navegador');render()}}
+async function saveLead(e){e.preventDefault();let form=e.currentTarget,d=Object.fromEntries(new FormData(form).entries()),now=new Date().toISOString(),existing=editingId?db.leads.find(x=>x.id===editingId):null;if(!existing&&!taskLeadId){let dupe=db.leads.find(l=>l.name.trim().toLocaleLowerCase('pt-BR')===d.name.trim().toLocaleLowerCase('pt-BR')&&l.front===d.front&&l.status!=='Perdido');if(dupe&&!confirm(`Já existe “${dupe.name}” em ${dupe.front} (${dupe.status}). Criar outro mesmo assim?`))return;if(d.front==='Vagas'&&!confirm('Confirma que já se candidatou/aplicou a esta vaga?'))return;}let photo='';try{if(form.elements.namedItem('photo').files[0])photo=await compressPhoto(form.elements.namedItem('photo').files[0])}catch(err){alert(err.message);return}if(existing){let before=JSON.stringify(existing),previousStatus=existing.status;existing.owner=d.owner;existing.front=d.front;existing.name=d.name.trim();existing.channel=d.channel;existing.link=d.link;existing.value=Number(d.value||0);existing.received=Number(d.received||0);existing.nextReturn=d.nextReturn;existing.notes=d.notes;if(photo)existing.photo=photo;if(existing.status!==d.status){existing.status=d.status;existing.history=existing.history||[];existing.history.push({status:d.status,at:now})}try{save()}catch(err){Object.assign(existing,JSON.parse(before));alert('Não foi possível salvar. O armazenamento pode estar cheio.');return}selectedId=existing.id;editingId=null;form.reset();closeForm();render();if(previousStatus!==existing.status&&['Proposta/Trial','Fechado'].includes(existing.status))setTimeout(()=>maybeCreateTask(existing,existing.status),80);else toast('Alterações salvas')}else{let l={id:crypto.randomUUID(),created:now,owner:d.owner,front:d.front,name:d.name.trim(),channel:d.channel,link:d.link,status:d.status,value:Number(d.value||0),received:Number(d.received||0),nextReturn:d.nextReturn,notes:d.notes,photo,history:[{status:d.status,at:now}]};db.leads.push(l);selectedId=l.id;if(taskLeadId){let task=db.tasks.find(x=>x.id===taskLeadId);if(task){let next=Math.min(taskUnits(task),taskCount(task)+1);if(window.JornadaXP)JornadaXP.setTaskUnits(task,next);else task.count=next;task.status=taskCount(task)>=taskUnits(task)?'Feito':'A fazer';task.completedAt=task.status==='Feito'?now:'';l.originTaskId=task.id}}try{save()}catch(err){db.leads.pop();alert('O armazenamento do navegador ficou sem espaço. Use fotos menores ou exporte um backup.');return}editingId=null;taskLeadId=null;form.reset();closeForm();if(l.received>0)toast('Lead salvo · entrada registrada');else toast('Lead salvo neste navegador');render()}}
 function changeStatus(id,status){let l=db.leads.find(x=>x.id===id);if(!l)return;let old=l.status;if(old!==status){l.status=status;l.history=l.history||[];l.history.push({status,at:new Date().toISOString()});save();render();if(['Proposta/Trial','Fechado'].includes(status))setTimeout(()=>maybeCreateTask(l,status),80);else toast('Status e histórico atualizados')}}
 function exportData(){let payload={format:'jornada-crm-backup-v2',exportedAt:new Date().toISOString(),...db};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='crm-jornada-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast('Backup completo baixado')}
-function importData(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.leads))throw Error('Arquivo não parece ser backup do CRM.');const defaults={leads:[],goals:clone(GOALS_DEFAULT),tasks:[],templates:clone(TEMPLATE_DEFAULT),holidays:HOLIDAYS.slice(),bestStreak:{Wesley:0},saraContributions:[],saraCleanupDone:false,trash:[],fronts:FRONTS_DEFAULT.slice(),cycles:[],life:{habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null}};const restored={...defaults,...x};restored.life={...defaults.life,...(x.life||{}),timer:null};Object.assign(db,restored);if(Array.isArray(db.fronts))FRONTS.splice(0,FRONTS.length,...db.fronts);save();render();toast('Backup completo restaurado')}catch(err){alert('Não foi possível importar: '+err.message)}e.target.value=''};r.readAsText(f)}
+function importData(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.leads))throw Error('Arquivo não parece ser backup do CRM.');const defaults={leads:[],goals:clone(GOALS_DEFAULT),tasks:[],templates:clone(TEMPLATE_DEFAULT),holidays:HOLIDAYS.slice(),bestStreak:{Wesley:0},saraContributions:[],saraCleanupDone:false,trash:[],fronts:FRONTS_DEFAULT.slice(),cycles:[],life:{habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null}};const restored={...defaults,...x};restored.life={...defaults.life,...(x.life||{}),timer:null};Object.assign(db,restored);if(Array.isArray(db.fronts))FRONTS.splice(0,FRONTS.length,...db.fronts);if(window.JornadaXP)JornadaXP.ensureLife();save();render();toast('Backup completo restaurado')}catch(err){alert('Não foi possível importar: '+err.message)}e.target.value=''};r.readAsText(f)}
 function editGoal(i,key,val){db.goals[i][key]=['target','actual'].includes(key)?Number(val)||0:val;save();render()}
 function openForm(){editingId=null;taskLeadId=null;let f=document.querySelector('.form');f.reset();document.querySelector('#formTitle').textContent='Novo lead';document.querySelector('#modal').classList.add('open')}
 function openEdit(id){let l=db.leads.find(x=>x.id===id);if(!l)return;editingId=id;taskLeadId=null;let f=document.querySelector('.form');f.reset();for(let k of ['owner','front','name','channel','link','status','value','received','nextReturn','notes']){let el=f.elements.namedItem(k);if(el)el.value=l[k]??''}document.querySelector('#formTitle').textContent='Editar lead';document.querySelector('#modal').classList.add('open')}
@@ -181,64 +227,419 @@ cleanSaraOperationalData();clearPreStartGeneratedTasks();ensureDailyTasks(day())
 @media(max-width:700px){.dcell{min-height:64px;padding:3px}.week{grid-template-columns:1fr}.week .dcell{min-height:60px}}
 </style>
 <dialog id="ldlg"></dialog><div id="lal" hidden><b></b><button class="btn" data-a="stop">Parar alarme</button></div>
-<script>
-(()=>{
-db.life=Object.assign({habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null},db.life||{});
+<script>(()=>{
 const L=()=>db.life,Q=s=>document.querySelector(s),uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),at=k=>new Date(k+'T12:00:00');
-let view='month',cur=at(day()),touched=false,fh=null,locked=false,busy=Promise.resolve(),ac;
-const _xp=totalXP;totalXP=()=>Math.max(0,_xp()+Object.values(L().hlog).reduce((n,d)=>n+Object.values(d).reduce((a,e)=>a+e.xp,0),0));
+const r2=n=>Math.round((Number(n)||0)*100)/100;
+const fmtXP=n=>{let v=r2(n);return Number.isInteger(v)?String(v):v.toLocaleString('pt-BR',{maximumFractionDigits:2})};
+const fmtD=n=>{let v=Number(n)||0;return v.toLocaleString('pt-BR',{maximumFractionDigits:2})};
+const EMOJIS=['🎁','🏆','🎮','🎧','🎬','🍕','🍫','☕','🍿','📚','✈️','🏖️','👟','🎸','📱','💻','⌚','🚲','🎯','💆','🧴','🎨','🛋️','🍔','🍰','🎟️','🏅','🧩','🌙','⭐'];
+const REWARD_SIZES={mimo:{label:'Mimo',days:.5},pequena:{label:'Pequena',days:1},media:{label:'Média',days:4}};
+const PRIZE_SIZES={grande:{label:'Grande',days:14},epico:{label:'Épico',days:45}};
+function sizesFor(kind){return kind==='prize'?PRIZE_SIZES:REWARD_SIZES}
+function defaultLife(){return{habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null}}
+db.life=Object.assign(defaultLife(),db.life||{});
+
+function ensureLife(){
+ let LF=db.life=Object.assign(defaultLife(),db.life||{}),changed=false;
+ if(!Array.isArray(LF.habits)){LF.habits=[];changed=true}
+ if(!LF.hlog||typeof LF.hlog!=='object'||Array.isArray(LF.hlog)){LF.hlog={};changed=true}
+ if(!Array.isArray(LF.rewards)){LF.rewards=[];changed=true}
+ if(!Array.isArray(LF.redeemed)){LF.redeemed=[];changed=true}
+ if(!Array.isArray(LF.events)){LF.events=[];changed=true}
+ LF.spent=Number(LF.spent)||0;
+ if(!LF.xp||LF.xp.v!==2){
+  const ledger=[];let seq=0;const iso=new Date().toISOString();
+  const push=o=>{seq++;ledger.push(Object.assign({id:'lg'+Date.now().toString(36)+seq,seq,at:iso,date:day()},o))};
+  (db.tasks||[]).forEach(t=>{
+   const diff=normalizeDiff(t.diff);if(t.diff!==diff){t.diff=diff}
+   const count=taskCount(t),val=xpValue(t.type);
+   for(let i=0;i<count;i++)push({type:'legacy',legacy:true,source:'task-unit',ref:t.id,subKey:'',label:t.task||'Tarefa',date:t.date||((t.completedAt||'').slice(0,10))||day(),at:t.completedAt||iso,amount:val,rewards:val,prizeId:'',prizeAmount:0,reserve:0});
+   const oldBonus=Math.min(180,Math.max(0,Math.floor(Number(t.minutes)||0)));
+   if(oldBonus>0)push({type:'legacy',legacy:true,source:'task-time',ref:t.id,subKey:'time',label:'Tempo (legado): '+(t.task||'Tarefa'),date:t.date||day(),amount:oldBonus,rewards:oldBonus,prizeId:'',prizeAmount:0,reserve:0});
+   t.minutes=t.minutes===''||t.minutes==null?null:Math.max(0,Number(t.minutes)||0);
+   t.xpTimeBlocks=xpBlockCount(t.minutes);
+  });
+  (db.templates||[]).forEach(t=>{t.diff=normalizeDiff(t.diff)});
+  (LF.habits||[]).forEach(h=>{
+   h.diff=normalizeDiff(h.diff);
+   const hx=Number(h.x)||0;
+   Object.keys(LF.hlog||{}).forEach(dt=>{
+    const e=LF.hlog[dt]&&LF.hlog[dt][h.id];if(!e||typeof e!=='object')return;
+    const u=Math.max(0,Number(e.u)||0),dc=Math.max(0,Number(e.d)||0),xp=Number(e.xp)||0;
+    for(let i=0;i<u;i++)if(hx!==0)push({type:'legacy',legacy:true,source:'habit',ref:h.id,subKey:dt,label:h.n||'Hábito',date:dt,amount:hx,rewards:hx,prizeId:'',prizeAmount:0,reserve:0});
+    const adj=r2(xp-u*hx);
+    if(adj!==0)push({type:'legacy-adjust',legacy:true,source:'habit-balance',ref:h.id,date:dt,label:'Ajuste legado: '+(h.n||'Hábito'),amount:adj,rewards:adj,prizeId:'',prizeAmount:0,reserve:0});
+    e.u=u;e.d=dc;e.xp=xp;e.minutes=Number(e.minutes)||0;e.xpTimeBlocks=xpBlockCount(e.minutes);
+   });
+  });
+  (db.leads||[]).forEach(l=>{if(Number(l.received)>0)push({type:'legacy',legacy:true,source:'lead',ref:l.id,subKey:'bonus',label:'Lead com entrada: '+l.name,date:(l.created||'').slice(0,10)||day(),at:l.created||iso,amount:25,rewards:25,prizeId:'',prizeAmount:0,reserve:0})});
+  (LF.rewards||[]).forEach(r=>{
+   r.kind=r.kind==='prize'?'prize':'reward';r.icon=r.icon||(r.kind==='prize'?'🏆':'🎁');
+   r.price=Number(r.price??r.c??60)||60;r.c=r.price;
+   if(!r.size){r.legacy=true}
+   if(r.kind==='prize'&&typeof r.pinned!=='boolean')r.pinned=false;
+  });
+  const spent=Number(LF.spent)||0;
+  if(spent!==0)push({type:'opening',date:day(),source:'opening',label:'Saldo inicial após resgates anteriores',amount:0,rewards:-spent,prizeId:'',prizeAmount:0,reserve:0});
+  LF.xp={v:2,ledger,seq,focusId:null,migratedAt:iso};
+  changed=true;
+ }else{
+  const xp=LF.xp;if(!Array.isArray(xp.ledger)){xp.ledger=[];changed=true}
+  xp.seq=Math.max(Number(xp.seq)||0,...xp.ledger.map(e=>Number(e.seq)||0));
+  (db.tasks||[]).forEach(t=>{if(!t.diff){t.diff='normal';changed=true}else{t.diff=normalizeDiff(t.diff)};if(t.xpTimeBlocks===undefined){t.xpTimeBlocks=xpBlockCount(t.minutes);changed=true}});
+  (db.templates||[]).forEach(t=>{if(!t.diff){t.diff='normal';changed=true}else{t.diff=normalizeDiff(t.diff)}});
+  LF.habits.forEach(h=>{if(!h.diff){h.diff='normal';changed=true}else{h.diff=normalizeDiff(h.diff)}});
+  Object.keys(LF.hlog||{}).forEach(dt=>{const g=LF.hlog[dt]||{};Object.keys(g).forEach(id=>{const e=g[id];if(!e||typeof e!=='object')return;if(e.minutes===undefined){e.minutes=0;changed=true}if(e.xpTimeBlocks===undefined){e.xpTimeBlocks=xpBlockCount(e.minutes);changed=true}})});
+  let prices={};LF.rewards.forEach(r=>{
+   const kind=r.kind==='prize'?'prize':'reward';if(r.kind!==kind){r.kind=kind;changed=true}
+   if(!r.icon){r.icon=kind==='prize'?'🏆':'🎁';changed=true}
+   if(r.price===undefined){r.price=Number(r.c??60)||60;changed=true}
+   r.c=Number(r.price)||60;
+   if(!r.size)r.legacy=true;
+   if(kind==='prize'&&typeof r.pinned!=='boolean'){r.pinned=false;changed=true}
+  });
+  if(xp.focusId&&!LF.rewards.some(r=>r.id===xp.focusId&&r.kind==='prize')){xp.focusId=null;changed=true}
+  const pins=LF.rewards.filter(r=>r.kind==='prize'&&r.pinned);if(pins.length>3){pins.slice(3).forEach(r=>r.pinned=false);changed=true}
+ }
+ return changed;
+}
+
+function nextEntry(partial){
+ const xp=L().xp;xp.seq=(Number(xp.seq)||0)+1;
+ const e=Object.assign({id:'xp'+Date.now().toString(36)+xp.seq+Math.random().toString(36).slice(2,4),seq:xp.seq,at:new Date().toISOString(),date:day(),type:'earn',source:'',ref:'',subKey:'',label:'',amount:0,rewards:0,prizeId:'',prizeAmount:0,reserve:0},partial);
+ xp.ledger.push(e);return e;
+}
+function focusedPrize(){const xp=L().xp||{};return (L().rewards||[]).find(r=>r.kind==='prize'&&r.id===xp.focusId)||null}
+function addEarn(o){
+ const amount=r2(o.amount);if(!(amount>0))return null;
+ let rewards=amount,prizeId='',prizeAmount=0,reserve=0;
+ if(!o.forceRewards){
+  rewards=r2(amount*0.7);const rest=r2(amount-rewards),f=focusedPrize();
+  if(f){prizeId=f.id;prizeAmount=rest}else reserve=rest;
+ }
+ return nextEntry({type:o.legacy?'legacy':'earn',legacy:!!o.legacy,source:o.source||'',ref:o.ref||'',subKey:o.subKey||'',label:o.label||'',date:o.date||day(),at:o.at||new Date().toISOString(),amount,rewards,prizeId,prizeAmount,reserve});
+}
+function reverseEntry(orig){
+ if(!orig||orig.reversed)return null;orig.reversed=true;
+ const reserveBefore=balances().reserve,resOut=Number(orig.reserve)||0;
+ const rev=nextEntry({type:'undo',legacy:!!orig.legacy,source:orig.source,ref:orig.ref,subKey:orig.subKey,label:'Estorno: '+orig.label,date:orig.date,amount:-Number(orig.amount||0),rewards:-Number(orig.rewards||0),prizeId:orig.prizeId||'',prizeAmount:-Number(orig.prizeAmount||0),reserve:-resOut,reverses:orig.id});
+ // If the reserve portion was already applied to a prize when focus was chosen, claw it back from that prize instead of leaving a negative reserve.
+ let deficit=r2(resOut-Math.max(0,reserveBefore));
+ if(resOut>0&&deficit>1e-9){
+  const ledger=L().xp.ledger||[],clawed={};
+  ledger.forEach(e=>{if(e.clawbackOf)clawed[e.clawbackOf]=r2((clawed[e.clawbackOf]||0)+Math.max(0,-Number(e.prizeAmount)||0))});
+  ledger.filter(e=>e.type==='transfer'&&e.prizeId&&Number(e.prizeAmount)>0).sort((a,b)=>(b.seq||0)-(a.seq||0)).forEach(tr=>{
+   if(deficit<=1e-9)return;
+   const avail=r2(Number(tr.prizeAmount)-(clawed[tr.id]||0));if(avail<=0)return;
+   const take=r2(Math.min(avail,deficit)),pn=(L().rewards.find(r=>r.id===tr.prizeId)||{}).n||'prêmio';
+   nextEntry({type:'clawback',legacy:false,source:'reserve',ref:tr.id,label:'Reserva revertida de '+pn,date:day(),amount:0,rewards:0,prizeId:tr.prizeId,prizeAmount:-take,reserve:take,clawbackOf:tr.id});
+   deficit=r2(deficit-take);
+  });
+ }
+ return rev;
+}
+function activeEntries(fn){return (L().xp.ledger||[]).filter(e=>(e.type==='earn'||e.type==='legacy')&&!e.reversed&&Number(e.amount)>0&&(!fn||fn(e)))}
+function engineTotalXP(){return r2((L().xp.ledger||[]).reduce((n,e)=>n+(Number(e.amount)||0),0))}
+function balances(){
+ let rewards=0,reserve=0,prizes={};
+ (L().xp.ledger||[]).forEach(e=>{rewards+=Number(e.rewards)||0;reserve+=Number(e.reserve)||0;if(e.prizeId)prizes[e.prizeId]=r2((prizes[e.prizeId]||0)+(Number(e.prizeAmount)||0))});
+ return{rewards:r2(rewards),reserve:r2(reserve),prizes};
+}
+function priceOf(r){return Number(r.price??r.c??0)||0}
+function progressFor(id){const b=balances();return Number(b.prizes[id])||0}
+function dValue(){
+ const byDate={};
+ (L().xp.ledger||[]).forEach(e=>{
+  if(e.legacy||!['earn','undo'].includes(e.type))return;
+  byDate[e.date]=r2((byDate[e.date]||0)+(Number(e.amount)||0));
+ });
+ const dates=Object.keys(byDate).filter(d=>byDate[d]>0).sort(),last=dates.slice(-14);
+ if(last.length<7)return{D:100,days:last.length,base:true,activeDates:dates};
+ const sum=last.reduce((n,d)=>n+byDate[d],0);
+ return{D:sum/last.length,days:last.length,base:false,sum,activeDates:dates};
+}
+function priceFor(kind,size,D){
+ const sz=sizesFor(kind)[size];if(!sz)return null;
+ const d=D==null?dValue().D:Number(D);if(!Number.isFinite(d))return null;
+ const raw=d*(kind==='prize'?0.3:0.7)*sz.days;
+ return Math.ceil(Math.round(raw*100)/100-1e-9);
+}
+function setTaskUnits(t,next){
+ next=Math.max(0,Math.min(taskUnits(t),Math.floor(Number(next)||0)));const cur=taskCount(t);
+ if(next>cur){const di=diffInfo(t.diff);for(let i=cur;i<next;i++)addEarn({source:'task-unit',ref:t.id,label:t.task||'Tarefa',date:t.date||day(),amount:di.base});}
+ else if(next<cur){for(let i=cur;i>next;i--){const a=activeEntries(e=>e.source==='task-unit'&&e.ref===t.id).sort((a,b)=>(b.seq||0)-(a.seq||0))[0];if(a)reverseEntry(a);}}
+ t.count=next;return next-cur;
+}
+function adjustTimeStore(storage,source,ref,diff,date,oldMin,newMin,label){
+ const norm=v=>Math.min(180,Math.max(0,Number(v)||0));
+ const oldB=xpBlockCount(oldMin),newB=xpBlockCount(norm(newMin));
+ const activeTime=()=>activeEntries(e=>e.source===source&&e.ref===ref&&e.date===date);
+ const legacy=activeTime().filter(e=>e.legacy);
+ let cur=Number(storage.xpTimeBlocks)||0;
+ if(newB>cur){
+  const per=diffInfo(diff).per5;for(let b=cur;b<newB;b++)if(per>0)addEarn({source,ref,subKey:'blocks',label:label+' · tempo ('+((b+1)*5)+' min)',date,amount:per});
+ }else if(newB<cur){
+  if(legacy.length){
+   activeTime().forEach(reverseEntry);cur=0;const per=diffInfo(diff).per5;
+   for(let b=0;b<newB;b++)if(per>0)addEarn({source,ref,subKey:'blocks',label:label+' · tempo ('+((b+1)*5)+' min)',date,amount:per});
+  }else{
+   let remove=cur-newB;const list=activeTime().sort((a,b)=>(b.seq||0)-(a.seq||0));
+   for(const e of list){if(remove<=0)break;reverseEntry(e);remove--;}
+  }
+ }
+ storage.xpTimeBlocks=newB;
+ return newB!==oldB||legacy.length>0;
+}
+function setTaskTime(t,newMin){
+ const val=newMin===null||newMin===undefined||newMin===''?null:Math.min(180,Math.max(0,Number(String(newMin).replace(',','.'))||0));
+ const old=Number(t.minutes)||0,newV=val==null?0:val;
+ if(r2(old)===r2(newV)){t.minutes=val;if(t.xpTimeBlocks===undefined)t.xpTimeBlocks=xpBlockCount(newV);return}
+ adjustTimeStore(t,'task-time',t.id,t.diff,t.date||day(),old,newV,t.task||'Tarefa');
+ t.minutes=val;
+}
+function habitEntry(dt,id,create){const LF=L();const g=LF.hlog[dt]||(create?LF.hlog[dt]={}:null);if(!g)return null;let e=g[id];if(!e&&create)e=g[id]={u:0,d:0,xp:0};if(e){e.u=Number(e.u)||0;e.d=Number(e.d)||0;e.xp=Number(e.xp)||0;e.minutes=Number(e.minutes)||0;if(e.xpTimeBlocks===undefined)e.xpTimeBlocks=xpBlockCount(e.minutes)}return e||null}
+function syncHabitXp(h,dt){
+ const e=habitEntry(dt,h.id,false);if(!e)return;let sum=0;
+ (L().xp.ledger||[]).forEach(x=>{if(x.ref===h.id&&x.date===dt&&(x.source==='habit'||x.source==='habit-time'||x.source==='habit-balance'))sum+=Number(x.amount)||0});
+ e.xp=r2(sum);
+}
+function setHabitTime(h,dt,newMin){
+ const e=habitEntry(dt,h.id,true),val=Math.min(180,Math.max(0,Number(newMin)||0)),old=Number(e.minutes)||0;
+ if(r2(old)===r2(val)){e.minutes=val;return}
+ adjustTimeStore(e,'habit-time',h.id,h.diff,dt,old,val,h.n||'Hábito');e.minutes=val;syncHabitXp(h,dt);
+}
+function addHabitAt(h,dt,count){
+ const e=habitEntry(dt,h.id,true),base=diffInfo(h.diff).base;
+ for(let i=0;i<count;i++){addEarn({source:'habit',ref:h.id,subKey:dt,date:dt,label:h.n||'Hábito',amount:base});e.u=Number(e.u||0)+1}
+ syncHabitXp(h,dt);
+}
+function undoHabitAt(h,dt){
+ const e=habitEntry(dt,h.id,false);if(!e)return false;
+ const a=activeEntries(x=>x.source==='habit'&&x.ref===h.id&&x.date===dt).sort((a,b)=>(b.seq||0)-(a.seq||0))[0];
+ if(!a){if((Number(e.u)||0)>0){e.u--;syncHabitXp(h,dt);return true}return false}
+ reverseEntry(a);e.u=Math.max(0,(Number(e.u)||0)-1);syncHabitXp(h,dt);return true
+}
+function syncLeadBonuses(){
+ let changed=false;const active=activeEntries(e=>e.source==='lead'&&e.subKey==='bonus'),map={};
+ active.forEach(e=>{(map[e.ref]=map[e.ref]||[]).push(e)});
+ (db.leads||[]).forEach(l=>{
+  const has=map[l.id]&&map[l.id].length;
+  if(Number(l.received)>0&&!has){addEarn({source:'lead',ref:l.id,subKey:'bonus',label:'Lead com entrada: '+l.name,date:day(),amount:25});changed=true}
+  else if(!(Number(l.received)>0)&&has){map[l.id].forEach(e=>{if(!e.reversed){reverseEntry(e);changed=true}})}
+ });
+ Object.keys(map).forEach(id=>{if(!(db.leads||[]).some(l=>l.id===id))map[id].forEach(e=>{if(!e.reversed){reverseEntry(e);changed=true}})});
+ if(L().xp.focusId&&!focusedPrize()){L().xp.focusId=null;changed=true}
+ return changed;
+}
+
 const _save=save;save=()=>{if(touched)db.v=Date.now();_save();if(touched)write()};
+let view='month',cur=at(day()),touched=false,fh=null,locked=false,busy=Promise.resolve(),ac;
 ['pointerdown','keydown','change'].forEach(t=>addEventListener(t,()=>{touched=true;try{ac=ac||new AudioContext();ac.resume()}catch(e){}},true));
 const done=()=>{save();render()};
-function life(){const d=L().hlog[day()]||{},bal=totalXP()-L().spent;
- return `<div class="grid"><section class="card s12"><h2>Hábitos</h2>${L().habits.map(h=>{const e=d[h.id]||{u:0,d:0},on=L().timer?.id===h.id;return `<div class="lrow"><button class="btn" data-a="up" data-id="${h.id}">+</button><span>${esc(h.n)}<br><small>+${e.u} / -${e.d} hoje · ${h.x} XP</small></span><b data-clock="${h.id}"></b><button class="btn alt" data-a="timer" data-id="${h.id}">${on?'⏹':'▶'}</button><button class="btn alt" data-a="eh" data-id="${h.id}">✎</button><button class="btn alt" data-a="down" data-id="${h.id}">-</button></div>`}).join('')}<p><button class="btn" data-a="eh">＋ Hábito</button> </p></section>
- <section class="card s12"><h2>Recompensas · saldo ${bal} XP</h2>${L().rewards.map(r=>`<div class="lrow"><span>${esc(r.n)} · ${r.c} XP</span><button class="btn" data-a="buy" data-id="${r.id}" ${bal<r.c?'disabled':''}>Resgatar</button><button class="btn alt" data-a="er" data-id="${r.id}">✎</button></div>`).join('')}<p><button class="btn" data-a="er">＋ Recompensa</button></p></section></div>`}
+
+function habitMeta(h){const di=diffInfo(h.diff);return`<span class="diff-badge">${esc(di.label)}</span> · ${fmtXP(di.base)} XP + ${fmtXP(di.per5)}/5 min`}
+function life(){
+ const today=day(),bal=balances(),rewards=L().rewards.filter(r=>r.kind!=='prize');
+ const habits=L().habits.map(h=>{
+  const e=habitEntry(today,h.id,false)||{u:0,d:0,minutes:0},on=L().timer&&timerKind(L().timer)==='habit'&&L().timer.id===h.id;
+  return `<div class="lrow"><button class="btn" data-a="up" data-id="${h.id}" title="Concluir">+</button><span><b>${esc(h.n)}</b> ${habitMeta(h)}<br><small>+${e.u} / -${e.d} hoje${e.minutes?' · '+fmtMinutes(e.minutes)+' min':''}${e.xpTimeBlocks?' · '+e.xpTimeBlocks+' bloco(s)':''}</small></span><b data-clock="habit:${h.id}"></b><button class="btn alt ${on?'timer-on':''}" data-a="timer" data-kind="habit" data-id="${h.id}" title="Timer">${on?'⏹':'▶'}</button><button class="btn alt" data-a="undo" data-id="${h.id}" title="Desfazer última conclusão de hoje">↶</button><button class="btn alt" data-a="eh" data-id="${h.id}" title="Editar hábito">✎</button><button class="btn alt" data-a="down" data-id="${h.id}" title="Registrar falha (sem XP)">−</button></div>`;
+ }).join('')||'<div class="none">Nenhum hábito ainda.</div>';
+ const rows=rewards.map(r=>{
+  const price=priceOf(r),size=sizesFor('reward')[r.size],can=bal.rewards+1e-9>=price;
+  return `<div class="lrow"><span>${esc(r.icon||'🎁')} <b>${esc(r.n)}</b><br><small>${fmtXP(price)} XP${r.legacy?' · valor legado':size?' · '+esc(size.label):''}</small></span><button class="btn" data-a="buy" data-id="${r.id}" ${can?'':'disabled'}>Resgatar</button>${r.legacy?'':`<button class="btn alt" data-a="recalc" data-id="${r.id}" title="Recalcular preço com o D atual">↻</button>`}<button class="btn alt" data-a="er" data-id="${r.id}" title="Editar recompensa">✎</button></div>`;
+ }).join('')||'<div class="none">Nenhuma recompensa ainda.</div>';
+ return `<div class="grid"><section class="card s12"><div class="h2line"><h2>Hábitos</h2><button class="btn" data-a="eh">＋ Hábito</button></div>${habits}<p class="tiny" style="margin:10px 0 0">O tempo do timer entra no mesmo campo de minutos e conta uma vez só, em blocos completos de 5 min (teto 180 min).</p></section><section class="card s12"><div class="h2line"><h2>Recompensas · saldo ${fmtXP(bal.rewards)} XP</h2><button class="btn" data-a="er">＋ Recompensa</button></div>${rows}<p class="tiny" style="margin:10px 0 0">Cada ganho novo vai 70% para recompensas e 30% para o prêmio em foco ou reserva. <button class="text-link" onclick="showTab('prizes')">Ver prêmios ↗</button></p></section></div>`;
+}
+
+function openHabitDialog(h){
+ const d=Q('#ldlg'),today=day(),isEdit=!!h,e=isEdit?habitEntry(today,h.id,false):null;
+ const diffOpts=sel=>Object.entries(DIFFICULTIES).map(([k,v])=>`<option value="${k}" ${normalizeDiff(sel)===k?'selected':''}>${esc(v.label)} · ${fmtXP(v.base)} XP + ${fmtXP(v.per5)}/5 min</option>`).join('');
+ d.innerHTML=`<h2>${isEdit?'Editar hábito':'Novo hábito'}</h2>
+ <label>Nome<input id="hb_n" type="text" maxlength="100" value="${esc(h?.n||'')}" placeholder="Ex.: Beber água"></label>
+ <label>Dificuldade<select id="hb_diff">${diffOpts(h?.diff||'normal')}</select></label>
+ <label>Alarme do timer (min, 0 = sem alarme)<input id="hb_min" type="number" min="0" step="1" value="${h?.min??0}"></label>
+ <div class="xp-preview" id="hb_preview"></div>
+ ${isEdit?`<label>Dia a corrigir<input id="hb_date" type="date" value="${today}" max="${today}"></label><div class="fields"><div class="field"><label>Concluído nesse dia</label><input id="hb_u" type="number" min="0" step="1" value="${e?.u||0}"></div><div class="field"><label>Falhas nesse dia</label><input id="hb_d" type="number" min="0" step="1" value="${e?.d||0}"></div><div class="field"><label>Minutos gastos no dia (máx. 180)</label><input id="hb_minutes" type="number" min="0" max="180" step="1" value="${e?.minutes||0}"></div></div>`:''}
+ <p class="tiny">O XP do hábito é calculado pela dificuldade. O tempo opcional (timer ou manual) soma blocos completos de 5 min, uma única vez, com teto de 180 min.</p>
+ <div class="dlg-actions"><button type="button" class="btn" id="hb_ok">Salvar</button><button type="button" class="btn alt" id="hb_no">Cancelar</button>${isEdit?'<button type="button" class="btn alt danger-btn" id="hb_del">Apagar</button>':''}</div>`;
+ const refresh=()=>{const di=diffInfo(d.querySelector('#hb_diff').value);d.querySelector('#hb_preview').innerHTML=`XP base por conclusão: <b>${fmtXP(di.base)} XP</b><small>+ ${fmtXP(di.per5)} XP por bloco completo de 5 min registrado no dia (até 180 min)</small>`};
+ d.querySelector('#hb_diff').onchange=refresh;refresh();
+ const loadDay=()=>{if(!isEdit)return;const dt=d.querySelector('#hb_date').value||today,ev=habitEntry(dt,h.id,false)||{u:0,d:0,minutes:0};d.querySelector('#hb_u').value=ev.u||0;d.querySelector('#hb_d').value=ev.d||0;d.querySelector('#hb_minutes').value=ev.minutes||0};
+ if(isEdit)d.querySelector('#hb_date').onchange=loadDay;loadDay();
+ d.querySelector('#hb_no').onclick=()=>d.close();
+ d.querySelector('#hb_ok').onclick=()=>{
+  const n=d.querySelector('#hb_n').value.trim();if(!n)return alert('Digite um nome para o hábito.');
+  const diff=normalizeDiff(d.querySelector('#hb_diff').value),min=Math.max(0,Number(d.querySelector('#hb_min').value)||0);
+  if(!h){L().habits.push({id:uid(),n,diff,min});d.close();done();toast('Hábito criado');return}
+  h.n=n;h.diff=diff;h.min=min;
+  const dt=d.querySelector('#hb_date').value||today;if(dt<=today){
+   const ev=habitEntry(dt,h.id,true),oldU=Number(ev.u)||0,oldD=Number(ev.d)||0,nU=Math.max(0,Math.floor(Number(d.querySelector('#hb_u').value)||0)),nD=Math.max(0,Math.floor(Number(d.querySelector('#hb_d').value)||0)),oldMin=Number(ev.minutes)||0,nMin=Math.min(180,Math.max(0,Number(d.querySelector('#hb_minutes').value)||0));
+   if(nMin!==oldMin)setHabitTime(h,dt,nMin);
+   if(nU>oldU)addHabitAt(h,dt,nU-oldU);else for(let i=0;i<oldU-nU;i++)undoHabitAt(h,dt);
+   ev.u=nU;ev.d=nD;
+  }
+  d.close();done();toast('Hábito atualizado');
+ };
+ if(isEdit)d.querySelector('#hb_del').onclick=()=>{if(!confirm('Apagar este hábito? O histórico e o XP já registrados ficam preservados.'))return;L().habits=L().habits.filter(x=>x!==h);d.close();done();toast('Hábito apagado')};
+ d.showModal();
+}
+
+function openItemForm(kind,id){
+ const d=Q('#ldlg'),item=id?L().rewards.find(r=>r.id===id):null;kind=kind==='prize'?'prize':'reward';
+ const emoji=item?.icon||(kind==='prize'?'🏆':'🎁'),sizes=sizesFor(kind),dv=dValue();
+ const sizeOpts=item&&item.legacy?`<option value="legacy" selected>Manter valor legado (${fmtXP(priceOf(item))} XP)</option>`+Object.entries(sizes).map(([k,v])=>`<option value="${k}">${esc(v.label)} · ${v.days} dia(s)</option>`).join(''):Object.entries(sizes).map(([k,v])=>`<option value="${k}" ${(item?.size||Object.keys(sizes)[0])===k?'selected':''}>${esc(v.label)} · ${v.days} dia(s)</option>`).join('');
+ d.innerHTML=`<h2>${item?'Editar ':'Novo '}${kind==='prize'?'prêmio':'recompensa'}</h2>
+ <label>Nome<input id="ri_n" type="text" maxlength="100" value="${esc(item?.n||'')}" placeholder="${kind==='prize'?'Ex.: Viagem dos sonhos':'Ex.: Pizza no fim de semana'}"></label>
+ <label>Ícone (escolha na grade de emojis)</label><input id="ri_icon" type="hidden" value="${esc(emoji)}"><div class="icon-grid" id="ri_grid">${EMOJIS.map(x=>`<button type="button" class="icon-opt ${x===emoji?'sel':''}" data-ico="${x}" aria-label="Escolher ícone ${x}">${x}</button>`).join('')}</div>
+ <label>Tamanho (o preço é calculado e congelado ao salvar)<select id="ri_size">${sizeOpts}</select></label>
+ <div class="xp-preview" id="ri_prev"></div>
+ <p class="tiny">${kind==='prize'?'Prêmios guardam 30% do XP ganho no prêmio em foco (ou na reserva sem foco).':'Recompensas usam 70% do XP ganho. O saldo fica disponível para resgate.'} O D atual é ${fmtD(dv.D)} XP/dia ativo (${dv.days} dia(s) ativo(s); base 100 até 7 dias). Depois de criado, o preço só muda pelo botão ↻ recalcular.</p>
+ <div class="dlg-actions"><button type="button" class="btn" id="ri_save">Salvar</button><button type="button" class="btn alt" id="ri_no">Cancelar</button>${item?'<button type="button" class="btn alt danger-btn" id="ri_del">Apagar</button>':''}</div>`;
+ const selIcon=v=>{d.querySelector('#ri_icon').value=v;d.querySelectorAll('.icon-opt').forEach(b=>b.classList.toggle('sel',b.dataset.ico===v))};
+ d.querySelectorAll('.icon-opt').forEach(b=>b.onclick=()=>selIcon(b.dataset.ico));
+ const refresh=()=>{const v=d.querySelector('#ri_size').value;let txt;if(v==='legacy')txt=`Preço legado preservado: <b>${fmtXP(item?priceOf(item):0)} XP</b>`;
+ else{const p=priceFor(kind,v,dv.D),sz=sizes[v];txt=`Preço congelado agora: <b>${fmtXP(p)} XP</b><small>${esc(sz.label)} · ${sz.days} dia(s) × ${fmtXP(dv.D)} XP/dia × ${kind==='prize'?'0,30':'0,70'} (arredondado para cima)</small>`}
+ d.querySelector('#ri_prev').innerHTML=txt};
+ d.querySelector('#ri_size').onchange=refresh;refresh();
+ d.querySelector('#ri_no').onclick=()=>d.close();
+ d.querySelector('#ri_save').onclick=()=>{
+  const n=d.querySelector('#ri_n').value.trim();if(!n)return alert('Digite um nome.');
+  const icon=d.querySelector('#ri_icon').value||(kind==='prize'?'🏆':'🎁'),sv=d.querySelector('#ri_size').value;
+  let o=item;
+  if(!o){o={id:uid(),kind,n,icon,createdAt:new Date().toISOString()};L().rewards.push(o)}
+  o.n=n;o.icon=icon;o.kind=kind;
+  if(sv==='legacy'&&item?.legacy){o.legacy=true}
+  else{
+   const sz=sizes[sv]||Object.values(sizes)[0],key=sizes[sv]?sv:Object.keys(sizes)[0];
+   o.legacy=false;o.size=key;o.days=sz.days;
+   if(!item||item.legacy||item.size!==key||item.price===undefined){const p=priceFor(kind,key,dv.D);o.price=p;o.c=p}
+  }
+  if(kind==='prize'&&typeof o.pinned!=='boolean')o.pinned=false;
+  d.close();done();toast(item?'Item atualizado':'Item criado com preço congelado');
+ };
+ if(item)d.querySelector('#ri_del').onclick=()=>{if(!confirm('Apagar este item? O histórico e o XP já registrados ficam preservados.'))return;L().rewards=L().rewards.filter(r=>r!==item);if(L().xp.focusId===item.id)L().xp.focusId=null;d.close();done();toast('Item apagado')};
+ d.showModal();
+}
+function focusItem(id){
+ const p=L().rewards.find(r=>r.id===id&&r.kind==='prize');if(!p)return;
+ if(L().xp.focusId===id){L().xp.focusId=null;save();render();toast('Foco liberado. Os próximos 30% vão para a reserva.');return}
+ L().xp.focusId=id;const res=balances().reserve;
+ if(res>0)nextEntry({type:'transfer',date:day(),source:'reserve',label:'Reserva aplicada em '+p.n,amount:0,rewards:0,reserve:-res,prizeId:id,prizeAmount:res});
+ save();render();toast(res>0?'Foco em '+p.n+' · reserva aplicada':'Foco em '+p.n+'. 30% dos próximos ganhos vão para ele.');
+}
+function pinItem(id){
+ const p=L().rewards.find(r=>r.id===id&&r.kind==='prize');if(!p)return;
+ if(!p.pinned){const count=L().rewards.filter(r=>r.kind==='prize'&&r.pinned).length;if(count>=3){toast('Máximo de 3 prêmios fixados no topo.');return}}
+ p.pinned=!p.pinned;save();render();toast(p.pinned?'Prêmio fixado no topo':'Prêmio desafixado do topo');
+}
+function recalcItem(id){
+ const r=L().rewards.find(x=>x.id===id);if(!r)return;
+ if(r.legacy||!r.size){toast('Valor legado preservado. Edite o item e escolha um tamanho para usar preço dinâmico.');return}
+ const p=priceFor(r.kind,r.size,dValue().D);if(p==null)return;
+ r.price=p;r.c=p;r.recalculatedAt=new Date().toISOString();save();render();toast('Preço recalculado para '+fmtXP(p)+' XP');
+}
+function redeemItem(id){
+ const r=L().rewards.find(x=>x.id===id);if(!r)return;const price=priceOf(r);
+ if(r.kind==='prize'){
+  const prog=progressFor(r.id);if(prog+1e-9<price)return alert('Esse prêmio ainda não chegou ao preço congelado.');
+  nextEntry({type:'redeem',date:day(),source:'prize',ref:r.id,label:'Resgate do prêmio: '+r.n,amount:0,rewards:0,reserve:0,prizeId:r.id,prizeAmount:-price,redeemPrice:price});
+ }else{
+  const bal=balances();if(bal.rewards+1e-9<price)return alert('Saldo de recompensas insuficiente.');
+  nextEntry({type:'redeem',date:day(),source:'reward',ref:r.id,label:'Resgate da recompensa: '+r.n,amount:0,rewards:-price,reserve:0,prizeId:'',prizeAmount:0,redeemPrice:price});
+ }
+ L().spent=r2((Number(L().spent)||0)+price);
+ L().redeemed.push({id:uid(),d:day(),n:r.n,c:price,kind:r.kind,icon:r.icon,size:r.size||'',at:new Date().toISOString()});
+ save();render();toast((r.kind==='prize'?'Prêmio resgatado: ':'Recompensa resgatada: ')+r.n);
+}
+function renderPinned(){
+ const nav=document.querySelector('.navpill');if(!nav)return;
+ let host=document.querySelector('#pinnedPrizes');if(!host){host=document.createElement('div');host.id='pinnedPrizes';host.className='pinned-prizes empty';nav.insertAdjacentElement('afterend',host)}
+ const pins=L().rewards.filter(r=>r.kind==='prize'&&r.pinned).slice(0,3),focus=focusedPrize(),bal=balances();
+ if(!pins.length&&!focus){host.className='pinned-prizes empty';host.innerHTML='';return}
+ const mk=(p,cls)=>{const price=priceOf(p),prog=Number(bal.prizes[p.id])||0,pct=price>0?Math.max(0,Math.min(100,prog/price*100)):0,rem=Math.max(0,r2(price-Math.max(0,prog)));const label=`${p.n}: ${fmtXP(Math.max(0,prog))} de ${fmtXP(price)} XP. Faltam ${fmtXP(rem)} XP.`;return `<button type="button" class="${cls}" style="--pct:${pct}%" aria-label="${esc(label)}" title="${esc(label)}" onclick="JornadaXP.togglePinTip(this)"><span class="pin-inner">${esc(p.icon||'🏆')}</span><span class="pin-tip" role="tooltip"><b>${esc(p.n)}</b><br>Faltam ${fmtXP(rem)} XP</span></button>`};
+ host.className='pinned-prizes'+(pins.length?'':' only-focus');
+ host.innerHTML=pins.map(p=>mk(p,'pin-item')).join('')+(focus?mk(focus,'pin-mobile'):`<button type="button" class="pin-mobile" aria-label="Nenhum prêmio em foco" title="Nenhum prêmio em foco" onclick="JornadaXP.togglePinTip(this)"><span class="pin-inner">🏆</span><span class="pin-tip" role="tooltip">Nenhum prêmio em foco. Escolha um na aba Prêmios.</span></button>`);
+}
+function togglePinTip(el){document.querySelectorAll('.show-tip').forEach(x=>{if(x!==el)x.classList.remove('show-tip')});if(el)el.classList.toggle('show-tip')}
+function prizesPage(){
+ const b=balances(),dv=dValue(),focus=focusedPrize(),prizes=L().rewards.filter(r=>r.kind==='prize');
+ const wallet=`<section class="card s12"><div class="h2line"><div><div class="eyebrow">Carteira de prêmios</div><h2>Prêmios</h2></div><button class="btn" onclick="JornadaXP.openItemForm('prize')">＋ Novo prêmio</button></div>
+ <p class="tiny">100% do XP conta para o nível. Para gastar, cada ganho novo separa 70% para recompensas e 30% para o prêmio em foco. Sem foco, os 30% ficam em reserva. Trocar o foco não apaga o progresso de nenhum prêmio.</p>
+ <div class="wallet-grid"><div class="wallet-box"><span>XP total</span><b>${fmtXP(engineTotalXP())} XP</b><small>conta 100% para o nível</small></div><div class="wallet-box"><span>Saldo de recompensas</span><b>${fmtXP(b.rewards)} XP</b><small>parte de 70%</small></div><div class="wallet-box"><span>Reserva</span><b>${fmtXP(b.reserve)} XP</b><small>30% sem prêmio em foco</small></div><div class="wallet-box"><span>Prêmio em foco</span><b>${focus?esc(focus.icon||'🏆')+' '+esc(focus.n):'Nenhum'}</b><small>30% dos próximos ganhos</small></div></div>
+ <p class="tiny" style="margin-top:10px">D atual: <b>${fmtD(dv.D)} XP por dia ativo</b> · ${dv.days} dia(s) ativo(s) no novo histórico. ${dv.base?'Com menos de 7 dias ativos, D = 100.':'Média dos últimos 14 dias ativos.'} O preço fica congelado na criação e só muda pelo botão ↻ recalcular.</p></section>`;
+ const cards=prizes.map(r=>{
+  const price=priceOf(r),prog=Number(b.prizes[r.id])||0,shown=Math.max(0,prog),pct=price>0?Math.max(0,Math.min(100,prog/price*100)):0,rem=Math.max(0,r2(price-Math.max(0,prog))),est=rem<=0?0:Math.ceil(rem/Math.max(.01,dv.D*.3)),sz=pricesSize(r),isFocus=focus&&focus.id===r.id,can=prog+1e-9>=price;
+  return `<article class="prize-card ${isFocus?'focused':''}" data-prize-id="${esc(r.id)}"><div class="prize-head"><div class="prize-icon">${esc(r.icon||'🏆')}</div><div><div class="prize-name">${esc(r.n)}</div><div class="prize-sub">${r.legacy?'Valor legado':esc(sz?sz.label:'')+' · '+(sz?sz.days+' dias':'')} · preço congelado ${fmtXP(price)} XP</div></div></div>
+  <div class="prize-progress"><div class="bar"><i style="width:${pct}%"></i></div><div class="nums"><span><b>${fmtXP(shown)}</b> / ${fmtXP(price)} XP</span><span>${rem>0?'faltam '+fmtXP(rem)+' XP':'completo'}</span></div><div class="tiny">${rem>0?'Estimativa: ~'+est+' dia(s) ativo(s) no ritmo atual ('+fmtD(dv.D*.3)+' XP/dia)'+(isFocus?'':' · foque para direcionar os 30%') :'Pronto para resgatar'}</div></div>
+  <div class="prize-actions"><button type="button" class="photo-btn ${isFocus?'on':''}" onclick="JornadaXP.focusItem('${r.id}')">${isFocus?'Em foco · liberar':'Focar'}</button><button type="button" class="btn" onclick="JornadaXP.redeemItem('${r.id}')" ${can?'':'disabled'}>Resgatar</button><button type="button" class="photo-btn ${r.pinned?'on':''}" onclick="JornadaXP.pinItem('${r.id}')">${r.pinned?'Desafixar':'Fixar no topo'}</button>${r.legacy||!r.size?'':`<button type="button" class="photo-btn" onclick="JornadaXP.recalcItem('${r.id}')" title="Recalcular preço usando o D atual">↻ Recalcular</button>`}<button type="button" class="photo-btn" onclick="JornadaXP.openItemForm('prize','${r.id}')">✎ Editar</button></div></article>`;
+ }).join('')||'<div class="none">Nenhum prêmio ainda. Crie o primeiro e escolha um tamanho: Grande (14 dias) ou Épico (45 dias).</div>';
+ const hist=(L().xp.ledger||[]).slice(-8).reverse().map(e=>{
+  const val=Number(e.amount)||0,shown=e.type==='redeem'?'−'+fmtXP(e.redeemPrice||0)+' XP':val?(val>0?'+':'')+fmtXP(val)+' XP':'';
+  return `<div class="hist-row"><span>${df(e.date)} · ${esc(e.label||e.source||'Movimento')}</span><b>${shown}</b></div>`;
+ }).join('')||'<div class="none">Sem movimentos ainda.</div>';
+ return `<div class="view-pane"><div class="grid">${wallet}<section class="card s12"><div class="h2line"><div><h2>Metas de prêmio</h2><span class="tiny">O progresso fica guardado em cada prêmio, mesmo quando o foco muda.</span></div></div><div class="prize-grid">${cards}</div></section><section class="card s12"><div class="h2line"><div><h2>Histórico único</h2><span class="tiny">Últimos ganhos, estornos e resgates</span></div></div><div class="hist-list">${hist}</div></section></div></div>`;
+}
+function pricesSize(r){const tbl=sizesFor(r.kind);return r.size&&tbl[r.size]?tbl[r.size]:null}
+
+/* ===== agenda e timer ===== */
 const occurs=(e,k)=>k===e.date||(k>e.date&&(e.rep==='d'||(e.rep==='w'&&at(k).getDay()===at(e.date).getDay())||(e.rep==='m'&&k.slice(8)===e.date.slice(8))));
 function items(k){const o=L().events.filter(e=>occurs(e,k)).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(e=>`<div class="ev" draggable="${!e.rep}" data-a="ev" data-id="${e.id}">${e.time||''} ${esc(e.title)}</div>`);
  const ts=dateTasks(k);if(ts.length){for(const t of ts)o.push(`<div class="ev t" data-a="tk" data-k="${k}" title="Tarefa · ${esc(t.type||'Outro')}">${esc(t.task)}</div>`);const s=dayStats(k);o.push(`<div class="ev t" data-a="tk" data-k="${k}">Checklist ${s.done}/${s.total}</div>`)}
- const h=Object.values(L().hlog[k]||{});if(h.length)o.push(`<div class="ev t">Hábitos +${h.reduce((n,e)=>n+e.u,0)} -${h.reduce((n,e)=>n+e.d,0)}</div>`);
+ const h=Object.entries(L().hlog[k]||{}).filter(([,e])=>e&&(Number(e.u)||Number(e.d)||Number(e.minutes)));if(h.length)o.push(`<div class="ev t">Hábitos ${h.map(([id,e])=>{const hb=L().habits.find(x=>x.id===id);return esc(hb?hb.n:'?')+' +'+(Number(e.u)||0)+' -'+(Number(e.d)||0)}).join(' · ')}</div>`);
  db.leads.forEach(l=>{if((l.nextStepDate||l.nextReturn)===k&&!['Fechado','Perdido'].includes(l.status))o.push(`<div class="ev r">Cobrar ${esc(l.name)}</div>`);const f=(l.history||[]).find(x=>x.status==='Fechado');if(f&&day(new Date(f.at))===k)o.push(`<div class="ev f">Fechado ${esc(l.name)} ${money(l.received)}</div>`)});return o.join('')}
 function cal(){const s=new Date(cur);if(view==='month')s.setDate(1);s.setDate(s.getDate()-s.getDay());let c='';
  for(let i=0;i<(view==='month'?42:7);i++){const d=new Date(s);d.setDate(d.getDate()+i);const k=day(d);c+=`<div class="dcell ${view==='month'&&d.getMonth()!==cur.getMonth()?'out':''} ${k===day()?'hoje':''}" data-a="new" data-k="${k}"><small>${view==='week'?df(k):d.getDate()}</small>${items(k)}</div>`}
  return `<section class="card"><p><button class="btn alt" data-a="prev">‹</button> <button class="btn alt" data-a="now">Hoje</button> <button class="btn alt" data-a="next">›</button> <b>${monthTitle(monthKey(day(cur)))}</b> <button class="btn alt" data-a="view">${view==='month'?'Ver semana':'Ver mês'}</button> <button class="btn alt" data-a="ics">Exportar .ics</button></p><div class="mgrid">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x=>`<small>${x}</small>`).join('')}</div><div class="mgrid ${view==='week'?'week':''}">${c}</div></section>`}
-const _render=render;render=()=>{_render();if(activeTab==='life')Q('#panel').innerHTML=life();if(activeTab==='cal')Q('#panel').innerHTML=cal()};
-function form(fields,ok,del){const d=Q('#ldlg');d.innerHTML=fields.map(([id,l,v,t])=>`<label>${l}${t==='rep'?`<select id="f_${id}">${[['','Não repete'],['d','Diário'],['w','Semanal'],['m','Mensal']].map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('')}</select>`:`<input id="f_${id}" type="${t||'text'}" value="${esc(String(v??''))}">`}</label>`).join('')+`<p><button class="btn" id="fok">Salvar</button> <button class="btn alt" id="fno">Cancelar</button> ${del?'<button class="btn alt" id="fdel">Apagar</button>':''}</p>`;
+function form(fields,ok,del){const d=Q('#ldlg');d.innerHTML=fields.map(([id,l,v,t])=>`<label>${l}${t==='rep'?`<select id="f_${id}">${[['','Não repete'],['d','Diário'],['w','Semanal'],['m','Mensal']].map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('')}</select>`:`<input id="f_${id}" type="${t||'text'}" value="${esc(String(v??''))}">`}</label>`).join('')+`<p><button type="button" class="btn" id="fok">Salvar</button> <button type="button" class="btn alt" id="fno">Cancelar</button> ${del?'<button type="button" class="btn alt" id="fdel">Apagar</button>':''}</p>`;
  d.showModal();const val=()=>Object.fromEntries(fields.map(([id])=>[id,d.querySelector('#f_'+id).value]));
  d.querySelector('#fok').onclick=()=>{ok(val());d.close();done()};d.querySelector('#fno').onclick=()=>d.close();if(del)d.querySelector('#fdel').onclick=()=>{if(confirm('Apagar?')){del();d.close();done()}}}
 function editEvent(e,k){form([['title','Título',e?.title],['date','Data',e?.date||k,'date'],['time','Hora',e?.time,'time'],['rep','Repetição',e?.rep||'','rep']],v=>{if(!v.title||!v.date)return;e?Object.assign(e,v):L().events.push({id:uid(),...v})},e&&(()=>L().events=L().events.filter(x=>x!==e)))}
-function editHabit(h){const f=[['n','Nome',h?.n],['x','XP',h?.x??10,'number'],['min','Minutos do timer (0 = sem alarme)',h?.min??0,'number']];if(h){const e=(L().hlog[day()]||{})[h.id]||{u:0,d:0};f.push(['date','Dia a corrigir',day(),'date'],['u','Quantas vezes concluído nesse dia',e.u,'number'],['d','Falhas nesse dia',e.d,'number'])}
- form(f,v=>{const o=h||{id:uid()};Object.assign(o,{n:v.n||'Hábito',x:Math.max(1,+v.x||10),min:Math.max(0,+v.min||0)});if(!h){L().habits.push(o);return}if(!v.date||v.date>day())return;const g=L().hlog[v.date]||={},e=g[o.id]||{u:0,d:0,xp:0},u=Math.max(0,+v.u),n=Math.max(0,+v.d);if(u!==e.u||n!==e.d)g[o.id]={u,d:n,xp:e.xp+(u-e.u)*o.x-(n-e.d)*o.x}
- },h&&(()=>L().habits=L().habits.filter(x=>x!==h)));
- if(h&&Q('#f_date'))Q('#f_date').onchange=ev=>{const e=(L().hlog[ev.target.value]||{})[h.id]||{u:0,d:0};Q('#f_u').value=e.u;Q('#f_d').value=e.d}}
-function mark(h,s){const g=L().hlog[day()]||={},e=g[h.id]||={u:0,d:0,xp:0};if(s>0){e.u++;}else e.d++;e.xp+=s*h.x;done()}
-function alarm(){const t=L().timer,h=t&&L().habits.find(x=>x.id===t.id),el=h&&Math.floor((Date.now()-t.t)/1000);
- document.querySelectorAll('[data-clock]').forEach(c=>c.textContent=h&&c.dataset.clock===h.id?Math.floor(el/60)+':'+String(el%60).padStart(2,'0'):'');
- const on=!!h&&h.min>0&&!t.ack&&el>=h.min*60;Q('#lal').hidden=!on;if(on){Q('#lal b').textContent='⏰ '+h.n;if(ac){const o=ac.createOscillator();o.frequency.value=880;o.connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}}}
+function timerKind(t){return t&&t.kind==='task'?'task':'habit'}
+function timerRunning(kind,id){const t=L().timer;return !!t&&timerKind(t)===kind&&t.id===id}
+function toggleTimer(kind,id){
+ const t=L().timer;
+ if(t&&timerKind(t)===kind&&t.id===id){stopTimer(t);return}
+ if(t){toast('Já existe um timer rodando');return}
+ if(kind==='task'&&!db.tasks.some(x=>x.id===id))return;
+ if(kind!=='task'&&!L().habits.some(x=>x.id===id))return;
+ L().timer={kind,id,t:Date.now(),ack:false,date:day()};touched=true;save();render();alarm();
+}
+function stopTimer(t){
+ const before=engineTotalXP(),kind=timerKind(t),sec=Math.max(0,Math.floor((Date.now()-t.t)/1000)),add=sec/60;
+ if(kind==='task'){const task=db.tasks.find(x=>x.id===t.id);if(task)setTaskTime(task,Math.min(180,r2((Number(task.minutes)||0)+add)))}
+ else{const h=L().habits.find(x=>x.id===t.id);if(h){const dt=t.date||day(),e=habitEntry(dt,h.id,true);setHabitTime(h,dt,Math.min(180,r2((Number(e.minutes)||0)+add)))}}
+ L().timer=null;save();render();const gained=r2(engineTotalXP()-before);
+ if(gained>0)toast('Timer salvo · +'+fmtXP(gained)+' XP');else toast('Timer salvo em '+fmtMinutes(add)+' min (o XP entra a cada bloco completo de 5 min)');
+}
+function alarm(){
+ const t=L().timer;let target=null,on=false,el=0;
+ if(t){el=Math.floor((Date.now()-t.t)/1000);if(timerKind(t)==='habit'){target=L().habits.find(x=>x.id===t.id);on=!!target&&target.min>0&&!t.ack&&el>=target.min*60}}
+ document.querySelectorAll('[data-clock]').forEach(c=>{const key=timerKind(t)+':'+(t&&t.id);c.textContent=t&&c.dataset.clock===key?Math.floor(el/60)+':'+String(el%60).padStart(2,'0'):''});
+ Q('#lal').hidden=!on;if(on){Q('#lal b').textContent='⏰ '+target.n;if(ac){const o=ac.createOscillator();o.frequency.value=880;o.connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}}
+}
 try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)']))).onmessage=alarm}catch(e){setInterval(alarm,1000)}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 function ics(){const R={d:'DAILY',w:'WEEKLY',m:'MONTHLY'},n=s=>s.replace(/[-:]/g,'');download('agenda.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hub//PT',...L().events.flatMap(e=>['BEGIN:VEVENT','UID:'+e.id+'@hub','DTSTAMP:'+n(day())+'T000000Z',e.time?'DTSTART:'+n(e.date)+'T'+n(e.time)+'00':'DTSTART;VALUE=DATE:'+n(e.date),...(e.time?['DURATION:PT1H']:[]),...(e.rep?['RRULE:FREQ='+R[e.rep]]:[]),'SUMMARY:'+e.title.replace(/([,;\\])/g,'\\$1'),'END:VEVENT']),'END:VCALENDAR'].join('\r\n'),'text/calendar')}
-const acts={up:h=>mark(h,1),down:h=>mark(h,-1),eh:h=>editHabit(h),
- timer:h=>{const t=L().timer;if(t&&t.id!==h.id)return toast('Já existe um timer rodando');L().timer=t?null:{id:h.id,t:Date.now()};done();alarm()},
- stop:()=>{L().timer.ack=true;save();alarm()},
- buy:r=>{if(totalXP()-L().spent<r.c)return;L().spent+=r.c;L().redeemed.push({d:day(),n:r.n,c:r.c});done()},
- er:r=>form([['n','Nome',r?.n],['c','Custo (XP)',r?.c??60,'number']],v=>{const o=r||{id:uid()};Object.assign(o,{n:v.n||'Recompensa',c:Math.max(1,+v.c||60)});if(!r)L().rewards.push(o)},r&&(()=>L().rewards=L().rewards.filter(x=>x!==r))),
- ics,
- prev:()=>move(-1),next:()=>move(1),now:()=>{cur=at(day());render()},view:()=>{view=view==='month'?'week':'month';render()}};
+const acts={up:h=>{if(!h)return;addHabitAt(h,day(),1);done();toast('+'+fmtXP(diffInfo(h.diff).base)+' XP · '+h.n)},down:h=>{if(!h)return;const e=habitEntry(day(),h.id,true);e.d=Number(e.d||0)+1;done();toast('Falha registrada em '+h.n+'; não gera XP')},undo:h=>{if(!h)return;if(undoHabitAt(h,day())){const before=engineTotalXP();done();toast('Conclusão desfeita; XP estornado para a origem')}else toast('Nenhuma conclusão para desfazer hoje')},eh:h=>openHabitDialog(h||null),stop:()=>{if(L().timer)L().timer.ack=true;save();alarm()},ics,prev:()=>move(-1),next:()=>move(1),now:()=>{cur=at(day());render()},view:()=>{view=view==='month'?'week':'month';render()}};
 function move(s){view==='month'?cur.setMonth(cur.getMonth()+s,1):cur.setDate(cur.getDate()+7*s);render()}
-addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const{a,id,k}=b.dataset;
+addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const{a,id,k,kind}=b.dataset;
  if(a==='new')return editEvent(null,k);if(a==='ev')return editEvent(L().events.find(e=>e.id===id));if(a==='tk'){selectedTaskDate=k;return showTab('tasks')}
- acts[a]?.(L().habits.find(x=>x.id===id)||L().rewards.find(x=>x.id===id))});
+ if(a==='timer')return toggleTimer(kind||'habit',id);
+ if(a==='buy')return redeemItem(id);if(a==='recalc')return recalcItem(id);if(a==='er')return openItemForm('reward',id||null);
+ if(a==='up'||a==='down'||a==='undo'||a==='eh')return acts[a](L().habits.find(x=>x.id===id));
+ acts[a]?.()});
 addEventListener('dragstart',e=>{const b=e.target.closest?.('.ev[data-id]');if(b)e.dataTransfer.setData('text',b.dataset.id)});
 addEventListener('dragover',e=>{if(e.target.closest?.('.dcell'))e.preventDefault()});
 addEventListener('drop',e=>{const c=e.target.closest?.('.dcell'),ev=c&&L().events.find(x=>x.id===e.dataTransfer.getData('text'));if(ev){e.preventDefault();ev.date=c.dataset.k;done()}});
-Q('#lhf').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.habits))throw 0;const clean=a=>a.map(o=>({...o,id:String(o.id).replace(/[^\w-]/g,'')}));Object.assign(L(),{habits:clean(x.habits),hlog:x.hlog||{},rewards:clean(x.rewards||[]),spent:0});done();toast('Life Hub importado')}catch(z){toast('Arquivo sem hábitos')}e.target.value=''};
-/* sync por arquivo */
+document.addEventListener('click',e=>{if(!e.target.closest('.pinned-prizes'))document.querySelectorAll('.show-tip').forEach(x=>x.classList.remove('show-tip'))});
+
+/* ===== sync por arquivo ===== */
 const bar=document.createElement('span');bar.innerHTML='<button class="btn alt" id="so">Abrir JSON sync</button> <button class="btn alt" id="sn">Criar JSON sync</button> <small id="ss"></small>';Q('.actions').append(bar);
 const st=t=>Q('#ss').textContent=t,queue=f=>busy=busy.then(f).catch(()=>st('⚠ erro no arquivo'));
 const put=async()=>{const w=await fh.createWritable();await w.write(JSON.stringify({format:'jornada-crm-backup-v2',...db}));await w.close();st('salvo '+new Date().toLocaleTimeString('pt-BR'))};
 function write(){if(fh&&!locked)queue(put)}
 function pull(force){if(fh&&!locked)queue(async()=>{const t=await(await fh.getFile()).text();if(!t.trim())return put();const x=JSON.parse(t);if(!Array.isArray(x.leads))throw 0;
- if(force||(x.v||0)>(db.v||0)){localStorage.setItem(KEY,t);Object.assign(db,loadDB());if(x.fronts)FRONTS.splice(0,FRONTS.length,...x.fronts);db.life=Object.assign({habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null},db.life);render();st('carregado')}else if((db.v||0)>(x.v||0))await put()})}
+ if(force||(x.v||0)>(db.v||0)){localStorage.setItem(KEY,t);Object.assign(db,loadDB());if(x.fronts)FRONTS.splice(0,FRONTS.length,...x.fronts);db.life=Object.assign(defaultLife(),db.life||{});const mig=ensureLife();if(mig)save();else render();st('carregado')}else if((db.v||0)>(x.v||0))await put()})}
 const idb=(m,f)=>new Promise((ok,no)=>{const o=indexedDB.open('hubsync',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=no;o.onsuccess=()=>{const q=f(o.result.transaction('k',m).objectStore('k'));q.onsuccess=()=>ok(q.result);q.onerror=no}});
 async function link(h,force){if(await h.requestPermission({mode:'readwrite'})!=='granted')return;fh=h;locked=false;Q('#so').textContent='Abrir JSON sync';try{await idb('readwrite',s=>s.put(h,'h'))}catch(e){}pull(force)}
 const types=[{accept:{'application/json':['.json']}}];
@@ -247,6 +648,14 @@ Q('#sn').onclick=async()=>{try{const h=await showSaveFilePicker({suggestedName:'
 if(!window.showOpenFilePicker){bar.hidden=true}else idb('readonly',s=>s.get('h')).then(async h=>{if(!h)return;fh=h;if(await h.queryPermission({mode:'readwrite'})==='granted')pull();else{locked=true;Q('#so').textContent='Reativar sync';st('reative antes de editar')}}).catch(()=>{});
 setInterval(()=>{if(!document.hidden)pull()},3000);
 [['life','Hábitos'],['cal','Calendário']].forEach(([t,n])=>{const b=document.createElement('button');b.dataset.tab=t;b.textContent=n;b.onclick=()=>showTab(t);Q('.navpill').append(b)});
+
+/* ===== API única de XP, carteira, prêmios e timer ===== */
+const api={totalXP:engineTotalXP,fmtXP,fmtD,dValue,balances,priceFor,priceOf,progressFor,focusedPrize,ensureLife,setTaskUnits,setTaskTime,setHabitTime,addHabitAt,undoHabitAt,syncLeadBonuses,openItemForm,openHabitDialog,focusItem,pinItem,recalcItem,redeemItem,toggleTimer,timerRunning,renderPinned,togglePinTip,sizesFor};
+window.JornadaXP=api;
+totalXP=engineTotalXP;
+const _render=render;
+render=()=>{const changed=syncLeadBonuses();if(changed)save();_render();if(activeTab==='life')Q('#panel').innerHTML=life();else if(activeTab==='cal')Q('#panel').innerHTML=cal();else if(activeTab==='prizes')Q('#panel').innerHTML=prizesPage();};
+if(ensureLife())save();
 render();
 })();
 </script>
@@ -256,20 +665,19 @@ render();
 .cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}.col{min-width:0;display:grid;gap:10px;align-content:start}
 #cfg{display:none;margin-bottom:10px}#cfg .actions{display:flex;flex-wrap:wrap;gap:8px}#cfg .notice{display:block}
 .card{padding:12px}.model-row select:first-child,.model-head span:first-child,select[onchange*="setLeadFilter('owner'"],label:has(select[onchange*="'owner'"]),.field:has(select[name=owner]){display:none}
-.model-row,.model-head{grid-template-columns:1fr 2fr 1fr 70px auto!important}
+.model-row,.model-head{grid-template-columns:1fr 1.7fr 1fr 58px 96px auto!important}
 .hsub{display:none}.col>*{width:100%!important;max-width:none!important;margin:0!important;grid-column:1/-1!important}#panel.auto{height:auto!important}
 @media(min-width:900px){#panel{height:auto;min-height:calc(100dvh - 80px);overflow:visible}#panel.has-sub{height:calc(100dvh - 118px)}.cols{height:auto;min-height:100%}.col{overflow:visible;min-height:0}
  .mgrid .dcell{min-height:calc((100dvh - 220px)/6);max-height:calc((100dvh - 220px)/6);overflow:auto}.week .dcell{min-height:calc(100dvh - 210px);max-height:none}.master-list{max-height:calc(100dvh - 290px)}}
 @media(max-width:899px){.cols{display:block;height:auto}.col{display:none;overflow:visible}.col.on{display:grid}.hsub{display:flex}.brand{display:none}.navpill button{padding-left:7px!important;padding-right:7px!important}.model-row,.model-head{grid-template-columns:1fr!important}}
 </style>
-<script>
-(()=>{
+<script>(()=>{
 const Q=s=>document.querySelector(s),panel=Q('#panel'),base=render;
-const GROUPS={hoje:['tasks','life','returns'],crm:['leads'],cal:['cal'],res:['overview','goals','reports','support'],cfg:['model']};
+const GROUPS={hoje:['tasks','life','returns'],crm:['leads'],cal:['cal'],prizes:['prizes'],res:['overview','goals','reports','support'],cfg:['model']};
 const groupOf=t=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(t))||'hoje';
 let col=0;
 const nav=Q('.navpill');nav.innerHTML='';
-[['hoje','Hoje','tasks'],['crm','CRM','leads'],['cal','Agenda','cal'],['res','Resultados','overview'],['cfg','⚙','model']].forEach(([g,n,t])=>{const b=document.createElement('button');b.dataset.g=g;b.textContent=n;if(g==='cfg')b.title='Ajustes';b.onclick=()=>showTab(t);nav.append(b)});
+[['hoje','Hoje','tasks'],['crm','CRM','leads'],['cal','Agenda','cal'],['prizes','Prêmios','prizes'],['res','Resultados','overview'],['cfg','⚙','model']].forEach(([g,n,t])=>{const b=document.createElement('button');b.dataset.g=g;b.textContent=n;if(g==='cfg')b.title='Ajustes';b.onclick=()=>showTab(t);nav.append(b)});
 const add=document.createElement('button');add.className='btn';add.textContent='＋ Lead';add.onclick=()=>openForm();
 const warn=document.createElement('button');warn.className='btn alt';warn.hidden=true;warn.onclick=()=>Q('#so').click();Q('.navbar').append(warn,add);
 const cfg=document.createElement('div');cfg.id='cfg';cfg.append(Q('.actions'),Q('.notice'));panel.before(cfg);
@@ -286,17 +694,14 @@ render=()=>{const tab=activeTab,g=groupOf(tab),keep=[...panel.querySelectorAll('
   activeTab=tab;const w=document.createElement('div');w.className='cols';w.append(...cols);panel.replaceChildren(w);cols.forEach((c,i)=>c.scrollTop=keep[i]||0)}
  else{activeTab=tab;base()}
  subs.replaceChildren();subs.className='sub'+(g==='hoje'?' hsub':'');
- if(g==='hoje')['Checklist','Hábitos','Cobrar e prêmios'].forEach((n,i)=>subs.append(btn(n,i===col,()=>{col=i;render()})));
+ if(g==='hoje')['Checklist','Hábitos','Cobrar e recompensas'].forEach((n,i)=>subs.append(btn(n,i===col,()=>{col=i;render()})));
  if(g==='res')[['overview','Resumo'],['goals','Metas'],['reports','Relatórios'],['support','Sara']].forEach(([t,n])=>subs.append(btn(n,t===tab,()=>showTab(t))));
  panel.classList.toggle('has-sub',g==='res');panel.classList.toggle('auto',g==='cfg');cfg.style.display=g==='cfg'?'block':'none';
  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.g===g));
  panel.querySelectorAll('.task-row').forEach(r=>{const c=r.querySelector('.task-count'),k=r.querySelector('.task-check[onclick]');if(!c||!k)return;const id=k.getAttribute('onclick').match(/'([^']+)'/)[1],x=db.tasks.find(v=>v.id===id);if(!x||!taskCount(x))return;
-  const b=document.createElement('button');b.className='mini-action';b.textContent='-1';b.onclick=()=>{x.count=taskCount(x)-1;x.status='A fazer';x.completedAt='';save();render()};r.append(b)})};
-/* XP por tempo: 1 XP por minuto, teto de 180 por registro */
-const bonus=m=>Math.min(180,Math.max(0,Math.floor(Number(m)||0)));
-const _xp=totalXP;totalXP=()=>_xp()+db.tasks.reduce((n,t)=>n+bonus(t.minutes),0);
-addEventListener('click',e=>{const b=e.target.closest('[data-a="timer"]'),t=db.life.timer;if(!b||!t||t.id!==b.dataset.id)return;const m=bonus((Date.now()-t.t)/60000);if(!m)return;
- const d=db.life.hlog[day()]||={},h=d[t.id]||={u:0,d:0,xp:0};h.xp+=m;toast('+'+m+' XP pelo tempo')},true);
+  const b=document.createElement('button');b.className='mini-action';b.textContent='-1';b.onclick=()=>{const next=Math.max(0,taskCount(x)-1);if(window.JornadaXP)JornadaXP.setTaskUnits(x,next);else x.count=next;x.status='A fazer';x.completedAt='';save();render()};r.querySelector('.task-actions')?.append(b)});
+ if(window.JornadaXP)JornadaXP.renderPinned();
+}
 activeTab='tasks';render();
 })();
 </script>
@@ -494,6 +899,7 @@ function applyRemote(remote){
  db.fronts=FRONTS;
  if(!db.life||typeof db.life!=='object')db.life={};
  db.life=Object.assign({habits:[],hlog:{},rewards:[],spent:0,redeemed:[],events:[],timer:null},db.life);
+ if(window.JornadaXP)JornadaXP.ensureLife();
  db.holidays=Array.isArray(db.holidays)?db.holidays:[];
  db.bestStreak=db.bestStreak&&typeof db.bestStreak==='object'?db.bestStreak:{Wesley:0};
  db.saraContributions=Array.isArray(db.saraContributions)?db.saraContributions:[];
